@@ -315,7 +315,18 @@ var I18N={es:{
  'a guide can still show':'aún puede mostrarse una guía',
  'it was turned off again; Vetro tries again soon':'volvió a desactivarse; Vetro lo reintentará pronto',
  'the early boot step is not installed':'el paso de arranque temprano no está instalado',
- 'Samsung started it again':'Samsung volvió a iniciarlo'
+ 'Samsung started it again':'Samsung volvió a iniciarlo',
+ // Quick settings: text with numbers ({name} is filled in by t())
+ 'Turning it on improves compatibility with Apps2Samsung and TV-Store: they reach the TV on port {port}. Turning it off disconnects them.':'Al activarlo mejora la compatibilidad con Apps2Samsung y TV-Store: se conectan a la TV por el puerto {port}. Al desactivarlo se desconectan.',
+ 'LAN access on · port {port}':'Acceso LAN activado · puerto {port}',
+ 'Installed: Vetro {version}':'Instalado: Vetro {version}',' · updates are installed with Apps2Samsung':' · las actualizaciones se instalan con Apps2Samsung',
+ 'Free storage: {size}.':'Almacenamiento libre: {size}.',' Free storage: {before} → {after}.':' Almacenamiento libre: {before} → {after}.',
+ 'Done · {n} component disabled':'Hecho · {n} componente desactivado','Done · {n} components disabled':'Hecho · {n} componentes desactivados',
+ '{n} component':'{n} componente','{n} components':'{n} componentes',
+ 'Done · {n} domain blocked':'Hecho · {n} dominio bloqueado','Done · {n} domains blocked':'Hecho · {n} dominios bloqueados',
+ '{n} domain saved':'{n} dominio guardado','{n} domains saved':'{n} dominios guardados',
+ 'On · {n} app on the list':'Activado · {n} app en la lista','On · {n} apps on the list':'Activado · {n} apps en la lista',
+ 'Off · {n} app saved, not kept off':'Desactivado · {n} app guardada, no se mantiene quitada','Off · {n} apps saved, not kept off':'Desactivado · {n} apps guardadas, no se mantienen quitadas'
 }};
 var aboutPhoto=require('./about-photo.js');
 var tunerPage=require('./tuner-page.js');
@@ -813,7 +824,7 @@ var I18N=${JSON.stringify(I18N)};
 var LANG=(function(){var q=typeof location!=='undefined'&&/[?&]lang=([a-z]{2})(?:&|$)/.exec(location.search||''),saved=null,nav;
  try{if(q&&(q[1]==='en'||I18N[q[1]]))localStorage.setItem('vetro.lang',q[1]);saved=localStorage.getItem('vetro.lang')}catch(e){}
  if(saved==='en'||I18N[saved])return saved;nav=typeof navigator!=='undefined'&&String(navigator.language||'').slice(0,2).toLowerCase();return I18N[nav]?nav:'en'})();
-function t(s){var d=I18N[LANG];return d&&Object.prototype.hasOwnProperty.call(d,s)?d[s]:s}
+function t(s,v){var d=I18N[LANG],r=d&&Object.prototype.hasOwnProperty.call(d,s)?d[s]:s;return v?r.replace(/\\{(\\w+)\\}/g,function(m,k){return v[k]!=null?String(v[k]):m}):r}
 // Translates the text, title and aria-label of the elements under root whose whole text is a known string.
 function translateStatic(root){if(LANG==='en'||!root||typeof document.createTreeWalker!=='function')return;
  var w=document.createTreeWalker(root,4),n,v;while((n=w.nextNode())){v=n.nodeValue.trim();if(v&&t(v)!==v)n.nodeValue=n.nodeValue.replace(v,t(v))}
@@ -1522,11 +1533,11 @@ function groupItem(g,compact,s){
  s=s||quickState(g,inventory,quickData.markers);var rows=s.installed.map(function(id){return inventory.find(function(a){return a.appId===id})});
  var title=groupTitles[g.id]?t(groupTitles[g.id]):t('Disable')+' '+t(g.label);
  var done=s.status==='off';
- var state=!inventory.length?appsChip():s.status==='unavailable'?chip(t('Not installed on this TV')):s.status==='unknown'?chip(t('State unavailable · refresh the app list'),'partial'):done?chip(compact&&s.installed.length===1?t('Done'):'Done · '+s.installed.length+' component'+(s.installed.length===1?'':'s')+' disabled','on'):s.status==='on'?'':chip(partialText(s),'partial');
+ var state=!inventory.length?appsChip():s.status==='unavailable'?chip(t('Not installed on this TV')):s.status==='unknown'?chip(t('State unavailable · refresh the app list'),'partial'):done?chip(compact&&s.installed.length===1?t('Done'):t(s.installed.length===1?'Done · {n} component disabled':'Done · {n} components disabled',{n:s.installed.length}),'on'):s.status==='on'?'':chip(partialText(s),'partial');
  var homeLocked=g.id==='samsung-home'&&launcherEnabled!==false;
  var disabled=quickBusy||winsBusy||homeLocked||['on','off','partial'].indexOf(s.status)<0;
  if(homeLocked)state+=chip(launcherEnabled?'Locked while the Vetro launcher is on':'Reading launcher state…');
- var list=rows.length>(compact?1:0)?'<details><summary>'+rows.length+' component'+(rows.length===1?'':'s')+'</summary><ul class="member-list">'+rows.map(function(a){return '<li><button data-quick-app="'+esc(a.appId)+'">'+esc(a.appId)+'</button>'+chip(t(a.disabled?'Disabled':'Enabled'),a.disabled?'on':'')+(a.disabled&&(a.onboot||a.autorestart)?chip(t('Startup setting saved'),'partial'):'')+'</li>'}).join('')+'</ul></details>':'';
+ var list=rows.length>(compact?1:0)?'<details><summary>'+t(rows.length===1?'{n} component':'{n} components',{n:rows.length})+'</summary><ul class="member-list">'+rows.map(function(a){return '<li><button data-quick-app="'+esc(a.appId)+'">'+esc(a.appId)+'</button>'+chip(t(a.disabled?'Disabled':'Enabled'),a.disabled?'on':'')+(a.disabled&&(a.onboot||a.autorestart)?chip(t('Startup setting saved'),'partial'):'')+'</li>'}).join('')+'</ul></details>':'';
  var confirmText=g.confirmText?t(g.confirmText):g.confirm?'Samsung’s Home stops now and the Home key no longer opens it. While it is off the TV may not finish starting: turn it back on before you restart or switch off the TV. Map the Home key to your other launcher in the Remapper first. Another app in Vetro UI → Launcher → Home and sources does the same without this risk.':g.everything?t('The microphone button on the remote and voice control stop working, and so do Voice Guide (read-aloud) and voice suggestions in search until you turn this off again. Running components stop now.'):t('The microphone button on the remote and voice control stop working until you turn this off again. Running components stop now.');
  var confirm=quickConfirm===g.id&&!homeLocked?'<div class="inline-confirm" role="group" aria-label="Confirm '+esc(title)+'"><p><strong>'+esc(title)+'?</strong> '+esc(confirmText)+'</p><div class="row"><button data-quick-cancel>'+t('Cancel')+'</button><button class="primary" data-quick-confirm="'+esc(g.id)+'">'+esc(title)+'</button></div></div>':'';
  return quickItem(g.id,title,compact?'':t(g.description),state,switchMarkup('data-quick-toggle="'+esc(g.id)+'"',done,disabled,title),list,confirm);
@@ -1643,7 +1654,7 @@ function keepItem(){
  if(!k)state=chip(t(quickData.keepError||'Reading…'),quickData.keepError?'partial':'');
  else{
   var src=k.last&&k.last.source&&k.last.source.error;
-  state=k.enabled?chip('On · '+n+' app'+(n===1?'':'s')+' on the list','on'):chip(n?'Off · '+n+' app'+(n===1?'':'s')+' saved, not kept off':t('Off'));
+  state=k.enabled?chip(t(n===1?'On · {n} app on the list':'On · {n} apps on the list',{n:n}),'on'):chip(n?t(n===1?'Off · {n} app saved, not kept off':'Off · {n} apps saved, not kept off',{n:n}):t('Off'));
   if(k.enabled&&src)state+=chip('Samsung’s list could not be updated · '+src,'partial');
   var back=k.history&&k.history.length?k.history[k.history.length-1]:null;
   if(back&&Array.isArray(back.allowed)&&back.allowed.length)state+=chip(back.allowed.join(', ')+' installed again · left installed, off the list');
@@ -1676,7 +1687,7 @@ function renderQuick(){
  var d=quickData.dns;
  var dnsOn=!!(d&&d.enabled),dnsNoDomains=!!d&&!d.domains.length;
  var dns=quickItem('dns',t('Enable DNS blocking'),t('Blocks the saved ad and tracking domains. DNS servers stay unchanged.'),
-  !d?chip(t('Reading…')):d.enabled&&!d.applied?chip(t('Saved as on, not applied'),'partial'):dnsOn?chip('Done · '+d.domains.length+' domain'+(d.domains.length===1?'':'s')+' blocked','on'):chip(dnsNoDomains?t('No domains saved'):d.domains.length+' domain'+(d.domains.length===1?'':'s')+' saved'),
+  !d?chip(t('Reading…')):d.enabled&&!d.applied?chip(t('Saved as on, not applied'),'partial'):dnsOn?chip(t(d.domains.length===1?'Done · {n} domain blocked':'Done · {n} domains blocked',{n:d.domains.length}),'on'):chip(dnsNoDomains?t('No domains saved'):t(d.domains.length===1?'{n} domain saved':'{n} domains saved',{n:d.domains.length})),
   d?switchMarkup('data-dns-switch',dnsOn,quickBusy||uiOperationBusy.dns||dnsNoDomains&&!dnsOn,t('Enable DNS blocking')):'',
   dnsNoDomains?'<div class="quick-actions"><button data-quick-open="dns">'+t('Add domains')+'</button></div>':'');
  // Ambient: screend, Samsung’s screen daemon, is stopped around the kill so that it does not start the app again.
@@ -1697,7 +1708,7 @@ function renderQuick(){
  Object.keys(kinds).forEach(function(k){groups.push({label:kinds[k].label,count:kinds[k].count,bytes:kinds[k].bytes,names:extras.filter(function(f){return f.kind===k}).map(function(f){return {n:f.path.split('/').slice(-3).join('/'),s:f.size}})})});
  var total=groups.reduce(function(n,g){return n+g.bytes},0),items=groups.reduce(function(n,g){return n+g.count},0);
  var lstate=quickData.leftoversError?chip(quickData.leftoversError,'partial'):!l?chip(t('Reading…')):items?chip(items+' item'+(items===1?'':'s')+' · '+fileSize(total)+' can be cleared','partial'):chip(t('Nothing to clear'));
- var free=l&&l.storageBefore?'<p>Free storage: '+memory(l.storageBefore.availableBytes)+'.</p>':'';
+ var free=l&&l.storageBefore?'<p>'+t('Free storage: {size}.',{size:memory(l.storageBefore.availableBytes)})+'</p>':'';
  var skipped=l&&l.appsUnreadable?'<p class="section-note">'+t('The list of running apps could not be read, so app caches and Prime Video pictures were left out.')+'</p>':'';
  var listing=groups.length?'<details><summary>'+t('Show what would go')+'</summary>'+groups.map(function(g){return '<h4>'+esc(g.label)+' · '+g.count+' · '+fileSize(g.bytes)+'</h4><ul class="member-list">'+g.names.slice(0,40).map(function(f){return '<li><span class="small-mono">'+esc(f.n)+'</span><span class="muted">'+fileSize(f.s)+'</span></li>'}).join('')+(g.names.length>40?'<li class="muted">and '+(g.names.length-40)+' more</li>':'')+'</ul>'}).join('')+'</details>':'';
  var confirm=leftoverConfirm&&items?'<div class="inline-confirm" role="group" aria-label="'+t('Confirm cleanup')+'"><p><strong>Delete '+items+' item'+(items===1?'':'s')+' ('+fileSize(total)+')?</strong> '+groups.map(function(g){return esc(g.label)+': '+g.count}).join(' · ')+'. Installed apps and their data are not affected. You need the original file to install deleted packages again; apps rebuild their caches when you open them, so the first start can be slower.</p><div class="row"><button data-leftovers-cancel>'+t('Cancel')+'</button><button class="primary" data-leftovers-confirm>'+t('Delete')+'</button></div></div>':'';
@@ -1752,9 +1763,9 @@ function confirmPairingOn(code){
 var sdbData=null,sdbError=null,sdbBusy=false,sdbConfirm=false;
 function renderSdbAccess(){
  var d=sdbData,can=d&&(d.available||d.enabled),on=d&&d.enabled;
- var state=sdbError?chip(sdbError,'partial'):!d?chip(t('Reading…')):d.active?chip('LAN access on · port '+d.port,'warn'):d.enabled?chip(t('Saved on · tunnel unavailable'),'partial'):chip(t('LAN access off'));
+ var state=sdbError?chip(sdbError,'partial'):!d?chip(t('Reading…')):d.active?chip(t('LAN access on · port {port}',{port:d.port}),'warn'):d.enabled?chip(t('Saved on · tunnel unavailable'),'partial'):chip(t('LAN access off'));
  var confirm=sdbConfirm?'<div class="inline-confirm" role="group" aria-label="'+t('Confirm SDB access')+'"><p>'+t('Allow developer access from your network? Any device that reaches this port can use SDB to install apps and run shell commands without a pairing code.')+'</p><div class="row"><button data-sdb-cancel>'+t('Cancel')+'</button><button class="primary" data-sdb-confirm>'+t('Enable LAN access')+'</button></div></div>':'';
- paint($('quickSdb'),'<div class="quick-item"><div><h3>'+t('Allow SDB from the local network')+'</h3><p>Turning it on improves compatibility with Apps2Samsung and TV-Store: they reach the TV on port '+esc(d&&d.port||26201)+'. Turning it off disconnects them.</p><div class="quick-state">'+state+'<button data-sdb-refresh'+(sdbBusy?' disabled':'')+'>'+t('Refresh')+'</button></div></div>'+switchMarkup('data-sdb-access',!!on,sdbBusy||!can||!!sdbError,t('Allow SDB from the local network'))+'</div>'+confirm);
+ paint($('quickSdb'),'<div class="quick-item"><div><h3>'+t('Allow SDB from the local network')+'</h3><p>'+esc(t('Turning it on improves compatibility with Apps2Samsung and TV-Store: they reach the TV on port {port}. Turning it off disconnects them.',{port:d&&d.port||26201}))+'</p><div class="quick-state">'+state+'<button data-sdb-refresh'+(sdbBusy?' disabled':'')+'>'+t('Refresh')+'</button></div></div>'+switchMarkup('data-sdb-access',!!on,sdbBusy||!can||!!sdbError,t('Allow SDB from the local network'))+'</div>'+confirm);
 }
 function loadSdbAccess(){return api('/sdb-access').then(function(d){if(typeof d.enabled!=='boolean'||typeof d.active!=='boolean')throw Error(t('SDB state unavailable'));sdbData=d;sdbError=null;quickReadAt.sdb=Date.now();}).catch(function(e){sdbError=e.message;}).finally(renderSdbAccess);}
 function setSdbAccess(on){
@@ -1870,7 +1881,7 @@ function clearLeftovers(){
   var message=n?n+' item'+(n===1?'':'s')+' deleted, '+fileSize(d.freedBytes)+' freed.':'Nothing to delete.';
   if(bad)message+=' '+bad+' could not be deleted.';
   if(d.appsUnreadable)message+=' Skipped app caches and Prime Video pictures. Could not read running apps.';
-  if(d.storageBefore&&d.storageAfter)message+=' Free storage: '+memory(d.storageBefore.availableBytes)+' → '+memory(d.storageAfter.availableBytes)+'.';
+  if(d.storageBefore&&d.storageAfter)message+=t(' Free storage: {before} → {after}.',{before:memory(d.storageBefore.availableBytes),after:memory(d.storageAfter.availableBytes)});
   mark(message,'Checked on the TV');quickData.leftovers=d;
   return {state:bad||d.errors.length?'warning':'success',resultLabel:'Checked on the TV',message:message};
  })}).finally(function(){quickBusy=false;renderQuick();});
@@ -3293,7 +3304,7 @@ if(typeof window!=='undefined'&&window.addEventListener)window.addEventListener(
 var updateState=null,updateIndex=null,updateBusy=false,updateArmed=false;
 function updateText(m){var el=$('updateStatus');if(el)el.textContent=m}
 function updateButtons(){var s=updateState||{};$('checkUpdate').disabled=updateBusy||!s.configured;$('rollbackUpdate').hidden=!s.canRollBack;$('rollbackUpdate').disabled=updateBusy;$('applyUpdate').disabled=updateBusy}
-function loadUpdate(){return api('/update').then(function(s){updateState=s;$('updateVersion').textContent='Installed: Vetro '+s.version+(s.configured?'':' · updates are installed with Apps2Samsung');if(s.last&&s.last.state==='rolled-back')updateText('The last update did not start, so Vetro went back to '+s.last.to+'.');updateButtons()}).catch(function(e){$('updateVersion').textContent=t('Update information unavailable.');updateText(e.message+'. Reload this page to try again.')})}
+function loadUpdate(){return api('/update').then(function(s){updateState=s;$('updateVersion').textContent=t('Installed: Vetro {version}',{version:s.version})+(s.configured?'':t(' · updates are installed with Apps2Samsung'));if(s.last&&s.last.state==='rolled-back')updateText('The last update did not start, so Vetro went back to '+s.last.to+'.');updateButtons()}).catch(function(e){$('updateVersion').textContent=t('Update information unavailable.');updateText(e.message+'. Reload this page to try again.')})}
 function updateFetch(url,kind){return fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw Error(r.status===404&&kind==='update list'?'No update has been published yet.':'GitHub answered '+r.status+' for the '+kind);return kind==='update list'?r.json():r.text()})}
 var updateAvail=null,AUTO_KEY='vetro.autoUpdateCheck',AUTO_EVERY=6*3600000;
 function showUpdateIndex(ix,quiet){if(!ix||!SHA256_RE.test(ix.sha256||'')||!UPDATE_FILE_RE.test(ix.file||''))throw Error(t('Unexpected update list'));updateIndex=ix;updateAvail=null;updateArmed=false;$('applyUpdate').hidden=true;if(!verNewer(ix.version,updateState.version)){if(!quiet)updateText('Vetro '+updateState.version+' is the latest version.');return}if(ix.shell>updateState.shell){updateAvail='reinstall';updateText('Vetro '+ix.version+' changes the package itself. Install it again with Apps2Samsung.');return}updateAvail='apply';updateText('Vetro '+ix.version+' is available.');$('applyUpdate').textContent='Update to '+ix.version;$('applyUpdate').hidden=false}
