@@ -216,7 +216,22 @@ var I18N={es:{
  'Blocks the saved ad and tracking domains. DNS servers stay unchanged.':'Bloquea los dominios de anuncios y seguimiento guardados. Los servidores DNS no cambian.',
  'Saved as on, not applied':'Guardado como activado, sin aplicar',
  'No domains saved':'Sin dominios guardados',
- 'Add domains':'Añadir dominios'
+ 'Add domains':'Añadir dominios',
+ // Quick settings → Voice
+ 'Voice assistants':'Asistentes de voz',
+ 'Disabling one also turns off the remote’s microphone button and voice control.':'Desactivar uno también apaga el botón de micrófono del mando y el control por voz.',
+ 'Disable all voice assistants':'Desactivar todos los asistentes de voz',
+ 'Disable Alexa':'Desactivar Alexa',
+ 'Disable Google Assistant':'Desactivar Google Assistant',
+ 'Disable Bixby':'Desactivar Bixby',
+ 'Disable the other voice services':'Desactivar otros servicios de voz',
+ 'Stops Alexa, Bixby, Google Assistant and shared voice services, including search suggestions.':'Detiene Alexa, Bixby, Google Assistant y servicios de voz compartidos, incluidas las sugerencias de búsqueda.',
+ 'Stops Alexa and its wake word.':'Detiene Alexa y su palabra de activación.',
+ 'Stops Google Assistant and its full-screen view.':'Detiene Google Assistant y su vista a pantalla completa.',
+ 'Stops Bixby, its voice menus and wake word.':'Detiene Bixby, sus menús de voz y su palabra de activación.',
+ 'Stops speech-to-text, hands-free voice and other voice services.':'Detiene el dictado, la voz manos libres y otros servicios de voz.',
+ 'The microphone button on the remote and voice control stop working, and so do Voice Guide (read-aloud) and voice suggestions in search until you turn this off again. Running components stop now.':'El botón de micrófono del mando y el control por voz dejan de funcionar, al igual que la Guía de voz (lectura en voz alta) y las sugerencias por voz al buscar, hasta que vuelvas a activarlo. Los componentes activos se detienen ahora.',
+ 'The microphone button on the remote and voice control stop working until you turn this off again. Running components stop now.':'El botón de micrófono del mando y el control por voz dejan de funcionar hasta que vuelvas a activarlo. Los componentes activos se detienen ahora.'
 }};
 var aboutPhoto=require('./about-photo.js');
 var tunerPage=require('./tuner-page.js');
@@ -723,7 +738,7 @@ function translateStatic(root){if(LANG==='en'||!root||typeof document.createTree
 (function(){var box=typeof document!=='undefined'&&document.getElementById&&document.getElementById('langPick');if(!box||!box.querySelectorAll)return;
  Array.prototype.forEach.call(box.querySelectorAll('button[data-lang]'),function(b){var on=b.getAttribute('data-lang')===LANG;b.setAttribute('aria-pressed',on?'true':'false');
   b.onclick=function(){if(!on)location.search='?lang='+b.getAttribute('data-lang')}})})();
-if(LANG!=='en'&&typeof document!=='undefined'&&document.documentElement){document.documentElement.lang=LANG;['sidebar','pageTitle','pageSubtitle','quickTabs'].forEach(function(id){translateStatic(document.getElementById(id))});translateStatic(document.getElementById('quickPanel-general'));translateStatic(document.getElementById('quickPanel-privacy'))}
+if(LANG!=='en'&&typeof document!=='undefined'&&document.documentElement){document.documentElement.lang=LANG;['sidebar','pageTitle','pageSubtitle','quickTabs'].forEach(function(id){translateStatic(document.getElementById(id))});translateStatic(document.getElementById('quickPanel-general'));translateStatic(document.getElementById('quickPanel-privacy'));translateStatic(document.getElementById('quickPanel-voice'))}
 /* Regular expressions are built once, here, before any function can run. */
 var HTML_SPECIAL_RE=/[&<>"']/g,MIXED_RE=/Mixed/,UNKNOWN_RE=/Unknown/,ENABLED_RE=/^enabled/,KEY_CODE_RE=/^\\d{1,3}$/,SPACES_RE=/\\s+/,NETWORK_QUERY_RE=/^(network)$/,SOURCES_QUERY_RE=/input|source|hdmi/,DEVICE_QUERY_RE=/model|firmware|region|smart hub/,VERSION_RE=/^\\d+(\\.\\d+)*$/,SHA256_I_RE=/^[0-9a-f]{64}$/i,SHA256_RE=/^[0-9a-f]{64}$/,UPDATE_FILE_RE=/^vetro-update-[0-9.]+[.]json$/;
 var inventory=[], appNameCount={}, rules=[], reservedKeys=[], remapTuner=false, selected=null, feedbackTimer, lastSeq=0, lastDevice=null, closeFocus=null;
@@ -1428,7 +1443,7 @@ function groupItem(g,compact,s){
  var disabled=quickBusy||winsBusy||homeLocked||['on','off','partial'].indexOf(s.status)<0;
  if(homeLocked)state+=chip(launcherEnabled?'Locked while the Vetro launcher is on':'Reading launcher state…');
  var list=rows.length>(compact?1:0)?'<details><summary>'+rows.length+' component'+(rows.length===1?'':'s')+'</summary><ul class="member-list">'+rows.map(function(a){return '<li><button data-quick-app="'+esc(a.appId)+'">'+esc(a.appId)+'</button>'+chip(t(a.disabled?'Disabled':'Enabled'),a.disabled?'on':'')+(a.disabled&&(a.onboot||a.autorestart)?chip(t('Startup setting saved'),'partial'):'')+'</li>'}).join('')+'</ul></details>':'';
- var confirmText=g.confirmText?g.confirmText:g.confirm?'Samsung’s Home stops now and the Home key no longer opens it. While it is off the TV may not finish starting: turn it back on before you restart or switch off the TV. Map the Home key to your other launcher in the Remapper first. Another app in Vetro UI → Launcher → Home and sources does the same without this risk.':'The microphone button on the remote and voice control stop working'+(g.everything?', and so do Voice Guide (read-aloud) and voice suggestions in search':'')+' until you turn this off again. Running components stop now.';
+ var confirmText=g.confirmText?g.confirmText:g.confirm?'Samsung’s Home stops now and the Home key no longer opens it. While it is off the TV may not finish starting: turn it back on before you restart or switch off the TV. Map the Home key to your other launcher in the Remapper first. Another app in Vetro UI → Launcher → Home and sources does the same without this risk.':g.everything?t('The microphone button on the remote and voice control stop working, and so do Voice Guide (read-aloud) and voice suggestions in search until you turn this off again. Running components stop now.'):t('The microphone button on the remote and voice control stop working until you turn this off again. Running components stop now.');
  var confirm=quickConfirm===g.id&&!homeLocked?'<div class="inline-confirm" role="group" aria-label="Confirm '+esc(title)+'"><p><strong>'+esc(title)+'?</strong> '+esc(confirmText)+'</p><div class="row"><button data-quick-cancel>'+t('Cancel')+'</button><button class="primary" data-quick-confirm="'+esc(g.id)+'">'+esc(title)+'</button></div></div>':'';
  return quickItem(g.id,title,compact?'':t(g.description),state,switchMarkup('data-quick-toggle="'+esc(g.id)+'"',done,disabled,title),list,confirm);
 }
