@@ -58,7 +58,139 @@ var I18N={es:{
  'Processes':'Procesos','Refreshed every 10 seconds during live updates.':'Se actualiza cada 10 segundos durante las actualizaciones en vivo.',
  'Apps, running processes and what starts with the TV.':'Apps, procesos en ejecución y lo que arranca con la TV.',
  'Startup':'Inicio','Startup flags and system services.':'Opciones de arranque y servicios del sistema.',
- 'Make a remote button open an app or press another key.':'Haz que un botón del mando abra una app o pulse otra tecla.'
+ 'Make a remote button open an app or press another key.':'Haz que un botón del mando abra una app o pulse otra tecla.',
+ // Quick settings → General
+ 'Vetro updates':'Actualizaciones de Vetro',
+ 'Reading…':'Leyendo…',
+ 'Vetro installs signed updates from GitHub and restores the previous version if startup fails. For Samsung firmware, see Essential settings.':'Vetro instala actualizaciones firmadas desde GitHub y restaura la versión anterior si falla el inicio. Para el firmware de Samsung, mira Ajustes esenciales.',
+ 'If the new version is not there 2 minutes after':'Si la nueva versión no aparece 2 minutos después de',
+ 'Updating…':'Actualizando…',
+ ', restart the whole TV: hold the remote\'s power button until it restarts, or unplug it for 30 seconds. Standby is not enough.':', reinicia la TV por completo: mantén pulsado el botón de encendido del mando hasta que reinicie, o desenchúfala 30 segundos. El modo reposo no basta.',
+ 'Check for update':'Buscar actualizaciones',
+ 'Update':'Actualizar',
+ 'Go back to the previous version':'Volver a la versión anterior',
+ 'Storage':'Almacenamiento',
+ 'Reading the TV…':'Leyendo la TV…',
+ 'Find Extra performance mode and Quick boot in':'Encuentra Modo de rendimiento extra y Arranque rápido en',
+ 'Essential settings':'Ajustes esenciales',
+ 'Manage Samsung firmware, automatic app delivery and developer access to the TV.':'Gestiona el firmware de Samsung, la entrega automática de apps y el acceso de desarrollador a la TV.',
+ 'Settings file':'Archivo de ajustes',
+ 'Recovery':'Recuperación',
+ '· put back what Vetro changed, or remove Vetro.':'· devuelve lo que Vetro cambió, o quita Vetro.',
+ 'Restore the TV':'Restaurar la TV',
+ 'Remove Vetro':'Quitar Vetro',
+ 'On':'Activado',
+ 'Off':'Desactivado',
+ 'What this changes':'Qué cambia esto',
+ 'Root required':'Requiere root',
+ 'Running now':'En ejecución',
+ 'Not available on this TV':'No disponible en esta TV',
+ 'Done · updates are blocked':'Hecho · actualizaciones bloqueadas',
+ 'Done · background delivery is blocked':'Hecho · entrega en segundo plano bloqueada',
+ 'Samsung asked for its update mode · removed again':'Samsung pidió su modo de actualización · quitado de nuevo',
+ 'Update servers reachable · turn on Enable DNS blocking':'Servidores de actualización accesibles · activa Bloqueo DNS',
+ 'a service is running again':'un servicio volvió a iniciarse',
+ 'not every service is blocked':'no todos los servicios están bloqueados',
+ 'no update service blocked':'ningún servicio de actualización bloqueado',
+ ', Auto update is off':', Actualización automática desactivada',
+ 'Auto update is on':'Actualización automática activada',
+ 'some update services are still reachable':'algunos servidores de actualización siguen accesibles',
+ 'What a firmware update can do':'Qué puede hacer una actualización de firmware',
+ 'Stopping the update services needs root. Without root the only reliable block is the network: give this TV no internet access (IPv4 and IPv6), or put it on a network that cannot reach the internet. Blocking DNS alone is not enough.':'Detener los servicios de actualización requiere root. Sin root el único bloqueo fiable es la red: deja esta TV sin acceso a internet (IPv4 e IPv6) o en una red sin salida a internet. Bloquear solo el DNS no basta.',
+ 'Samsung is actively trying to block root with remote firmware updates: a patch can remove root and close the path Vetro uses. Turn this on as soon as root is available. The TV’s own Auto update setting does not stop the background update loop.':'Samsung intenta activamente bloquear el root con actualizaciones remotas de firmware: un parche puede quitar el root y cerrar la vía que usa Vetro. Activa esto en cuanto tengas root. El ajuste de Actualización automática de la TV no detiene el bucle en segundo plano.',
+ 'Router: deny internet egress for this TV, IPv4 and IPv6. A VLAN without internet is the surest way.':'Router: bloquea la salida a internet de esta TV, IPv4 e IPv6. Una VLAN sin internet es la vía más segura.',
+ 'If you need apps, allow only the streaming/CDN hosts you use; any Samsung service you allow can still be an update path.':'Si necesitas apps, permite solo los servidores de streaming/CDN que uses; cualquier servicio de Samsung que permitas puede ser una vía de actualización.',
+ 'Log the TV’s DNS queries and flows before the next update window, so the exact endpoint is known.':'Registra las consultas DNS y el tráfico de la TV antes de la próxima ventana de actualización para conocer el servidor exacto.',
+ 'A firmware file on a USB stick still works for recovery; it needs no network.':'Un archivo de firmware en un USB sigue sirviendo para recuperar la TV; no necesita red.',
+ 'Block firmware and software updates':'Bloquear actualizaciones de firmware y software',
+ 'Samsung is actively trying to block root with remote firmware updates. This helps stop unwanted Samsung updates by stopping the update services it knows and keeping them from starting again, but it cannot block every way an update can arrive, so the TV may still update.':'Samsung intenta activamente bloquear el root con actualizaciones remotas. Esto ayuda a frenar actualizaciones no deseadas deteniendo los servicios conocidos e impidiendo que vuelvan a arrancar, aunque no puede bloquear todas las vías posibles.',
+ 'Samsung is actively trying to block root with remote firmware updates; this blocks the whole update stack while it is on, not just the menu toggle: OTA firmware (SWU/OTN: auto-upgrade, verifier, downloader and installer), Web App Service background app/package updates, EMP/app-binary downloads, VD system components, the preview updater and the boot-time apply of an already staged image. The units are stopped and masked at runtime (the firmware image is read-only) and the lock is applied again after every restart, through the AT-HUB boot step built into the firmware where it exists (before the update services can start) and with the Vetro root agent everywhere else; the auto-update and EMP switches are turned off and the download markers removed. Samsung can also ask the TV to restart into its own update mode, which starts before Vetro and installs from Samsung’s servers: while this is on, that request is removed as soon as it is written, and at every restart, and Samsung’s own setting that lets a large update be downloaded in that mode is kept off. Two update servers one owner reported are added to Vetro’s DNS blocking list; they are blocked only while Enable DNS blocking is on, and only while Vetro runs, so for the update mode block them on your router too. A USB update from the TV menu needs this off. Turning it off unmasks the units, ends the guard, takes out the servers Vetro added and restores the previous auto-update value. This cannot block every way an update can arrive, so the TV may still update; a firmware update that lands anyway replaces everything this does.':'Samsung intenta activamente bloquear el root con actualizaciones remotas; esto bloquea toda la pila de actualización mientras está activado, no solo el ajuste del menú: firmware OTA (SWU/OTN), actualizaciones en segundo plano de Web App Service, descargas EMP, componentes del sistema VD, el actualizador beta y la aplicación al arranque de imágenes ya descargadas. Las unidades se detienen y enmascaran en ejecución y el bloqueo se reaplica tras cada reinicio. También elimina la petición de reiniciar en el modo de actualización propio de Samsung y añade dos servidores de actualización a la lista de bloqueo DNS de Vetro (activos mientras Bloqueo DNS y Vetro estén en marcha; para el modo de actualización bloquéalos también en el router). Para actualizar por USB desde el menú debes desactivar esto. Al desactivarlo se restauran las unidades y el valor previo de actualización automática.',
+ 'Disable background app delivery':'Desactivar entrega automática de apps',
+ 'Stops Samsung\u2019s background service that installs and updates its own apps without asking, now and after every restart.':'Detiene el servicio en segundo plano de Samsung que instala y actualiza sus apps sin preguntar, ahora y tras cada reinicio.',
+ 'Masks was-background-update (Block firmware and software updates masks it too) and, on TVs that have them (2022 and later), disables the WAS app sync, app update and built-in upgrade apps. Turning this off unmasks the service and enables only the apps Vetro switched off. Idea from samshush.':'Enmascara was-background-update (Bloquear actualizaciones también lo enmascara) y, en TVs desde 2022, desactiva la sincronización WAS y las apps de actualización integradas. Al desactivarlo se desenmascara el servicio y se reactivan solo las apps que Vetro desactivó. Idea de samshush.',
+ 'Clear leftovers':'Limpiar restos',
+ 'Deletes installer files, old network logs and caches of apps that are not running, never settings or logins.':'Borra archivos de instalación, registros de red antiguos y cachés de apps que no están en ejecución, nunca ajustes ni sesiones.',
+ 'Nothing to clear':'Nada que limpiar',
+ 'Refresh':'Refrescar',
+ 'Show what would go':'Ver qué se borraría',
+ 'Confirm cleanup':'Confirmar limpieza',
+ 'Cancel':'Cancelar',
+ 'Delete':'Borrar',
+ 'The list of running apps could not be read, so app caches and Prime Video pictures were left out.':'No se pudo leer la lista de apps en ejecución, así que se omitieron sus cachés y las imágenes de Prime Video.',
+ 'Install packages':'Paquetes de instalación',
+ 'Staging folder unreadable':'Carpeta temporal ilegible',
+ 'TV storage':'Almacenamiento de la TV',
+ 'Allow SDB from the local network':'Permitir SDB en la red local',
+ 'LAN access off':'Acceso LAN desactivado',
+ 'Saved on · tunnel unavailable':'Guardado activado · túnel no disponible',
+ 'Confirm SDB access':'Confirmar acceso SDB',
+ 'Allow developer access from your network? Any device that reaches this port can use SDB to install apps and run shell commands without a pairing code.':'¿Permitir acceso de desarrollador desde tu red? Cualquier dispositivo que alcance este puerto podrá usar SDB para instalar apps y ejecutar comandos sin código de emparejamiento.',
+ 'Enable LAN access':'Activar acceso LAN',
+ 'SDB state unavailable':'Estado SDB no disponible',
+ 'Enable SDB LAN access':'Activar acceso SDB LAN',
+ 'Disable SDB LAN access':'Desactivar acceso SDB LAN',
+ 'Developer access':'Acceso de desarrollador',
+ 'SDB access was not confirmed':'No se confirmó el acceso SDB',
+ 'SDB LAN access enabled.':'Acceso SDB LAN activado.',
+ 'SDB LAN access off; network clients disconnected.':'Acceso SDB LAN desactivado; clientes de red desconectados.',
+ 'Checked on the TV':'Comprobado en la TV',
+ 'Vetro TV Tuner':'Sintonizador Vetro TV',
+ 'Extra performance mode':'Modo de rendimiento extra',
+ 'Keep removed apps removed':'Mantener borradas las apps quitadas',
+ 'Exports your Vetro choices to a file, to import them after a firmware update, a reset or on another TV. Importing first lists what would change; nothing changes until you apply it. The file has your MQTT server and user name, Remapper rules and blocked domains, never passwords or pairing: keep it private.':'Exporta tus ajustes de Vetro a un archivo para importarlos tras actualizar el firmware, restablecer o en otra TV. Al importar se muestra primero qué cambiaría; nada cambia hasta que lo apliques. El archivo incluye tu servidor y usuario MQTT, reglas de Remapeo y dominios bloqueados, nunca contraseñas ni emparejamientos: mantenlo privado.',
+ 'Export settings file':'Exportar ajustes',
+ 'Import settings file':'Importar ajustes',
+ 'Switches apps off':'Desactiva apps',
+ 'Will change':'Cambiará',
+ 'Needs root':'Requiere root',
+ 'Not loaded':'No cargado',
+ 'Confirm loading the settings':'Confirmar carga de ajustes',
+ 'Apply':'Aplicar',
+ 'Last load':'Última carga',
+ 'Done':'Hecho',
+ 'Failed':'Falló',
+ 'Reading the settings…':'Leyendo los ajustes…',
+ 'Unexpected answer from the TV.':'Respuesta inesperada de la TV.',
+ 'Comparing the file with this TV…':'Comparando el archivo con esta TV…',
+ 'Will be put back':'Se restaurará',
+ 'Do this yourself':'Hazlo tú',
+ 'Could not be read':'No se pudo leer',
+ 'As before':'Como antes',
+ 'Restores the changes Vetro recorded after you confirm.':'Restaura los cambios que Vetro registró tras tu confirmación.',
+ 'No recorded changes are left to put back.':'No quedan cambios registrados por restaurar.',
+ 'What Vetro cannot put back':'Lo que Vetro no puede restaurar',
+ 'Last restore':'Última restauración',
+ 'Some steps failed. Review what remains before retrying.':'Algunos pasos fallaron. Revisa lo pendiente antes de reintentar.',
+ 'Confirm restore':'Confirmar restauración',
+ 'Restore everything':'Restaurar todo',
+ 'Restore everything…':'Restaurar todo…',
+ 'Review again':'Revisar de nuevo',
+ 'Review what will change':'Revisar qué cambiará',
+ 'Restore the TV first. If a step fails, you can still delete Vetro in step 3.':'Restaura primero la TV. Si algún paso falla, aún puedes borrar Vetro en el paso 3.',
+ 'Removal steps':'Pasos para quitar Vetro',
+ '<li><strong>Optional: remove Vetro’s saved data.</strong> Deletes restore values, Remapper rules, MQTT settings, Shards and paired browsers after a restore. This cannot be undone.</li>':'<li><strong>Opcional: borrar los datos guardados de Vetro.</strong> Elimina valores de restauración, reglas de Remapeo, ajustes MQTT, Shards y navegadores emparejados tras restaurar. No se puede deshacer.</li>',
+ '<li><strong>Restart the TV.</strong> This clears the temporary changes and reloads Home.</li>':'<li><strong>Reinicia la TV.</strong> Esto limpia los cambios temporales y recarga el inicio.</li>',
+ '<li><strong>Remove the app on the TV.</strong> Open <em>Apps</em>, open settings, select Vetro and choose <em>Delete</em>. Menu names vary by model and year.</li>':'<li><strong>Quita la app en la TV.</strong> Abre <em>Apps</em>, abre ajustes, selecciona Vetro y elige <em>Eliminar</em>. Los nombres varían según modelo y año.</li>',
+ '<li><strong>Or with Apps2Samsung.</strong> If the TV menu lacks Delete, use Apps2Samsung on desktop or Android.</li>':'<li><strong>O con Apps2Samsung.</strong> Si el menú de la TV no muestra Eliminar, usa Apps2Samsung en ordenador o Android.</li>',
+ '<li><strong>Developer Mode.</strong> If you turned it on only for Vetro, switch it off, or change <em>Host PC IP</em> back, in the same Apps screen.</li>':'<li><strong>Modo desarrollador.</strong> Si lo activaste solo para Vetro, desactívalo o vuelve a cambiar <em>Host PC IP</em> en la misma pantalla de Apps.</li>',
+ '<li><strong>Home Assistant.</strong> If you used Home Assistant, delete the TV device there to remove its sensors and controls.</li>':'<li><strong>Home Assistant.</strong> Si usaste Home Assistant, borra el dispositivo de la TV allí para quitar sus sensores y controles.</li>',
+ 'Confirm removing the data':'Confirmar borrado de datos',
+ 'Delete the data':'Borrar los datos',
+ 'Remove Vetro’s saved data…':'Borrar datos guardados de Vetro…',
+ 'Available after restore. You can delete the app from the TV at any time.':'Disponible tras restaurar. Puedes borrar la app de la TV en cualquier momento.',
+ 'Wait for the current action to finish.':'Espera a que termine la acción actual.',
+ 'Remove Vetro’s saved data':'Borrar datos guardados de Vetro',
+ 'Vetro’s saved data was removed.':'Se borraron los datos guardados de Vetro.',
+ 'Removed':'Borrado',
+ 'Update information unavailable.':'Información de actualización no disponible.',
+ 'Unexpected update list':'Lista de actualizaciones inesperada',
+ 'Asking GitHub…':'Consultando a GitHub…',
+ 'Downloading the update…':'Descargando la actualización…',
+ 'Sending it to the TV…':'Enviándola a la TV…',
+ 'The TV refused the update':'La TV rechazó la actualización',
+ 'Updating… Vetro restarts in a few seconds.':'Actualizando… Vetro se reiniciará en unos segundos.',
+ 'Putting the previous version back…':'Volviendo a poner la versión anterior…',
+ 'Vetro did not come back with the new version yet. If it does not, it puts the old one back by itself: reload this page in a minute.':'Vetro aún no volvió con la nueva versión. Si no lo hace, restaura la anterior por sí solo: recarga esta página en un minuto.'
 }};
 var aboutPhoto=require('./about-photo.js');
 var tunerPage=require('./tuner-page.js');
@@ -559,7 +691,7 @@ function translateStatic(root){if(LANG==='en'||!root||typeof document.createTree
 (function(){var box=typeof document!=='undefined'&&document.getElementById&&document.getElementById('langPick');if(!box||!box.querySelectorAll)return;
  Array.prototype.forEach.call(box.querySelectorAll('button[data-lang]'),function(b){var on=b.getAttribute('data-lang')===LANG;b.setAttribute('aria-pressed',on?'true':'false');
   b.onclick=function(){if(!on)location.search='?lang='+b.getAttribute('data-lang')}})})();
-if(LANG!=='en'&&typeof document!=='undefined'&&document.documentElement){document.documentElement.lang=LANG;['sidebar','pageTitle','pageSubtitle','quickTabs'].forEach(function(id){translateStatic(document.getElementById(id))})}
+if(LANG!=='en'&&typeof document!=='undefined'&&document.documentElement){document.documentElement.lang=LANG;['sidebar','pageTitle','pageSubtitle','quickTabs'].forEach(function(id){translateStatic(document.getElementById(id))});translateStatic(document.getElementById('quickPanel-general'))}
 /* Regular expressions are built once, here, before any function can run. */
 var HTML_SPECIAL_RE=/[&<>"']/g,MIXED_RE=/Mixed/,UNKNOWN_RE=/Unknown/,ENABLED_RE=/^enabled/,KEY_CODE_RE=/^\\d{1,3}$/,SPACES_RE=/\\s+/,NETWORK_QUERY_RE=/^(network)$/,SOURCES_QUERY_RE=/input|source|hdmi/,DEVICE_QUERY_RE=/model|firmware|region|smart hub/,VERSION_RE=/^\\d+(\\.\\d+)*$/,SHA256_I_RE=/^[0-9a-f]{64}$/i,SHA256_RE=/^[0-9a-f]{64}$/,UPDATE_FILE_RE=/^vetro-update-[0-9.]+[.]json$/;
 var inventory=[], appNameCount={}, rules=[], reservedKeys=[], remapTuner=false, selected=null, feedbackTimer, lastSeq=0, lastDevice=null, closeFocus=null;
@@ -1126,7 +1258,7 @@ var winCopy={
 };
 function fileSize(n){return n==null?'—':n<1048576?number(n/1024,0)+' KiB':number(n/1048576,1)+' MiB'}
 function chip(text,kind){return '<span class="state-chip '+(kind||'')+'">'+esc(text)+'</span>'}
-function switchMarkup(attrs,on,disabled,label,words){return '<label class="switch"><input type="checkbox" role="switch" '+attrs+(on?' checked':'')+(disabled?' disabled':'')+' aria-label="'+esc(label)+'"><span>'+(words?words[on?0:1]:on?'On':'Off')+'</span></label>'}
+function switchMarkup(attrs,on,disabled,label,words){return '<label class="switch"><input type="checkbox" role="switch" '+attrs+(on?' checked':'')+(disabled?' disabled':'')+' aria-label="'+esc(label)+'"><span>'+(words?words[on?0:1]:t(on?'On':'Off'))+'</span></label>'}
 function quickItem(key,title,desc,state,control,extra,after){return '<div class="quick-item" data-quick-item="'+esc(key)+'"><div><h3>'+esc(title)+'</h3>'+(desc?'<p>'+esc(desc)+'</p>':'')+'<div class="quick-state">'+state+'</div>'+(extra||'')+'</div>'+control+(after||'')+'</div>'}
 function winState(id){
  var w=quickData.wins&&quickData.wins.wins[id];return w?w.status:null}
@@ -1159,12 +1291,12 @@ function winPartial(id,w){
  if(id==='tvstoreboot')return w.installed===false?'TV-Store is not installed':'it was turned off again; Vetro tries again soon';
  if(id==='quickboot')return 'the early boot step is not installed';
  if(id==='telemetry')return w.running+' service'+(w.running===1?'':'s')+' started again';
- if(id==='remotesupport'||id==='delivery'||id==='wifipresence')return w.running?'a service is running again':w.masked<w.units?w.masked+' of '+w.units+' services blocked':w.appsOff<w.apps?(w.apps-w.appsOff)+' app'+(w.apps-w.appsOff===1?' is':'s are')+' still on':'not every service is blocked';
+ if(id==='remotesupport'||id==='delivery'||id==='wifipresence')return w.running?t('a service is running again'):w.masked<w.units?w.masked+' of '+w.units+' services blocked':w.appsOff<w.apps?(w.apps-w.appsOff)+' app'+(w.apps-w.appsOff===1?' is':'s are')+' still on':t('not every service is blocked');
  if(id!=='firmware')return 'Samsung started it again';
  var n=w.masked,m=w.units;
  if(m>0&&n>0&&n<m)return n+' of '+m+' update services blocked';
- if(m>0&&!n)return 'no update service blocked'+(w.value===0?', Auto update is off':'');
- return w.value?'Auto update is on':'some update services are still reachable';
+ if(m>0&&!n)return t('no update service blocked')+(w.value===0?t(', Auto update is off'):'');
+ return w.value?t('Auto update is on'):t('some update services are still reachable');
 }
 // Without root no win can be switched (they stop services, mask units, write vconf): no switch, and the firmware card says what
 // still protects the TV. With root (or before the root state is known) the switches are as they always were.
@@ -1174,11 +1306,11 @@ var FW_NO_ROOT_STEPS=['Router: deny internet egress for this TV, IPv4 and IPv6. 
  'A firmware file on a USB stick still works for recovery; it needs no network.'];
 function winNoRoot(id){
  var c=winCopy[id];
- if(id!=='firmware')return quickItem(id,c.title,c.desc,chip('Root required','partial'),'','<details><summary>What this changes</summary><p>'+esc(c.detail)+'</p></details>');
- return quickItem('firmware','Block firmware and software updates','',chip('Root required','partial'),'',
-  '<p class="section-note">Stopping the update services needs root. Without root the only reliable block is the network: give this TV no internet access (IPv4 and IPv6), or put it on a network that cannot reach the internet. Blocking DNS alone is not enough.</p>'+
-  '<ol class="fw-steps">'+FW_NO_ROOT_STEPS.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ol>'+
-  '<details><summary>What a firmware update can do</summary><p>Samsung is actively trying to block root with remote firmware updates: a patch can remove root and close the path Vetro uses. Turn this on as soon as root is available. The TV’s own Auto update setting does not stop the background update loop.</p></details>');
+ if(id!=='firmware')return quickItem(id,t(c.title),t(c.desc),chip(t('Root required'),'partial'),'','<details><summary>'+t('What this changes')+'</summary><p>'+esc(t(c.detail))+'</p></details>');
+ return quickItem('firmware',t('Block firmware and software updates'),'',chip(t('Root required'),'partial'),'',
+  '<p class="section-note">'+t('Stopping the update services needs root. Without root the only reliable block is the network: give this TV no internet access (IPv4 and IPv6), or put it on a network that cannot reach the internet. Blocking DNS alone is not enough.')+'</p>'+
+  '<ol class="fw-steps">'+FW_NO_ROOT_STEPS.map(function(s){return '<li>'+esc(t(s))+'</li>'}).join('')+'</ol>'+
+  '<details><summary>'+t('What a firmware update can do')+'</summary><p>'+t('Samsung is actively trying to block root with remote firmware updates: a patch can remove root and close the path Vetro uses. Turn this on as soon as root is available. The TV’s own Auto update setting does not stop the background update loop.')+'</p></details>');
 }
 // Extra performance mode (performance-mode.js): closes apps left in the background, and the apps it never closes.
 var perfData=null,perfBusy=false;
@@ -1227,15 +1359,15 @@ function winItem(id){
  if(mask&&(quickData.root===false||winState(id)==='unavailable'||!quickData.wins))return '';
  if(quickData.root===false)return winNoRoot(id);
  var c=winCopy[id],st=winState(id),w=quickData.wins&&quickData.wins.wins[id]||{},busy=quickBusy||winsBusy;
- var state=!quickData.wins?chip(quickData.winsError||'Reading…',quickData.winsError?'partial':''):st==='unknown'?chip(id==='tvstoreboot'?'TV-Store is not installed':'Not available on this TV','partial'):'';
- if(quickData.wins&&st==='on')state=chip(id==='ambient'?'Done · Ambient is stopped':id==='airplay'?'Done · AirPlay is stopped':id==='firmware'?'Done · updates are blocked':id==='quickboot'?'Done · boot starts earlier':id==='keyguides'?'Done · the guides count as seen':id==='tvstoreboot'?'Done · TV-Store starts with the TV':id==='remotesupport'?'Done · remote support cannot start':id==='delivery'?'Done · background delivery is blocked':id==='wifipresence'?'Done · Wi-Fi presence is stopped':'Done · Multi View starts when you open it','on');
+ var state=!quickData.wins?chip(t(quickData.winsError||'Reading…'),quickData.winsError?'partial':''):st==='unknown'?chip(t(id==='tvstoreboot'?'TV-Store is not installed':'Not available on this TV'),'partial'):'';
+ if(quickData.wins&&st==='on')state=chip(t(id==='ambient'?'Done · Ambient is stopped':id==='airplay'?'Done · AirPlay is stopped':id==='firmware'?'Done · updates are blocked':id==='quickboot'?'Done · boot starts earlier':id==='keyguides'?'Done · the guides count as seen':id==='tvstoreboot'?'Done · TV-Store starts with the TV':id==='remotesupport'?'Done · remote support cannot start':id==='delivery'?'Done · background delivery is blocked':id==='wifipresence'?'Done · Wi-Fi presence is stopped':'Done · Multi View starts when you open it'),'on');
  if(id==='telemetry'&&st==='on'&&w.dnsBlocked===false)state+=chip('Uploads can resume · turn on Enable DNS blocking','partial');
- if(id==='firmware'&&st==='on'&&w.standalone===true)state+=chip('Samsung asked for its update mode · removed again','partial');
- else if(id==='firmware'&&st==='on'&&w.dnsBlocked===false)state+=chip('Update servers reachable · turn on Enable DNS blocking','partial');
+ if(id==='firmware'&&st==='on'&&w.standalone===true)state+=chip(t('Samsung asked for its update mode · removed again'),'partial');
+ else if(id==='firmware'&&st==='on'&&w.dnsBlocked===false)state+=chip(t('Update servers reachable · turn on Enable DNS blocking'),'partial');
  if(st==='partial')state=chip('Partly done · '+winPartial(id,w),'partial');
- if(st==='off'&&w.running)state=chip('Running now','');
- var control=quickData.wins&&st&&st!=='unknown'?switchMarkup('data-win-switch="'+id+'"',st==='on',busy,c.title):'';
- return quickItem(id,c.title,c.desc,state,control,'<details><summary>What this changes</summary><p>'+esc(c.detail)+'</p></details>');
+ if(st==='off'&&w.running)state=chip(t('Running now'),'');
+ var control=quickData.wins&&st&&st!=='unknown'?switchMarkup('data-win-switch="'+id+'"',st==='on',busy,t(c.title)):'';
+ return quickItem(id,t(c.title),t(c.desc),state,control,'<details><summary>'+t('What this changes')+'</summary><p>'+esc(t(c.detail))+'</p></details>');
 }
 function hbbtvItem(){
  var h=hbbtvData,c=winCopy.hbbtv,state='',control='';
@@ -1314,17 +1446,17 @@ function renderQuick(){
  paint($('quickVoice'),quickGroups.filter(function(g){return g.section==='voice'}).map(function(g){return groupItem(g,false,st(g))}).join(''));
  renderSettings();
  var l=quickData.leftovers,files=l?l.files.filter(function(f){return f.isPackage}):[],extras=l&&l.extras||[],kinds=l&&l.extraKinds||{};
- var groups=[];if(files.length)groups.push({label:'Install packages',count:files.length,bytes:l.packageBytes,names:files.map(function(f){return {n:f.name,s:f.size}})});
+ var groups=[];if(files.length)groups.push({label:t('Install packages'),count:files.length,bytes:l.packageBytes,names:files.map(function(f){return {n:f.name,s:f.size}})});
  Object.keys(kinds).forEach(function(k){groups.push({label:kinds[k].label,count:kinds[k].count,bytes:kinds[k].bytes,names:extras.filter(function(f){return f.kind===k}).map(function(f){return {n:f.path.split('/').slice(-3).join('/'),s:f.size}})})});
  var total=groups.reduce(function(n,g){return n+g.bytes},0),items=groups.reduce(function(n,g){return n+g.count},0);
- var lstate=quickData.leftoversError?chip(quickData.leftoversError,'partial'):!l?chip('Reading…'):items?chip(items+' item'+(items===1?'':'s')+' · '+fileSize(total)+' can be cleared','partial'):chip('Nothing to clear');
+ var lstate=quickData.leftoversError?chip(quickData.leftoversError,'partial'):!l?chip(t('Reading…')):items?chip(items+' item'+(items===1?'':'s')+' · '+fileSize(total)+' can be cleared','partial'):chip(t('Nothing to clear'));
  var free=l&&l.storageBefore?'<p>Free storage: '+memory(l.storageBefore.availableBytes)+'.</p>':'';
- var skipped=l&&l.appsUnreadable?'<p class="section-note">The list of running apps could not be read, so app caches and Prime Video pictures were left out.</p>':'';
- var listing=groups.length?'<details><summary>Show what would go</summary>'+groups.map(function(g){return '<h4>'+esc(g.label)+' · '+g.count+' · '+fileSize(g.bytes)+'</h4><ul class="member-list">'+g.names.slice(0,40).map(function(f){return '<li><span class="small-mono">'+esc(f.n)+'</span><span class="muted">'+fileSize(f.s)+'</span></li>'}).join('')+(g.names.length>40?'<li class="muted">and '+(g.names.length-40)+' more</li>':'')+'</ul>'}).join('')+'</details>':'';
- var confirm=leftoverConfirm&&items?'<div class="inline-confirm" role="group" aria-label="Confirm cleanup"><p><strong>Delete '+items+' item'+(items===1?'':'s')+' ('+fileSize(total)+')?</strong> '+groups.map(function(g){return esc(g.label)+': '+g.count}).join(' · ')+'. Installed apps and their data are not affected. You need the original file to install deleted packages again; apps rebuild their caches when you open them, so the first start can be slower.</p><div class="row"><button data-leftovers-cancel>Cancel</button><button class="primary" data-leftovers-confirm>Delete</button></div></div>':'';
- paint($('quickStorage'),'<div class="quick-item" data-quick-item="leftovers"><div><h3>Clear leftovers</h3><p>Deletes installer files, old network logs and caches of apps that are not running, never settings or logins.</p>'+free+skipped+'<div class="quick-state">'+lstate+'</div>'+listing+'<div class="quick-actions"><button data-leftovers-clear '+(items&&!quickBusy&&!winsBusy?'':'disabled')+'>Clear leftovers</button><button data-leftovers-refresh>Refresh</button></div></div>'+confirm+'</div>');
+ var skipped=l&&l.appsUnreadable?'<p class="section-note">'+t('The list of running apps could not be read, so app caches and Prime Video pictures were left out.')+'</p>':'';
+ var listing=groups.length?'<details><summary>'+t('Show what would go')+'</summary>'+groups.map(function(g){return '<h4>'+esc(g.label)+' · '+g.count+' · '+fileSize(g.bytes)+'</h4><ul class="member-list">'+g.names.slice(0,40).map(function(f){return '<li><span class="small-mono">'+esc(f.n)+'</span><span class="muted">'+fileSize(f.s)+'</span></li>'}).join('')+(g.names.length>40?'<li class="muted">and '+(g.names.length-40)+' more</li>':'')+'</ul>'}).join('')+'</details>':'';
+ var confirm=leftoverConfirm&&items?'<div class="inline-confirm" role="group" aria-label="'+t('Confirm cleanup')+'"><p><strong>Delete '+items+' item'+(items===1?'':'s')+' ('+fileSize(total)+')?</strong> '+groups.map(function(g){return esc(g.label)+': '+g.count}).join(' · ')+'. Installed apps and their data are not affected. You need the original file to install deleted packages again; apps rebuild their caches when you open them, so the first start can be slower.</p><div class="row"><button data-leftovers-cancel>'+t('Cancel')+'</button><button class="primary" data-leftovers-confirm>'+t('Delete')+'</button></div></div>':'';
+ paint($('quickStorage'),'<div class="quick-item" data-quick-item="leftovers"><div><h3>'+t('Clear leftovers')+'</h3><p>'+t('Deletes installer files, old network logs and caches of apps that are not running, never settings or logins.')+'</p>'+free+skipped+'<div class="quick-state">'+lstate+'</div>'+listing+'<div class="quick-actions"><button data-leftovers-clear '+(items&&!quickBusy&&!winsBusy?'':'disabled')+'>'+t('Clear leftovers')+'</button><button data-leftovers-refresh>'+t('Refresh')+'</button></div></div>'+confirm+'</div>');
 }
-function loadLeftovers(){quickData.leftoversError=null;return api('/leftovers').then(function(d){if(!Array.isArray(d.files))throw Error('Staging folder unreadable');quickData.leftovers=d;quickReadAt.leftovers=Date.now();}).catch(function(e){quickData.leftoversError=e.message;}).finally(renderQuick);}
+function loadLeftovers(){quickData.leftoversError=null;return api('/leftovers').then(function(d){if(!Array.isArray(d.files))throw Error(t('Staging folder unreadable'));quickData.leftovers=d;quickReadAt.leftovers=Date.now();}).catch(function(e){quickData.leftoversError=e.message;}).finally(renderQuick);}
 var winsSeq=0;
 function loadWins(){var mine=++winsSeq;quickData.winsError=null;
  // Without root the wins cannot be read (503): the root agent is asked about first, and nothing privileged is called while it is down.
@@ -1373,15 +1505,15 @@ function confirmPairingOn(code){
 var sdbData=null,sdbError=null,sdbBusy=false,sdbConfirm=false;
 function renderSdbAccess(){
  var d=sdbData,can=d&&(d.available||d.enabled),on=d&&d.enabled;
- var state=sdbError?chip(sdbError,'partial'):!d?chip('Reading…'):d.active?chip('LAN access on · port '+d.port,'warn'):d.enabled?chip('Saved on · tunnel unavailable','partial'):chip('LAN access off');
- var confirm=sdbConfirm?'<div class="inline-confirm" role="group" aria-label="Confirm SDB access"><p>Allow developer access from your network? Any device that reaches this port can use SDB to install apps and run shell commands without a pairing code.</p><div class="row"><button data-sdb-cancel>Cancel</button><button class="primary" data-sdb-confirm>Enable LAN access</button></div></div>':'';
- paint($('quickSdb'),'<div class="quick-item"><div><h3>Allow SDB from the local network</h3><p>Turning it on improves compatibility with Apps2Samsung and TV-Store: they reach the TV on port '+esc(d&&d.port||26201)+'. Turning it off disconnects them.</p><div class="quick-state">'+state+'<button data-sdb-refresh'+(sdbBusy?' disabled':'')+'>Refresh</button></div></div>'+switchMarkup('data-sdb-access',!!on,sdbBusy||!can||!!sdbError,'Allow SDB from the local network')+'</div>'+confirm);
+ var state=sdbError?chip(sdbError,'partial'):!d?chip(t('Reading…')):d.active?chip('LAN access on · port '+d.port,'warn'):d.enabled?chip(t('Saved on · tunnel unavailable'),'partial'):chip(t('LAN access off'));
+ var confirm=sdbConfirm?'<div class="inline-confirm" role="group" aria-label="'+t('Confirm SDB access')+'"><p>'+t('Allow developer access from your network? Any device that reaches this port can use SDB to install apps and run shell commands without a pairing code.')+'</p><div class="row"><button data-sdb-cancel>'+t('Cancel')+'</button><button class="primary" data-sdb-confirm>'+t('Enable LAN access')+'</button></div></div>':'';
+ paint($('quickSdb'),'<div class="quick-item"><div><h3>'+t('Allow SDB from the local network')+'</h3><p>Turning it on improves compatibility with Apps2Samsung and TV-Store: they reach the TV on port '+esc(d&&d.port||26201)+'. Turning it off disconnects them.</p><div class="quick-state">'+state+'<button data-sdb-refresh'+(sdbBusy?' disabled':'')+'>'+t('Refresh')+'</button></div></div>'+switchMarkup('data-sdb-access',!!on,sdbBusy||!can||!!sdbError,t('Allow SDB from the local network'))+'</div>'+confirm);
 }
-function loadSdbAccess(){return api('/sdb-access').then(function(d){if(typeof d.enabled!=='boolean'||typeof d.active!=='boolean')throw Error('SDB state unavailable');sdbData=d;sdbError=null;quickReadAt.sdb=Date.now();}).catch(function(e){sdbError=e.message;}).finally(renderSdbAccess);}
+function loadSdbAccess(){return api('/sdb-access').then(function(d){if(typeof d.enabled!=='boolean'||typeof d.active!=='boolean')throw Error(t('SDB state unavailable'));sdbData=d;sdbError=null;quickReadAt.sdb=Date.now();}).catch(function(e){sdbError=e.message;}).finally(renderSdbAccess);}
 function setSdbAccess(on){
  if(sdbBusy)return;sdbBusy=true;sdbConfirm=false;renderSdbAccess();
- return runUiOperation('sdb-access',on?'Enable SDB LAN access':'Disable SDB LAN access','Developer access',null,function(mark){
-  return api('/sdb-access',{enabled:on}).then(function(d){sdbData=d;if(d.enabled!==on||d.active!==on)throw Error('SDB access was not confirmed');var message=on?'SDB LAN access enabled.':'SDB LAN access off; network clients disconnected.';mark(message,'Checked on the TV');return {resultLabel:'Checked on the TV',message:message};});
+ return runUiOperation('sdb-access',t(on?'Enable SDB LAN access':'Disable SDB LAN access'),t('Developer access'),null,function(mark){
+  return api('/sdb-access',{enabled:on}).then(function(d){sdbData=d;if(d.enabled!==on||d.active!==on)throw Error(t('SDB access was not confirmed'));var message=t(on?'SDB LAN access enabled.':'SDB LAN access off; network clients disconnected.');mark(message,t('Checked on the TV'));return {resultLabel:t('Checked on the TV'),message:message};});
  }).finally(function(){sdbBusy=false;return loadSdbAccess();});
 }
 // Quick settings reads only what the tab on screen shows (each read runs commands on the TV), and not again within 30 s
@@ -1572,24 +1704,24 @@ function uninstallApp(id){
 // Holding Enter on Uninstall must not go on to confirm: a repeated key never presses the confirmation.
 document.addEventListener('keydown',function(e){var t=e.target;if(e.repeat&&t&&t.getAttribute&&t.getAttribute('data-uninstall-confirm')!==null)e.preventDefault()});
 // --- Restore the TV and Remove Vetro: the plan comes from the service (restore.js); nothing changes until it is confirmed. ---
-function restoreChip(state){return state==='changed'?chip('Will be put back','partial'):state==='manual'?chip('Do this yourself','partial'):state==='unknown'?chip('Could not be read','partial'):chip('As before','on')}
+function restoreChip(state){return state==='changed'?chip(t('Will be put back'),'partial'):state==='manual'?chip(t('Do this yourself'),'partial'):state==='unknown'?chip(t('Could not be read'),'partial'):chip(t('As before'),'on')}
 function renderRestore(){
  if(!$('quickRestore'))return;
  var v=restoreView,p=v.plan,busy=quickBusy||uiOperationBusy.restore||v.loading;
- var html='<p class="section-note">Restores the changes Vetro recorded after you confirm.</p>';
+ var html='<p class="section-note">'+t('Restores the changes Vetro recorded after you confirm.')+'</p>';
  if(v.error)html+='<p class="section-note">'+esc(v.error)+'</p>';
  if(p){
   var open=p.items.filter(function(i){return i.state!=='clean'}),clean=p.items.filter(function(i){return i.state==='clean'});
   if(open.length)html+='<ul class="member-list">'+open.map(function(i){return '<li><span><strong>'+esc(i.label)+(i.count?' · '+i.count:'')+'</strong><br><span class="muted">'+esc(i.state==='unknown'?(i.error||'Unavailable'):i.detail)+'</span></span>'+restoreChip(i.state)+'</li>'}).join('')+'</ul>';
-  else html+='<p class="section-note">No recorded changes are left to put back.</p>';
+  else html+='<p class="section-note">'+t('No recorded changes are left to put back.')+'</p>';
   if(clean.length)html+='<details><summary>'+clean.length+' item'+(clean.length===1?'':'s')+' already as before</summary><ul class="member-list">'+clean.map(function(i){return '<li><span>'+esc(i.label)+'</span>'+restoreChip('clean')+'</li>'}).join('')+'</ul></details>';
-  html+='<details><summary>What Vetro cannot put back</summary><ul class="member-list">'+p.notes.map(function(n){return '<li><span>'+esc(n)+'</span></li>'}).join('')+'</ul></details>';
+  html+='<details><summary>'+t('What Vetro cannot put back')+'</summary><ul class="member-list">'+p.notes.map(function(n){return '<li><span>'+esc(n)+'</span></li>'}).join('')+'</ul></details>';
  }
  var r=v.result;
- if(r)html+='<h4>Last restore</h4><ul class="member-list">'+r.steps.filter(function(s){return s.status!=='skipped'}).map(function(s){return '<li><span><strong>'+esc(s.label)+'</strong><br><span class="muted">'+esc(s.message)+'</span></span>'+chip(s.status==='done'?'Done':s.status==='manual'?'Do this yourself':'Failed',s.status==='done'?'on':'partial')+'</li>'}).join('')+'</ul>'+(r.complete?'':'<p class="section-note">Some steps failed. Review what remains before retrying.</p>');
+ if(r)html+='<h4>'+t('Last restore')+'</h4><ul class="member-list">'+r.steps.filter(function(s){return s.status!=='skipped'}).map(function(s){return '<li><span><strong>'+esc(s.label)+'</strong><br><span class="muted">'+esc(s.message)+'</span></span>'+chip(t(s.status==='done'?'Done':s.status==='manual'?'Do this yourself':'Failed'),s.status==='done'?'on':'partial')+'</li>'}).join('')+'</ul>'+(r.complete?'':'<p class="section-note">'+t('Some steps failed. Review what remains before retrying.')+'</p>');
  var pending=p?p.pending:0;
- if(v.confirm&&pending)html+='<div class="inline-confirm" role="group" aria-label="Confirm restore"><p><strong>Restore '+pending+' item'+(pending===1?'':'s')+'?</strong> Restores Samsung Home, restarts services Vetro stopped and ends DNS blocking. Vetro keeps running and keeps your settings. It checks each step and continues if one fails.</p><div class="row"><button class="primary" data-restore-confirm>Restore everything</button><button data-restore-cancel>Cancel</button></div></div>';
- else html+='<div class="quick-actions"><button data-restore-review '+(busy?'disabled':'')+'>'+(p?'Review again':'Review what will change')+'</button>'+(pending?'<button class="primary" data-restore-ask '+(busy?'disabled':'')+'>Restore everything…</button>':'')+'</div>';
+ if(v.confirm&&pending)html+='<div class="inline-confirm" role="group" aria-label="'+t('Confirm restore')+'"><p><strong>Restore '+pending+' item'+(pending===1?'':'s')+'?</strong> Restores Samsung Home, restarts services Vetro stopped and ends DNS blocking. Vetro keeps running and keeps your settings. It checks each step and continues if one fails.</p><div class="row"><button class="primary" data-restore-confirm>'+t('Restore everything')+'</button><button data-restore-cancel>'+t('Cancel')+'</button></div></div>';
+ else html+='<div class="quick-actions"><button data-restore-review '+(busy?'disabled':'')+'>'+t(p?'Review again':'Review what will change')+'</button>'+(pending?'<button class="primary" data-restore-ask '+(busy?'disabled':'')+'>'+t('Restore everything…')+'</button>':'')+'</div>';
  paint($('quickRestore'),html);
  renderRemove();
 }
@@ -1597,16 +1729,16 @@ function renderRemove(){
  if(!$('quickRemove'))return;
  var v=restoreView,p=v.plan,ready=!!p&&p.pending===0,busy=quickBusy||uiOperationBusy.restore,stepsOpen=$('removeSteps')&&$('removeSteps').open;
  var unread=p?p.items.filter(function(i){return i.state==='unknown'}).map(function(i){return i.label}):[];
- var html='<p class="section-note">Restore the TV first. If a step fails, you can still delete Vetro in step 3.</p><details class="removal-steps" id="removeSteps"'+(stepsOpen?' open':'')+'><summary id="removeStepsToggle">Removal steps</summary><ol class="steps">'
-  +'<li><strong>Optional: remove Vetro’s saved data.</strong> Deletes restore values, Remapper rules, MQTT settings, Shards and paired browsers after a restore. This cannot be undone.</li>'
-  +'<li><strong>Restart the TV.</strong> This clears the temporary changes and reloads Home.</li>'
-  +'<li><strong>Remove the app on the TV.</strong> Open <em>Apps</em>, open settings, select Vetro and choose <em>Delete</em>. Menu names vary by model and year.</li>'
-  +'<li><strong>Or with Apps2Samsung.</strong> If the TV menu lacks Delete, use Apps2Samsung on desktop or Android.</li>'
-  +'<li><strong>Developer Mode.</strong> If you turned it on only for Vetro, switch it off, or change <em>Host PC IP</em> back, in the same Apps screen.</li>'
-  +'<li><strong>Home Assistant.</strong> If you used Home Assistant, delete the TV device there to remove its sensors and controls.</li></ol></details>';
+ var html='<p class="section-note">'+t('Restore the TV first. If a step fails, you can still delete Vetro in step 3.')+'</p><details class="removal-steps" id="removeSteps"'+(stepsOpen?' open':'')+'><summary id="removeStepsToggle">'+t('Removal steps')+'</summary><ol class="steps">'
+  +t('<li><strong>Optional: remove Vetro’s saved data.</strong> Deletes restore values, Remapper rules, MQTT settings, Shards and paired browsers after a restore. This cannot be undone.</li>')
+  +t('<li><strong>Restart the TV.</strong> This clears the temporary changes and reloads Home.</li>')
+  +t('<li><strong>Remove the app on the TV.</strong> Open <em>Apps</em>, open settings, select Vetro and choose <em>Delete</em>. Menu names vary by model and year.</li>')
+  +t('<li><strong>Or with Apps2Samsung.</strong> If the TV menu lacks Delete, use Apps2Samsung on desktop or Android.</li>')
+  +t('<li><strong>Developer Mode.</strong> If you turned it on only for Vetro, switch it off, or change <em>Host PC IP</em> back, in the same Apps screen.</li>')
+  +t('<li><strong>Home Assistant.</strong> If you used Home Assistant, delete the TV device there to remove its sensors and controls.</li>')+'</ol></details>';
  if(v.erased)html+='<p class="section-note">Vetro’s saved data was removed'+(v.erased.left?' (a few items could not be deleted)':'')+'. Vetro keeps running until you remove the app; browsers stay paired until it restarts.</p>';
- else if(v.eraseConfirm&&ready)html+='<div class="inline-confirm" role="group" aria-label="Confirm removing the data"><p><strong>Delete Vetro’s saved data on the TV?</strong> Deletes restore values, settings, rules, Shards and pairings for good. The launcher is off and recorded changes are restored.'+(unread.length?' <strong>Could not be checked: '+esc(unread.join(', '))+'.</strong> If Vetro changed them, the values needed to restore them will be lost.':'')+'</p><div class="row"><button class="primary" data-erase-confirm>Delete the data</button><button data-erase-cancel>Cancel</button></div></div>';
- else html+='<div class="quick-actions"><button data-erase-ask '+(ready&&!busy?'':'disabled')+'>Remove Vetro’s saved data…</button></div>'+(ready?'':'<p class="section-note">Available after restore. You can delete the app from the TV at any time.</p>');
+ else if(v.eraseConfirm&&ready)html+='<div class="inline-confirm" role="group" aria-label="'+t('Confirm removing the data')+'"><p><strong>Delete Vetro’s saved data on the TV?</strong> Deletes restore values, settings, rules, Shards and pairings for good. The launcher is off and recorded changes are restored.'+(unread.length?' <strong>Could not be checked: '+esc(unread.join(', '))+'.</strong> If Vetro changed them, the values needed to restore them will be lost.':'')+'</p><div class="row"><button class="primary" data-erase-confirm>'+t('Delete the data')+'</button><button data-erase-cancel>'+t('Cancel')+'</button></div></div>';
+ else html+='<div class="quick-actions"><button data-erase-ask '+(ready&&!busy?'':'disabled')+'>'+t('Remove Vetro’s saved data…')+'</button></div>'+(ready?'':'<p class="section-note">'+t('Available after restore. You can delete the app from the TV at any time.')+'</p>');
  replaceControls($('quickRemove'),html,['id','data-erase-ask','data-erase-cancel','data-erase-confirm']);
 }
 function loadRestorePlan(){
@@ -1614,55 +1746,55 @@ function loadRestorePlan(){
  return api('/restore').then(function(d){restoreView.plan=d}).catch(function(e){restoreView.error=e.message}).finally(function(){restoreView.loading=false;renderRestore()});
 }
 function runRestore(){
- if(quickBusy||winsBusy||keepBusy||uiOperationBusy.restore){say('Wait for the current action to finish.');return}
+ if(quickBusy||winsBusy||keepBusy||uiOperationBusy.restore){say(t('Wait for the current action to finish.'));return}
  restoreView.confirm=false;quickBusy=true;renderRestore();
- return runUiOperation('restore','Restore the TV','TV',null,function(mark){return api('/restore',{action:'run'}).then(function(d){
+ return runUiOperation('restore',t('Restore the TV'),'TV',null,function(mark){return api('/restore',{action:'run'}).then(function(d){
   restoreView.result=d;
   var done=d.steps.filter(function(s){return s.status==='done'}).length,bad=d.steps.filter(function(s){return s.status==='failed'}).length;
   var message=done+' step'+(done===1?'':'s')+' done'+(bad?', '+bad+' failed':'')+'.'+(d.complete?' Every recorded change is put back.':' Review again to see what is left.');
-  mark(message,'Checked on the TV');
-  return Promise.all([api('/restore').then(function(plan){restoreView.plan=plan}).catch(function(){}),loadApps(false,true)]).then(function(){return {state:d.complete?'success':'warning',resultLabel:'Checked on the TV',message:message}});
+  mark(message,t('Checked on the TV'));
+  return Promise.all([api('/restore').then(function(plan){restoreView.plan=plan}).catch(function(){}),loadApps(false,true)]).then(function(){return {state:d.complete?'success':'warning',resultLabel:t('Checked on the TV'),message:message}});
  })}).finally(function(){quickBusy=false;loadQuick(true)});
 }
 function eraseVetroData(){
- if(quickBusy||winsBusy||keepBusy||uiOperationBusy.restore){say('Wait for the current action to finish.');return}
+ if(quickBusy||winsBusy||keepBusy||uiOperationBusy.restore){say(t('Wait for the current action to finish.'));return}
  restoreView.eraseConfirm=false;quickBusy=true;renderRestore();
- return runUiOperation('restore','Remove Vetro’s saved data','TV',null,function(mark){return api('/restore',{action:'erase'}).then(function(d){
-  restoreView.erased=d;var message='Vetro’s saved data was removed.';mark(message,'Removed');return {resultLabel:'Removed',message:message};
+ return runUiOperation('restore',t('Remove Vetro’s saved data'),'TV',null,function(mark){return api('/restore',{action:'erase'}).then(function(d){
+  restoreView.erased=d;var message=t('Vetro’s saved data was removed.');mark(message,t('Removed'));return {resultLabel:t('Removed'),message:message};
  })}).finally(function(){quickBusy=false;renderRestore()});
 }
 // --- Save settings / Load settings (settings-backup.js): the service reads the file and says what would change; the page then
 // makes those requests itself, one at a time, the same ones its own switches make. Nothing changes until Apply is confirmed. ---
 var backupView={plan:null,name:'',error:null,note:'',confirm:false,result:null,busy:false};
 var BACKUP_LABELS={launcher:'Launcher',tuner:'Vetro TV Tuner',remapper:'Remapper',essentials:'Essential settings',performance:'Extra performance mode',keepRemoved:'Keep removed apps removed',quickSettings:'Quick settings',dns:'DNS blocking',mqtt:'MQTT',shards:'Shards'};
-function backupNames(list){return list.map(function(n){return BACKUP_LABELS[n]||n}).join(', ')}
+function backupNames(list){return list.map(function(n){return t(BACKUP_LABELS[n]||n)}).join(', ')}
 function renderBackup(){
  if(!$('quickBackup'))return;
  var v=backupView,p=v.plan,busy=v.busy||quickBusy,n=p?p.steps.length:0;
- var html='<p class="section-note">Exports your Vetro choices to a file, to import them after a firmware update, a reset or on another TV. Importing first lists what would change; nothing changes until you apply it. The file has your MQTT server and user name, Remapper rules and blocked domains, never passwords or pairing: keep it private.</p>'
-  +'<div class="quick-actions"><button data-backup-save '+(busy?'disabled':'')+'>Export settings file</button><label class="file-pick file-button"><input type="file" accept=".json,application/json" data-backup-file'+(busy?' disabled':'')+'><span>Import settings file</span></label></div>';
+ var html='<p class="section-note">'+t('Exports your Vetro choices to a file, to import them after a firmware update, a reset or on another TV. Importing first lists what would change; nothing changes until you apply it. The file has your MQTT server and user name, Remapper rules and blocked domains, never passwords or pairing: keep it private.')+'</p>'
+  +'<div class="quick-actions"><button data-backup-save '+(busy?'disabled':'')+'>'+t('Export settings file')+'</button><label class="file-pick file-button"><input type="file" accept=".json,application/json" data-backup-file'+(busy?' disabled':'')+'><span>'+t('Import settings file')+'</span></label></div>';
  if(v.note)html+='<p class="section-note" role="status">'+esc(v.note)+'</p>';
  if(v.error)html+='<p class="section-note" role="alert">'+esc(v.error)+'</p>';
  if(p){
-  html+='<h4>'+esc(v.name||'Settings file')+(p.appVersion?' · Vetro '+esc(p.appVersion):'')+(p.savedAt?' · '+esc(p.savedAt.slice(0,10)):'')+'</h4>';
-  if(n)html+='<ul class="member-list">'+p.steps.map(function(s){return '<li><span><strong>'+esc(s.label)+'</strong><br><span class="muted">'+esc(BACKUP_LABELS[s.section]||s.section)+'</span></span>'+chip(s.confirm?'Switches apps off':'Will change','partial')+'</li>'}).join('')+'</ul>';
+  html+='<h4>'+esc(v.name||t('Settings file'))+(p.appVersion?' · Vetro '+esc(p.appVersion):'')+(p.savedAt?' · '+esc(p.savedAt.slice(0,10)):'')+'</h4>';
+  if(n)html+='<ul class="member-list">'+p.steps.map(function(s){return '<li><span><strong>'+esc(s.label)+'</strong><br><span class="muted">'+esc(t(BACKUP_LABELS[s.section]||s.section))+'</span></span>'+chip(t(s.confirm?'Switches apps off':'Will change'),'partial')+'</li>'}).join('')+'</ul>';
   else html+='<p class="section-note">Nothing to change: this TV already has these settings'+(p.blocked.length||p.skipped.length?', apart from what is listed below':'')+'.</p>';
-  var other=p.blocked.map(function(b){return [b,'Needs root']}).concat(p.skipped.map(function(b){return [b,'Not loaded']}));
+  var other=p.blocked.map(function(b){return [b,t('Needs root')]}).concat(p.skipped.map(function(b){return [b,t('Not loaded')]}));
   if(other.length)html+='<details'+(n?'':' open')+'><summary>'+other.length+' item'+(other.length===1?'':'s')+' not loaded</summary><ul class="member-list">'+other.map(function(o){return '<li><span><strong>'+esc(o[0].label)+'</strong><br><span class="muted">'+esc(o[0].reason)+'</span></span>'+chip(o[1],'partial')+'</li>'}).join('')+'</ul></details>';
   if(p.dropped.length)html+='<p class="section-note">Not readable in the file: '+esc(backupNames(p.dropped))+'.</p>';
   if(p.notRead.length)html+='<p class="section-note">Not in the file (the TV it came from could not read them): '+esc(backupNames(p.notRead))+'.</p>';
   var off=p.steps.filter(function(s){return s.confirm}).length;
-  if(v.confirm&&n)html+='<div class="inline-confirm" role="group" aria-label="Confirm loading the settings"><p><strong>Apply '+n+' change'+(n===1?'':'s')+'?</strong> Vetro makes them one at a time and continues if one fails.'+(off?' <strong>This switches off '+off+' Quick settings group'+(off===1?'':'s')+' on this TV.</strong>':'')+'</p><div class="row"><button class="primary" data-backup-confirm>Apply</button><button data-backup-cancel>Cancel</button></div></div>';
+  if(v.confirm&&n)html+='<div class="inline-confirm" role="group" aria-label="'+t('Confirm loading the settings')+'"><p><strong>Apply '+n+' change'+(n===1?'':'s')+'?</strong> Vetro makes them one at a time and continues if one fails.'+(off?' <strong>This switches off '+off+' Quick settings group'+(off===1?'':'s')+' on this TV.</strong>':'')+'</p><div class="row"><button class="primary" data-backup-confirm>'+t('Apply')+'</button><button data-backup-cancel>'+t('Cancel')+'</button></div></div>';
   else if(n)html+='<div class="quick-actions"><button class="primary" data-backup-ask '+(busy?'disabled':'')+'>Apply '+n+' change'+(n===1?'':'s')+'…</button></div>';
  }
  var r=v.result;
- if(r&&r.length)html+='<h4>Last load</h4><ul class="member-list">'+r.map(function(s){return '<li><span><strong>'+esc(s.label)+'</strong><br><span class="muted">'+esc(s.message)+'</span></span>'+chip(s.ok?'Done':'Failed',s.ok?'on':'partial')+'</li>'}).join('')+'</ul>';
+ if(r&&r.length)html+='<h4>'+t('Last load')+'</h4><ul class="member-list">'+r.map(function(s){return '<li><span><strong>'+esc(s.label)+'</strong><br><span class="muted">'+esc(s.message)+'</span></span>'+chip(t(s.ok?'Done':'Failed'),s.ok?'on':'partial')+'</li>'}).join('')+'</ul>';
  replaceControls($('quickBackup'),html,['data-backup-save','data-backup-file','data-backup-ask','data-backup-confirm','data-backup-cancel']);
 }
 function saveBackup(){
- if(backupView.busy)return;backupView.busy=true;backupView.error=null;backupView.note='Reading the settings…';renderBackup();
+ if(backupView.busy)return;backupView.busy=true;backupView.error=null;backupView.note=t('Reading the settings…');renderBackup();
  return api('/settings-file').then(function(d){
-  if(d.format!=='vetro-settings'||!d.sections)throw Error('Unexpected answer from the TV.');
+  if(d.format!=='vetro-settings'||!d.sections)throw Error(t('Unexpected answer from the TV.'));
   var url=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)+'\\n'],{type:'application/json'})),a=document.createElement('a');
   a.href=url;a.download='vetro-settings-'+String(d.savedAt||'').slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},60000);
   var missing=Object.keys(d.notRead||{}),root=missing.filter(function(k){return d.notRead[k]==='needs-root'});
@@ -1675,8 +1807,8 @@ function loadBackupFile(f){
  var rd=new FileReader();
  rd.onerror=function(){backupView.error='Could not read '+f.name+'.';renderBackup()};
  rd.onload=function(){var file;try{file=JSON.parse(String(rd.result))}catch(x){backupView.error=f.name+' is not a Vetro settings file.';return renderBackup()}
-  backupView.busy=true;backupView.note='Comparing the file with this TV…';renderBackup();
-  api('/settings-file/plan',{file:file}).then(function(p){if(!p||!Array.isArray(p.steps))throw Error('Unexpected answer from the TV.');backupView.plan=p;backupView.note=''})
+  backupView.busy=true;backupView.note=t('Comparing the file with this TV…');renderBackup();
+  api('/settings-file/plan',{file:file}).then(function(p){if(!p||!Array.isArray(p.steps))throw Error(t('Unexpected answer from the TV.'));backupView.plan=p;backupView.note=''})
    .catch(function(e){backupView.note='';backupView.error=e.message}).finally(function(){backupView.busy=false;renderBackup()});
  };
  rd.readAsText(f);
@@ -2872,20 +3004,20 @@ if(typeof window!=='undefined'&&window.addEventListener)window.addEventListener(
 var updateState=null,updateIndex=null,updateBusy=false,updateArmed=false;
 function updateText(m){var el=$('updateStatus');if(el)el.textContent=m}
 function updateButtons(){var s=updateState||{};$('checkUpdate').disabled=updateBusy||!s.configured;$('rollbackUpdate').hidden=!s.canRollBack;$('rollbackUpdate').disabled=updateBusy;$('applyUpdate').disabled=updateBusy}
-function loadUpdate(){return api('/update').then(function(s){updateState=s;$('updateVersion').textContent='Installed: Vetro '+s.version+(s.configured?'':' · updates are installed with Apps2Samsung');if(s.last&&s.last.state==='rolled-back')updateText('The last update did not start, so Vetro went back to '+s.last.to+'.');updateButtons()}).catch(function(e){$('updateVersion').textContent='Update information unavailable.';updateText(e.message+'. Reload this page to try again.')})}
+function loadUpdate(){return api('/update').then(function(s){updateState=s;$('updateVersion').textContent='Installed: Vetro '+s.version+(s.configured?'':' · updates are installed with Apps2Samsung');if(s.last&&s.last.state==='rolled-back')updateText('The last update did not start, so Vetro went back to '+s.last.to+'.');updateButtons()}).catch(function(e){$('updateVersion').textContent=t('Update information unavailable.');updateText(e.message+'. Reload this page to try again.')})}
 function updateFetch(url,kind){return fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw Error(r.status===404&&kind==='update list'?'No update has been published yet.':'GitHub answered '+r.status+' for the '+kind);return kind==='update list'?r.json():r.text()})}
 var updateAvail=null,AUTO_KEY='vetro.autoUpdateCheck',AUTO_EVERY=6*3600000;
-function showUpdateIndex(ix,quiet){if(!ix||!SHA256_RE.test(ix.sha256||'')||!UPDATE_FILE_RE.test(ix.file||''))throw Error('Unexpected update list');updateIndex=ix;updateAvail=null;updateArmed=false;$('applyUpdate').hidden=true;if(!verNewer(ix.version,updateState.version)){if(!quiet)updateText('Vetro '+updateState.version+' is the latest version.');return}if(ix.shell>updateState.shell){updateAvail='reinstall';updateText('Vetro '+ix.version+' changes the package itself. Install it again with Apps2Samsung.');return}updateAvail='apply';updateText('Vetro '+ix.version+' is available.');$('applyUpdate').textContent='Update to '+ix.version;$('applyUpdate').hidden=false}
+function showUpdateIndex(ix,quiet){if(!ix||!SHA256_RE.test(ix.sha256||'')||!UPDATE_FILE_RE.test(ix.file||''))throw Error(t('Unexpected update list'));updateIndex=ix;updateAvail=null;updateArmed=false;$('applyUpdate').hidden=true;if(!verNewer(ix.version,updateState.version)){if(!quiet)updateText('Vetro '+updateState.version+' is the latest version.');return}if(ix.shell>updateState.shell){updateAvail='reinstall';updateText('Vetro '+ix.version+' changes the package itself. Install it again with Apps2Samsung.');return}updateAvail='apply';updateText('Vetro '+ix.version+' is available.');$('applyUpdate').textContent='Update to '+ix.version;$('applyUpdate').hidden=false}
 function setNoticeDot(tab,text){var b=document.querySelector('[data-tab="'+tab+'"]');if(!b)return;var d=b.querySelector('.notice-dot');if(!text){if(d)d.remove();return}if(!d){d=document.createElement('span');d.className='notice-dot';d.setAttribute('role','img');b.appendChild(d)}d.title=text;d.setAttribute('aria-label',text)}
 function noticeDots(){var n=((pluginData||{}).plugins||[]).filter(function(p){return pluginUpdate(p)}).length;setNoticeDot('quick',updateAvail?(updateAvail==='apply'?'A Vetro update is available':'A new Vetro version needs a reinstall'):'');setNoticeDot('plugins',n?(n===1?'A Shard update is available':n+' Shard updates are available'):'')}
 function autoCheckOn(){try{return localStorage.getItem(AUTO_KEY)==='1'}catch(e){return false}}
 function autoNotices(){if(!autoCheckOn())return;if(updateState&&updateState.configured&&!updateBusy&&!updateArmed)updateFetch(updateState.source+'update-index.json','update list').then(function(ix){if(!updateBusy&&!updateArmed){showUpdateIndex(ix,true);noticeDots()}}).catch(function(){});if(registryUrl()&&!registryLoading){registryChecked=true;loadRegistry().then(function(){if(registryError)registryChecked=false})}}
 $('autoUpdateCheck').checked=autoCheckOn();
 $('autoUpdateCheck').onchange=function(){var on=this.checked,note=$('autoUpdateNote');try{localStorage.setItem(AUTO_KEY,on?'1':'0')}catch(e){this.checked=false;note.textContent='This browser does not allow saving the setting.';return}note.textContent=on?'On for this browser. Looking now…':'Off. Check for update contacts GitHub.';if(on)autoNotices()};
-$('checkUpdate').onclick=function(){updateBusy=true;updateArmed=false;$('applyUpdate').hidden=true;updateButtons();updateText('Asking GitHub…');updateFetch(updateState.source+'update-index.json','update list').then(function(ix){showUpdateIndex(ix,false);noticeDots()}).catch(function(e){updateText('Could not check: '+e.message)}).finally(function(){updateBusy=false;updateButtons()})};
-function waitForVersion(v,tries){fetch('/status',{cache:'no-store',credentials:'same-origin'}).then(function(r){return r.json()}).then(function(d){if(d&&d.app&&d.app.version===v){updateText('Updated to Vetro '+v+'.');setTimeout(function(){location.reload()},1500);return}throw Error('old')}).catch(function(){if(tries>100){updateBusy=false;updateButtons();updateText('Vetro did not come back with the new version yet. If it does not, it puts the old one back by itself: reload this page in a minute.');return}setTimeout(function(){waitForVersion(v,(tries||0)+1)},3000)})}
-$('applyUpdate').onclick=function(){var ix=updateIndex;if(!ix||updateAvail!=='apply')return;if(!updateArmed){updateArmed=true;this.textContent='Confirm: update to '+ix.version+' and restart Vetro';return}updateArmed=false;updateBusy=true;$('applyUpdate').hidden=true;updateButtons();updateText('Downloading the update…');updateFetch(updateState.source+ix.file,'update').then(function(text){updateText('Sending it to the TV…');return fetch('/update/apply',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'text/plain','x-vetro-sha256':ix.sha256},body:text})}).then(function(r){return r.json().then(function(d){if(!r.ok||!d.ok)throw Error(d.error||'The TV refused the update');return d})}).then(function(){updateText('Updating… Vetro restarts in a few seconds.');waitForVersion(ix.version,0)}).catch(function(e){updateBusy=false;updateButtons();updateText('Update failed: '+e.message)})};
-$('rollbackUpdate').onclick=function(){updateBusy=true;updateButtons();updateText('Putting the previous version back…');api('/update/rollback',{}).then(function(d){updateText('Restarting with Vetro '+d.to+'…');setTimeout(function(){location.reload()},15000)}).catch(function(e){updateBusy=false;updateButtons();updateText(e.message)})};
+$('checkUpdate').onclick=function(){updateBusy=true;updateArmed=false;$('applyUpdate').hidden=true;updateButtons();updateText(t('Asking GitHub…'));updateFetch(updateState.source+'update-index.json','update list').then(function(ix){showUpdateIndex(ix,false);noticeDots()}).catch(function(e){updateText('Could not check: '+e.message)}).finally(function(){updateBusy=false;updateButtons()})};
+function waitForVersion(v,tries){fetch('/status',{cache:'no-store',credentials:'same-origin'}).then(function(r){return r.json()}).then(function(d){if(d&&d.app&&d.app.version===v){updateText('Updated to Vetro '+v+'.');setTimeout(function(){location.reload()},1500);return}throw Error('old')}).catch(function(){if(tries>100){updateBusy=false;updateButtons();updateText(t('Vetro did not come back with the new version yet. If it does not, it puts the old one back by itself: reload this page in a minute.'));return}setTimeout(function(){waitForVersion(v,(tries||0)+1)},3000)})}
+$('applyUpdate').onclick=function(){var ix=updateIndex;if(!ix||updateAvail!=='apply')return;if(!updateArmed){updateArmed=true;this.textContent='Confirm: update to '+ix.version+' and restart Vetro';return}updateArmed=false;updateBusy=true;$('applyUpdate').hidden=true;updateButtons();updateText(t('Downloading the update…'));updateFetch(updateState.source+ix.file,'update').then(function(text){updateText(t('Sending it to the TV…'));return fetch('/update/apply',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'text/plain','x-vetro-sha256':ix.sha256},body:text})}).then(function(r){return r.json().then(function(d){if(!r.ok||!d.ok)throw Error(d.error||t('The TV refused the update'));return d})}).then(function(){updateText(t('Updating… Vetro restarts in a few seconds.'));waitForVersion(ix.version,0)}).catch(function(e){updateBusy=false;updateButtons();updateText('Update failed: '+e.message)})};
+$('rollbackUpdate').onclick=function(){updateBusy=true;updateButtons();updateText(t('Putting the previous version back…'));api('/update/rollback',{}).then(function(d){updateText('Restarting with Vetro '+d.to+'…');setTimeout(function(){location.reload()},15000)}).catch(function(e){updateBusy=false;updateButtons();updateText(e.message)})};
 // The live countdown is not drawn while the page is hidden; it is right again as soon as the page shows.
 document.addEventListener('visibilitychange',function(){if(!document.hidden)liveStatus()});
 // The shortcut list is read when the Remapper or Home Assistant opens (both read it again there), not at start.
