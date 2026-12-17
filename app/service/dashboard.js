@@ -263,7 +263,32 @@ var I18N={es:{
  'Sound Sensor and Pet Care':'Sensor de sonido y Pet Care',
  'Sound Sensor, the sound detection the TV offers to SmartThings, and the Pet Care widget. The light sensor and the TV’s adaptive sound are not part of it.':'Sensor de sonido para SmartThings y el widget Pet Care. El sensor de luz y el sonido adaptativo no forman parte de esto.',
  'Internet browser':'Navegador web',
- 'Gallery':'Galería'
+ 'Gallery':'Galería',
+ // Quick settings → Uninstall
+ ': switched off, still on the TV.':': desactivadas, siguen en la TV.',
+ ': deleted from the TV, to free space.':': eliminadas de la TV para liberar espacio.',
+ 'Uninstall apps that came with the TV':'Desinstalar apps incluidas en la TV',
+ 'Deletes the app and frees its space. To get it back, install it again from Samsung’s Apps, where it is offered.':'Elimina la app y libera su espacio. Para recuperarla, instálala de nuevo desde Apps de Samsung si está disponible.',
+ 'Removed apps':'Apps eliminadas',
+ 'Retry':'Reintentar',
+ 'No apps available to uninstall here.':'No hay apps disponibles para desinstalar aquí.',
+ 'lists every app.':'muestra todas las apps.',
+ 'Uninstalling…':'Desinstalando…',
+ 'The list could not be read.':'No se pudo leer la lista.',
+ 'Uninstalled':'Desinstalada',
+ 'Partly uninstalled':'Desinstalada parcialmente',
+ 'Not uninstalled':'No desinstalada',
+ 'The uninstall failed.':'Falló la desinstalación.',
+ 'The TV timed out. Check the refreshed list before retrying.':'La TV tardó demasiado. Comprueba la lista actualizada antes de reintentar.',
+ 'Apps you uninstall here or in Apps and processes stay off the TV. Install one again yourself and Vetro takes it off the list.':'Las apps que desinstales aquí o en Apps y procesos no volverán a la TV. Si instalas una tú mismo, Vetro la quita de la lista.',
+ 'Vetro adds listed apps to Samsung’s removal list, so Samsung does not put them back. Every 10 minutes it looks for listed apps that are installed again: those were installed by you, so they stay and leave the list. Only apps removed after you turn the switch on are added. Turning it off removes Vetro’s entries from Samsung’s list.':'Vetro añade las apps de la lista a la lista de eliminación de Samsung, para que Samsung no las vuelva a poner. Cada 10 minutos busca apps de la lista que estén instaladas otra vez: esas las instalaste tú, así que se quedan y salen de la lista. Solo se añaden las apps eliminadas después de activar el interruptor. Al desactivarlo se quitan las entradas de Vetro de la lista de Samsung.',
+ 'Allow again':'Permitir de nuevo',
+ 'Undo · Keep removed apps removed':'Deshacer · Mantener borradas las apps quitadas',
+ 'Allow removed app again':'Permitir de nuevo la app quitada',
+ 'On: apps you remove from now on stay off the TV.':'Activado: las apps que quites desde ahora no volverán a la TV.',
+ 'Off: the ids Vetro added are taken out of Samsung’s list; the saved list of apps is kept.':'Desactivado: se quitan de la lista de Samsung los IDs añadidos por Vetro; la lista guardada se conserva.',
+ 'Saved, not applied':'Guardado, sin aplicar',
+ 'Keep removed unreadable':'No se pudo leer Mantener quitadas'
 }};
 var aboutPhoto=require('./about-photo.js');
 var tunerPage=require('./tuner-page.js');
@@ -770,7 +795,7 @@ function translateStatic(root){if(LANG==='en'||!root||typeof document.createTree
 (function(){var box=typeof document!=='undefined'&&document.getElementById&&document.getElementById('langPick');if(!box||!box.querySelectorAll)return;
  Array.prototype.forEach.call(box.querySelectorAll('button[data-lang]'),function(b){var on=b.getAttribute('data-lang')===LANG;b.setAttribute('aria-pressed',on?'true':'false');
   b.onclick=function(){if(!on)location.search='?lang='+b.getAttribute('data-lang')}})})();
-if(LANG!=='en'&&typeof document!=='undefined'&&document.documentElement){document.documentElement.lang=LANG;['sidebar','pageTitle','pageSubtitle','quickTabs'].forEach(function(id){translateStatic(document.getElementById(id))});translateStatic(document.getElementById('quickPanel-general'));translateStatic(document.getElementById('quickPanel-privacy'));translateStatic(document.getElementById('quickPanel-voice'));translateStatic(document.getElementById('quickPanel-memory'))}
+if(LANG!=='en'&&typeof document!=='undefined'&&document.documentElement){document.documentElement.lang=LANG;['sidebar','pageTitle','pageSubtitle','quickTabs'].forEach(function(id){translateStatic(document.getElementById(id))});translateStatic(document.getElementById('quickPanel-general'));translateStatic(document.getElementById('quickPanel-privacy'));translateStatic(document.getElementById('quickPanel-voice'));translateStatic(document.getElementById('quickPanel-memory'));translateStatic(document.getElementById('quickPanel-uninstall'))}
 /* Regular expressions are built once, here, before any function can run. */
 var HTML_SPECIAL_RE=/[&<>"']/g,MIXED_RE=/Mixed/,UNKNOWN_RE=/Unknown/,ENABLED_RE=/^enabled/,KEY_CODE_RE=/^\\d{1,3}$/,SPACES_RE=/\\s+/,NETWORK_QUERY_RE=/^(network)$/,SOURCES_QUERY_RE=/input|source|hdmi/,DEVICE_QUERY_RE=/model|firmware|region|smart hub/,VERSION_RE=/^\\d+(\\.\\d+)*$/,SHA256_I_RE=/^[0-9a-f]{64}$/i,SHA256_RE=/^[0-9a-f]{64}$/,UPDATE_FILE_RE=/^vetro-update-[0-9.]+[.]json$/;
 var inventory=[], appNameCount={}, rules=[], reservedKeys=[], remapTuner=false, selected=null, feedbackTimer, lastSeq=0, lastDevice=null, closeFocus=null;
@@ -1587,34 +1612,34 @@ function showQuickTab(id){quickTab=id;quickTabReads(id);document.querySelectorAl
 $('quickTabs').onclick=function(e){var b=e.target.closest&&e.target.closest('[data-quick-tab]');if(b)showQuickTab(b.dataset.quickTab)};
 // Keep removed apps removed (keep-removed.js): a global switch, in the General tab. The idea and the mechanism are zabique’s.
 function keepItem(){
- var k=quickData.keep,title='Keep removed apps removed',n=k?k.packages.length:0,state='',control='',extra='';
- if(!k)state=chip(quickData.keepError||'Reading…',quickData.keepError?'partial':'');
+ var k=quickData.keep,title=t('Keep removed apps removed'),n=k?k.packages.length:0,state='',control='',extra='';
+ if(!k)state=chip(t(quickData.keepError||'Reading…'),quickData.keepError?'partial':'');
  else{
   var src=k.last&&k.last.source&&k.last.source.error;
-  state=k.enabled?chip('On · '+n+' app'+(n===1?'':'s')+' on the list','on'):chip(n?'Off · '+n+' app'+(n===1?'':'s')+' saved, not kept off':'Off');
+  state=k.enabled?chip('On · '+n+' app'+(n===1?'':'s')+' on the list','on'):chip(n?'Off · '+n+' app'+(n===1?'':'s')+' saved, not kept off':t('Off'));
   if(k.enabled&&src)state+=chip('Samsung’s list could not be updated · '+src,'partial');
   var back=k.history&&k.history.length?k.history[k.history.length-1]:null;
   if(back&&Array.isArray(back.allowed)&&back.allowed.length)state+=chip(back.allowed.join(', ')+' installed again · left installed, off the list');
   control=switchMarkup('data-keep-switch',k.enabled,quickBusy||winsBusy||keepBusy,title);
-  extra=n?'<details><summary>'+n+' app'+(n===1?'':'s')+' on the list</summary><ul class="member-list">'+k.packages.map(function(id){return '<li><span class="small-mono">'+esc(id)+'</span><button data-keep-allow="'+esc(id)+'"'+(keepBusy?' disabled':'')+'>Allow again</button></li>'}).join('')+'</ul></details>':'';
+  extra=n?'<details><summary>'+n+' app'+(n===1?'':'s')+' on the list</summary><ul class="member-list">'+k.packages.map(function(id){return '<li><span class="small-mono">'+esc(id)+'</span><button data-keep-allow="'+esc(id)+'"'+(keepBusy?' disabled':'')+'>'+t('Allow again')+'</button></li>'}).join('')+'</ul></details>':'';
  }
- return quickItem('keep-removed',title,'Apps you uninstall here or in Apps and processes stay off the TV. Install one again yourself and Vetro takes it off the list.',state,control,
-  extra+'<details><summary>What this changes</summary><p>'+esc('Vetro adds listed apps to Samsung’s removal list, so Samsung does not put them back. Every 10 minutes it looks for listed apps that are installed again: those were installed by you, so they stay and leave the list. Only apps removed after you turn the switch on are added. Turning it off removes Vetro’s entries from Samsung’s list.')+'</p></details>');
+ return quickItem('keep-removed',title,t('Apps you uninstall here or in Apps and processes stay off the TV. Install one again yourself and Vetro takes it off the list.'),state,control,
+  extra+'<details><summary>'+t('What this changes')+'</summary><p>'+esc(t('Vetro adds listed apps to Samsung’s removal list, so Samsung does not put them back. Every 10 minutes it looks for listed apps that are installed again: those were installed by you, so they stay and leave the list. Only apps removed after you turn the switch on are added. Turning it off removes Vetro’s entries from Samsung’s list.'))+'</p></details>');
 }
 var keepBusy=false;
 function setKeep(action,packages){
  if(quickBusy||winsBusy||keepBusy)return;keepBusy=true;renderQuick();
- var label=action==='enable'?'Keep removed apps removed':action==='disable'?'Undo · Keep removed apps removed':'Allow removed app again';
+ var label=t(action==='enable'?'Keep removed apps removed':action==='disable'?'Undo · Keep removed apps removed':'Allow removed app again');
  // The service answers {ok:false, enabled, packages} when the switch was saved but Samsung's list was not updated: api() throws on it, the state is in e.data.
- return runUiOperation('keep',label,'Quick settings',null,function(mark){return api('/keep-removed',{action:action,packages:packages}).then(null,function(e){var d=e&&e.data;if(!d||typeof d.enabled!=='boolean')throw e;if(!Array.isArray(d.packages))d.packages=quickData.keep&&quickData.keep.packages||[];d.ok=false;return d}).then(function(d){
+ return runUiOperation('keep',label,t('Quick settings'),null,function(mark){return api('/keep-removed',{action:action,packages:packages}).then(null,function(e){var d=e&&e.data;if(!d||typeof d.enabled!=='boolean')throw e;if(!Array.isArray(d.packages))d.packages=quickData.keep&&quickData.keep.packages||[];d.ok=false;return d}).then(function(d){
   quickData.keep=d;quickReadAt.keep=Date.now();
-  var message=action==='enable'?'On: apps you remove from now on stay off the TV.':action==='disable'?'Off: the ids Vetro added are taken out of Samsung’s list; the saved list of apps is kept.':'Allowed again: Samsung may install '+String((packages||[])[0]||'this app')+' again.';
-  if(d.ok===false){var why=d.last&&d.last.source&&d.last.source.error||d.error||'Samsung’s list could not be updated';return {state:'warning',resultLabel:'Saved, not applied',message:message+' But '+why+'.'};}
-  mark(message,'Checked on the TV');
-  return {resultLabel:'Checked on the TV',message:message};
+  var message=action==='enable'?t('On: apps you remove from now on stay off the TV.'):action==='disable'?t('Off: the ids Vetro added are taken out of Samsung’s list; the saved list of apps is kept.'):'Allowed again: Samsung may install '+String((packages||[])[0]||'this app')+' again.';
+  if(d.ok===false){var why=d.last&&d.last.source&&d.last.source.error||d.error||'Samsung’s list could not be updated';return {state:'warning',resultLabel:t('Saved, not applied'),message:message+' But '+why+'.'};}
+  mark(message,t('Checked on the TV'));
+  return {resultLabel:t('Checked on the TV'),message:message};
  })}).finally(function(){keepBusy=false;renderQuick();});
 }
-function loadKeep(){quickData.keepError=null;return api('/keep-removed').then(function(d){if(typeof d.enabled!=='boolean'||!Array.isArray(d.packages))throw Error('Keep removed unreadable');quickData.keep=d;quickReadAt.keep=Date.now();}).catch(function(e){quickData.keepError=e.message;}).finally(renderQuick);}
+function loadKeep(){quickData.keepError=null;return api('/keep-removed').then(function(d){if(typeof d.enabled!=='boolean'||!Array.isArray(d.packages))throw Error(t('Keep removed unreadable'));quickData.keep=d;quickReadAt.keep=Date.now();}).catch(function(e){quickData.keepError=e.message;}).finally(renderQuick);}
 function renderQuick(){
  if(!$('quickTracking'))return;
  // Each group's state once per redraw, shared by the filters and the switch (markers never make a group unavailable); not kept.
@@ -1881,43 +1906,43 @@ var uninstallView={items:null,error:null,loading:false,confirm:null,busy:null,re
 function uninstallSize(n){return typeof n!=='number'||!(n>0)?'':n<1048576?Math.max(1,Math.round(n/1024))+' KB':Math.round(n/1048576)+' MB'}
 function loadUninstall(){
  if(uninstallView.busy)return;uninstallView.loading=true;uninstallView.error=null;renderUninstall();
- return api('/quick/uninstall').then(function(d){if(d.error)throw Error(d.error);if(!Array.isArray(d.items))throw Error('The list could not be read.');uninstallView.items=d.items;quickReadAt.uninstall=Date.now()}).catch(function(e){uninstallView.error=e.message}).finally(function(){uninstallView.loading=false;renderUninstall()});
+ return api('/quick/uninstall').then(function(d){if(d.error)throw Error(d.error);if(!Array.isArray(d.items))throw Error(t('The list could not be read.'));uninstallView.items=d.items;quickReadAt.uninstall=Date.now()}).catch(function(e){uninstallView.error=e.message}).finally(function(){uninstallView.loading=false;renderUninstall()});
 }
 function renderUninstall(){
  var box=$('quickUninstall');if(!box)return;var v=uninstallView,items=v.items,r=v.result,html='';
- if(v.error)html='<div class="alert-row" role="alert"><p>'+esc(v.error)+'</p><button type="button" data-uninstall-retry>Retry</button></div>';
- else if(!items)html='<p class="section-note">Reading the TV…</p>';
+ if(v.error)html='<div class="alert-row" role="alert"><p>'+esc(v.error)+'</p><button type="button" data-uninstall-retry>'+t('Retry')+'</button></div>';
+ else if(!items)html='<p class="section-note">'+t('Reading the TV…')+'</p>';
  else{
   var here=r&&items.some(function(it){return it.id===r.id});
   if(r&&r.ok)html+='<p class="section-note" role="status">'+esc(r.label)+' uninstalled.</p>';
   else if(r&&!here)html+='<div class="alert-row" role="status"><p>'+esc(r.label+': '+r.error+(r.part?' '+r.part:''))+'</p></div>';
-  if(!items.length)html+='<p class="section-note">No apps available to uninstall here. <button type="button" class="link-button" data-quick-open="apps">Apps and processes</button> lists every app.</p>';
+  if(!items.length)html+='<p class="section-note">'+t('No apps available to uninstall here.')+' <button type="button" class="link-button" data-quick-open="apps">'+t('Apps and processes')+'</button> '+t('lists every app.')+'</p>';
   else html+='<div class="uninstall-list">'+items.map(function(it){
    var size=uninstallSize(it.size),busy=v.busy===it.id,lock=!!v.busy||quickBusy||winsBusy||keepBusy||!!uiOperationBusy.restore;
    var err=r&&!r.ok&&r.id===it.id?'<p class="row-error" role="status">'+esc(r.error)+(r.part?' '+esc(r.part):'')+'</p>':'';
-   var control=busy?'<span class="uninstall-busy" role="status">Uninstalling…</span>':'<button type="button" data-uninstall-ask="'+esc(it.id)+'"'+(lock?' disabled':'')+'>Uninstall</button>';
-   var confirm=v.confirm===it.id&&!busy?'<div class="inline-confirm" role="group" aria-label="Confirm uninstalling '+esc(it.label)+'"><p><strong>Uninstall '+esc(it.label)+'?</strong> It is deleted from the TV'+(size?', freeing '+size:'')+'. To have it again, install it from Samsung’s Apps.</p><div class="row"><button type="button" data-uninstall-cancel>Cancel</button><button type="button" class="primary" data-uninstall-confirm="'+esc(it.id)+'">Uninstall '+esc(it.label)+'</button></div></div>':'';
-   return '<div class="quick-item" data-quick-item="uninstall-'+esc(it.id)+'"><div class="uninstall-app">'+icon({name:it.label,appId:it.appId,iconPath:!!it.appId,show:true})+'<div><h3>'+esc(it.label)+(size?' <small>'+size+'</small>':'')+'</h3>'+(it.disabled?'<div class="quick-state"><span class="chip">Disabled</span></div>':'')+(it.note?'<p>'+esc(it.note)+'</p>':'')+err+'</div></div>'+control+confirm+'</div>';
+   var control=busy?'<span class="uninstall-busy" role="status">'+t('Uninstalling…')+'</span>':'<button type="button" data-uninstall-ask="'+esc(it.id)+'"'+(lock?' disabled':'')+'>'+t('Uninstall')+'</button>';
+   var confirm=v.confirm===it.id&&!busy?'<div class="inline-confirm" role="group" aria-label="Confirm uninstalling '+esc(it.label)+'"><p><strong>Uninstall '+esc(it.label)+'?</strong> It is deleted from the TV'+(size?', freeing '+size:'')+'. To have it again, install it from Samsung’s Apps.</p><div class="row"><button type="button" data-uninstall-cancel>'+t('Cancel')+'</button><button type="button" class="primary" data-uninstall-confirm="'+esc(it.id)+'">Uninstall '+esc(it.label)+'</button></div></div>':'';
+   return '<div class="quick-item" data-quick-item="uninstall-'+esc(it.id)+'"><div class="uninstall-app">'+icon({name:it.label,appId:it.appId,iconPath:!!it.appId,show:true})+'<div><h3>'+esc(it.label)+(size?' <small>'+size+'</small>':'')+'</h3>'+(it.disabled?'<div class="quick-state"><span class="chip">'+t('Disabled')+'</span></div>':'')+(it.note?'<p>'+esc(it.note)+'</p>':'')+err+'</div></div>'+control+confirm+'</div>';
   }).join('')+'</div>';
  }
  replaceControls(box,html,['data-uninstall-ask','data-uninstall-cancel','data-uninstall-confirm','data-uninstall-retry']);
 }
 function uninstallApp(id){
  var it=(uninstallView.items||[]).filter(function(x){return x.id===id})[0];if(!it||uninstallView.busy)return;
- if(quickBusy||winsBusy||keepBusy||uiOperationBusy.restore||uiOperationBusy.uninstall){say('Wait for the current action to finish.');return}
+ if(quickBusy||winsBusy||keepBusy||uiOperationBusy.restore||uiOperationBusy.uninstall){say(t('Wait for the current action to finish.'));return}
  var label=it.label,total=(it.packages||[]).length||1,answered=false;
  uninstallView.confirm=null;uninstallView.result=null;uninstallView.busy=id;quickBusy=true;renderQuick();
  // A minute per package can pass on a slow TV: never less time than the page gives its longest call.
  var ac=typeof AbortController==='function'?new AbortController():null,timer=ac?setTimeout(function(){ac.abort()},Math.max(API_TIMEOUT_MS,total*60000+30000)):null;
- return runUiOperation('uninstall','Uninstall '+label,'Quick settings',null,function(mark){
+ return runUiOperation('uninstall','Uninstall '+label,t('Quick settings'),null,function(mark){
   return fetch('/quick/uninstall',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:id}),signal:ac?ac.signal:undefined}).then(function(res){return res.json().then(function(d){return {ok:res.ok,d:d||{}}})}).then(function(x){
    var d=x.d;if(Array.isArray(d.items)){answered=true;uninstallView.items=d.items;}
-   if(x.ok&&d.ok){var m=label+' uninstalled.';uninstallView.result={id:id,label:label,ok:true};mark(m,'Uninstalled');return {resultLabel:'Uninstalled',message:m}}
-   var n=Array.isArray(d.removed)?d.removed.length:0,part=n?'Part of it was removed ('+n+' of '+total+').':'',error=d.error||'The uninstall failed.';
+   if(x.ok&&d.ok){var m=label+' uninstalled.';uninstallView.result={id:id,label:label,ok:true};mark(m,t('Uninstalled'));return {resultLabel:t('Uninstalled'),message:m}}
+   var n=Array.isArray(d.removed)?d.removed.length:0,part=n?'Part of it was removed ('+n+' of '+total+').':'',error=d.error||t('The uninstall failed.');
    uninstallView.result={id:id,label:label,ok:false,error:error,part:part};
-   return {state:'warning',resultLabel:n?'Partly uninstalled':'Not uninstalled',message:error+(part?' '+part:'')};
+   return {state:'warning',resultLabel:t(n?'Partly uninstalled':'Not uninstalled'),message:error+(part?' '+part:'')};
   },function(e){
-   var error=e&&e.name==='AbortError'?'The TV timed out. Check the refreshed list before retrying.':e.message;
+   var error=e&&e.name==='AbortError'?t('The TV timed out. Check the refreshed list before retrying.'):e.message;
    uninstallView.result={id:id,label:label,ok:false,error:error,part:''};throw Error(error);
   });
  // The answer carries the list as it is afterwards; without it the list is read again. The Keep removed count can change too.
