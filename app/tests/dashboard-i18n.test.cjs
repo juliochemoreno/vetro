@@ -35,6 +35,18 @@ s = load({lang: 'es-ES'});
 assert.equal(s.t('Quick settings'), 'Ajustes rápidos');
 assert.equal(s.t('Not translated yet'), 'Not translated yet');
 assert.equal(s.t('constructor'), 'constructor', 'object prototype names are not translations');
+// {name} placeholders are filled in both languages; a missing value leaves the placeholder visible instead of "undefined".
+assert.equal(s.t('{n} components', {n: 29}), '29 componentes');
+assert.equal(s.t('Done · {n} domain blocked', {n: 1}), 'Hecho · 1 dominio bloqueado');
+assert.equal(s.t('LAN access on · port {port}', {port: 26201}), 'Acceso LAN activado · puerto 26201');
+assert.equal(s.t('Not translated {x}', {x: 0}), 'Not translated 0', 'zero is a value');
+assert.equal(s.t('{n} components', {}), '{n} componentes');
+assert.equal(load({lang: 'en-GB'}).t('{n} components', {n: 3}), '3 components');
+// Every placeholder of a translation is also in its English key, so no value is lost or invented.
+for (const [en, tr] of Object.entries(s.I18N.es)) {
+  const names = x => (x.match(/\{\w+\}/g) || []).sort().join();
+  assert.equal(names(tr), names(en), 'es: "' + en + '" and its translation use different placeholders');
+}
 assert.equal(load({lang: 'en-GB'}).t('Quick settings'), 'Quick settings');
 
 // Every key is English text the page really shows (a renamed string must update its translation), and no value is empty.
