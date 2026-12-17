@@ -53,7 +53,7 @@ internal static partial class Tests
         Check(yt.Poll(3, false, true, FrontApp.Kind.Other) == Takeover.Step.None, "front: visible, but YouTube has the keys: the tuner does not pop up over it");
         Check(yt.Poll(2, false, true, FrontApp.Kind.Other) == Takeover.Step.None, "front: even with focus status, the window manager decides");
         Check(yt.Poll(2, false, true, FrontApp.Kind.Tv) == Takeover.Step.Show, "front: back on live TV the tuner shows");
-        Check(yt.Poll(3, false, true, FrontApp.Kind.Unknown) == Takeover.Step.Show, "front: not known: the status decides, as before");
+        Check(yt.Poll(2, false, true, FrontApp.Kind.Unknown) == Takeover.Step.Show, "front: not known, TV app in focus: the status decides, as before");
         Check(!new Takeover().KeyWake(2, true, FrontApp.Kind.Other), "front: CH+ over another app that has the keys does not wake the tuner");
         Check(new Takeover().KeyWake(2, true, FrontApp.Kind.Tv) && new Takeover().KeyWake(3, true, FrontApp.Kind.Unknown), "front: CH+ on live TV wakes it");
 
