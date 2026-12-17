@@ -116,7 +116,8 @@ const probeStore=require('../service/probe');
  const html=require('../service/dashboard')(),script=html.match(/<script>([\s\S]*)<\/script>/)[1];new vm.Script(script);
  const match=script.match(/\$\('downloadDiagnostics'\)\.onclick=([\s\S]*?);\n/);assert(match);
  let saved,clicks=0,status={};const button={disabled:false};
- const context={fetch:async()=>({ok:true,json:async()=>d}),$:id=>id==='diagnosticStatus'?status:button,Blob:class{constructor(parts){saved=parts.join('');}},URL:{createObjectURL:()=> 'blob:local',revokeObjectURL:()=>{}},document:{createElement:()=>({click:()=>clicks++,remove:()=>{}}),body:{appendChild:()=>{}}},setTimeout:()=>{},Error,JSON,Object};
+ // t() is the page's translator; English here, with {name} placeholders filled in.
+ const context={t:(s,v)=>v?s.replace(/\{(\w+)\}/g,(m,k)=>String(v[k])):s,fetch:async()=>({ok:true,json:async()=>d}),$:id=>id==='diagnosticStatus'?status:button,Blob:class{constructor(parts){saved=parts.join('');}},URL:{createObjectURL:()=> 'blob:local',revokeObjectURL:()=>{}},document:{createElement:()=>({click:()=>clicks++,remove:()=>{}}),body:{appendChild:()=>{}}},setTimeout:()=>{},Error,JSON,Object};
  const fn=vm.runInNewContext('('+match[1]+')',context);fn.call(button);await new Promise(r=>setImmediate(r));
  assert.equal(clicks,1);assert.equal(JSON.parse(saved).schemaVersion,1);assert.equal(button.disabled,false);assert(status.textContent.includes('Nothing was uploaded'));
  // The opt-in section left out is not a missing section
