@@ -42,6 +42,7 @@ namespace Tuner.Core
         public const int ReclaimAfter = 2;   // polls in a row with Samsung's app holding the keys before the tuner asks for them back
         public const int ReclaimEvery = 6;   // polls (3 s) between two such requests
         public const int OtherLimit = 6;     // polls (3 s) with the tuner on screen and another app holding the keys before it steps aside
+        public const int UnknownLimit = 6;   // polls (3 s) with the TV app only visible and nobody known to hold the keys before the hidden tuner shows
 
         public enum Step { None, Show, Hide, Reclaim }
 
@@ -51,6 +52,7 @@ namespace Tuner.Core
         private int _away;          // consecutive polls with the tuner on screen and the TV app not up
         private int _tvHasKeys;      // consecutive polls with the tuner on screen and Samsung's app holding the keys
         private int _otherHasKeys;   // consecutive polls with the TV app up and another app holding the keys
+        private int _unknownFront;   // consecutive polls with the tuner hidden, the TV app visible without the focus, and the front not known
         private int _reclaimWait;    // polls left before another reclaim may be asked for
 
         /// <summary>True when the status means the TV app is on screen.</summary>
@@ -84,6 +86,7 @@ namespace Tuner.Core
                 up = IsUp(status) && tvInput;
             }
             if (!tunerShown) { _seenUp = false; _away = 0; _tvHasKeys = 0; }
+            if (tunerShown || status != Visible || front != FrontApp.Kind.Unknown) _unknownFront = 0;
             if (_reclaimWait > 0) _reclaimWait--;
             if (!up)
             {
@@ -122,6 +125,16 @@ namespace Tuner.Core
                 return Step.None;
             }
             _otherHasKeys = 0;
+            // "Visible" without the focus, and the window manager names nobody yet: an app that is starting over live TV (a custom Home app
+            // launched cold) has no focused window for about a second, and the TV app is only visible under it. Showing now put the tuner,
+            // and the channel's sound, over that app, and the tuner then held the keys itself so nothing sent it away. Wait for an answer:
+            // "Tv" shows at once, "Other" never does, and a front that stays unknown (no reading on this TV) shows after three seconds.
+            if (status == Visible && front == FrontApp.Kind.Unknown)
+            {
+                if (_held) return Step.None;
+                if (++_unknownFront < UnknownLimit) return Step.None;
+            }
+            _unknownFront = 0;
             return _held ? Step.None : Step.Show;
         }
 
