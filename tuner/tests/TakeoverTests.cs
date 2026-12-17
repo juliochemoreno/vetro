@@ -22,7 +22,20 @@ internal static partial class Tests
 
         // First poll after a start with the app already up (the TV woke on live TV).
         var boot = new Takeover();
-        Check(boot.Observe(3, false), "takeover: visible at the first poll counts as up");
+        Check(boot.Observe(2, false), "takeover: in focus at the first poll counts as up");
+        // Only visible and nobody known to hold the keys: an app may be starting over live TV, so the tuner waits for three seconds.
+        var vis = new Takeover();
+        bool early = false;
+        for (int i = 1; i < Takeover.UnknownLimit; i++) early |= vis.Observe(3, false);
+        Check(!early, "takeover: only visible with the front not known does not show the tuner for three seconds");
+        Check(vis.Observe(3, false), "takeover: still only visible and not known after three seconds: the status decides");
+        var cold = new Takeover();
+        Check(cold.Poll(3, false, true, FrontApp.Kind.Unknown) == Takeover.Step.None && cold.Poll(3, false, true, FrontApp.Kind.Unknown) == Takeover.Step.None
+            && cold.Poll(3, false, true, FrontApp.Kind.Other) == Takeover.Step.None, "takeover: a Home app started cold over live TV (no focused window for a second) is not covered");
+        for (int i = 1; i < Takeover.UnknownLimit; i++) early |= cold.Poll(3, false, true, FrontApp.Kind.Unknown) == Takeover.Step.Show;
+        Check(!early, "takeover: the wait starts again after another app had the keys");
+        var seen = new Takeover();
+        Check(seen.Poll(3, false, true, FrontApp.Kind.Unknown) == Takeover.Step.None && seen.Poll(3, false, true, FrontApp.Kind.Tv) == Takeover.Step.Show, "takeover: live TV named as the front shows at once");
         Check(boot.Observe(2, false), "takeover: still asked while it has not been shown");
 
         // Failed readings: one or two change nothing, four in a row mean the app is gone.
@@ -43,7 +56,7 @@ internal static partial class Tests
         Check(!k.KeyWake(4) && !k.KeyWake(7) && !k.KeyWake(-1) && !k.KeyWake(0), "takeover: a key with the TV app in the background, closed or unreadable is not the tuner's");
         Check(!k.Observe(2, false), "takeover: a refused key wake does not lift the hold");
         Check(k.KeyWake(2), "takeover: a key with the TV app in focus brings the tuner back even after Back");
-        Check(k.Observe(3, false) && !k.Observe(3, true), "takeover: after a key wake the tuner is not held (the poll would show it, and does nothing once it is shown)");
+        Check(k.Observe(2, false) && !k.Observe(3, true), "takeover: after a key wake the tuner is not held (the poll would show it, and does nothing once it is shown)");
         var k2 = new Takeover();
         Check(k2.KeyWake(3), "takeover: visible counts as up for a key wake too");
         var k3 = new Takeover();
