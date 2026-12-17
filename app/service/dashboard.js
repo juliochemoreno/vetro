@@ -231,7 +231,39 @@ var I18N={es:{
  'Stops Bixby, its voice menus and wake word.':'Detiene Bixby, sus menús de voz y su palabra de activación.',
  'Stops speech-to-text, hands-free voice and other voice services.':'Detiene el dictado, la voz manos libres y otros servicios de voz.',
  'The microphone button on the remote and voice control stop working, and so do Voice Guide (read-aloud) and voice suggestions in search until you turn this off again. Running components stop now.':'El botón de micrófono del mando y el control por voz dejan de funcionar, al igual que la Guía de voz (lectura en voz alta) y las sugerencias por voz al buscar, hasta que vuelvas a activarlo. Los componentes activos se detienen ahora.',
- 'The microphone button on the remote and voice control stop working until you turn this off again. Running components stop now.':'El botón de micrófono del mando y el control por voz dejan de funcionar hasta que vuelvas a activarlo. Los componentes activos se detienen ahora.'
+ 'The microphone button on the remote and voice control stop working until you turn this off again. Running components stop now.':'El botón de micrófono del mando y el control por voz dejan de funcionar hasta que vuelvas a activarlo. Los componentes activos se detienen ahora.',
+ // Quick settings → Disable
+ 'Disable what you don’t use':'Desactiva lo que no usas',
+ 'Each switch stops something that starts by itself.':'Cada interruptor detiene algo que arranca por sí solo.',
+ 'Apps you don’t use':'Apps que no usas',
+ 'A disabled app cannot start, from its tile or its button on the remote.':'Una app desactivada no puede abrirse ni desde su icono ni desde su botón del mando.',
+ 'Disable HbbTV':'Desactivar HbbTV',
+ 'Stops the red-button app and the service that restarts it, now and after every restart.':'Detiene la app del botón rojo y el servicio que la reinicia, ahora y tras cada reinicio.',
+ 'Turns HbbTV off, disables its service app (where present) and stops both after a restart. On Tizen 9 and later, where Samsung\u2019s own watchdog starts HbbTV again, it also disables the HbbTV app itself, so apps that open through HbbTV (such as SVT Play) cannot open while this is on. Turning this off restores the previous menu value, enables them again and starts them. Service disable by zabique; the app disable by swiezaczek.':'Apaga HbbTV, desactiva su servicio (si existe) y detiene ambos tras cada reinicio. En Tizen 9 y posteriores también desactiva la propia app de HbbTV, por lo que las apps que se abren a través de HbbTV no funcionarán mientras esté activado. Al desactivarlo restaura el valor anterior del menú y los reactiva. Desactivación del servicio por zabique; de la app por swiezaczek.',
+ 'Done · HbbTV and its service are stopped':'Hecho · HbbTV y su servicio están detenidos',
+ 'Vetro does not have the previous value. Turn HbbTV on from the TV menu.':'Vetro no tiene el valor anterior. Activa HbbTV desde el menú de la TV.',
+ 'Disable Multi View autostart':'Desactivar inicio automático de Multi View',
+ 'Multi View stops loading in the background; it still opens, a little slower the first time.':'Multi View deja de cargarse en segundo plano; sigue abriéndose, un poco más lento la primera vez.',
+ 'Stops Multi View now and prevents it from loading at startup.':'Detiene Multi View ahora y evita que se cargue al arrancar.',
+ 'Done · Multi View starts when you open it':'Hecho · Multi View se inicia solo al abrirlo',
+ 'Stop Ambient':'Detener Ambient',
+ 'Stops Ambient now and after every restart; you can still open it yourself.':'Detiene Ambient ahora y tras cada reinicio; aún puedes abrirlo manualmente.',
+ 'Stops Ambient now and after every restart. Switch off to start it again.':'Detiene Ambient ahora y tras cada reinicio. Desactiva el interruptor para volver a iniciarlo.',
+ 'Done · Ambient is stopped':'Hecho · Ambient está detenido',
+ 'Disable AirPlay':'Desactivar AirPlay',
+ 'Stops the AirPlay receiver now and after every restart. Casting from an Apple device to this TV does not work while this is on.':'Detiene el receptor AirPlay ahora y tras cada reinicio. Enviar contenido desde un dispositivo Apple no funciona mientras esté activado.',
+ 'Stops the receiver and AirPlay app and prevents the receiver from starting at boot. Turning this off restarts the receiver. Method by zabique.':'Detiene el receptor y la app AirPlay e impide que arranque al inicio. Al desactivar esto vuelve a iniciar el receptor. Método de zabique.',
+ 'Done · AirPlay is stopped':'Hecho · AirPlay está detenido',
+ 'The app, its helpers and the streaming player with its ad beacons. Stops Samsung TV Plus and its player, and it no longer starts at power-on. The channel service stays on: live TV needs it to change channels. Frees about 15 MB.':'La app, sus auxiliares y el reproductor con sus balizas de anuncios. Detiene Samsung TV Plus y su reproductor, y ya no arranca al encender. El servicio de canales sigue activo para la TV en directo. Libera unos 15 MB.',
+ 'Holding Home, or pressing the remote’s AI button, no longer opens Samsung’s AI screens (Click to Search and the AI companion). Nothing opens in their place.':'Mantener pulsado Home o pulsar el botón de IA del mando ya no abre las pantallas de IA de Samsung. No se abre nada en su lugar.',
+ 'Samsung Gaming Hub, the cloud gaming screen, and its background service, which runs on most TVs (about 11 MB). Game Mode is a picture setting and stays as it is.':'Samsung Gaming Hub, la pantalla de juegos en la nube y su servicio en segundo plano (unos 11 MB). El Modo Juego es un ajuste de imagen y no cambia.',
+ 'The SmartThings services. The SmartThings app on a phone, and anything that controls the TV through SmartThings, can no longer find or control it, and the TV stops showing SmartThings devices. Together they hold about 20 MB on most TVs.':'Los servicios de SmartThings. La app SmartThings del móvil y lo que controle la TV mediante SmartThings dejarán de verla o controlarla, y la TV dejará de mostrar dispositivos SmartThings (unos 20 MB).',
+ 'The SmartThings app on your phone can no longer find or control this TV, and neither can anything else that goes through SmartThings. Turn this off again to bring them back.':'La app SmartThings de tu móvil ya no podrá encontrar ni controlar esta TV. Desactiva este interruptor para volver a activarlo.',
+ 'The service that lets SmartThings Find use this TV to locate lost Galaxy phones, tags and earbuds nearby (about 6 MB where it runs).':'El servicio que permite a SmartThings Find usar esta TV para localizar móviles Galaxy, etiquetas y auriculares cercanos (unos 6 MB).',
+ 'Sound Sensor and Pet Care':'Sensor de sonido y Pet Care',
+ 'Sound Sensor, the sound detection the TV offers to SmartThings, and the Pet Care widget. The light sensor and the TV’s adaptive sound are not part of it.':'Sensor de sonido para SmartThings y el widget Pet Care. El sensor de luz y el sonido adaptativo no forman parte de esto.',
+ 'Internet browser':'Navegador web',
+ 'Gallery':'Galería'
 }};
 var aboutPhoto=require('./about-photo.js');
 var tunerPage=require('./tuner-page.js');
@@ -732,7 +764,7 @@ function translateStatic(root){if(LANG==='en'||!root||typeof document.createTree
 (function(){var box=typeof document!=='undefined'&&document.getElementById&&document.getElementById('langPick');if(!box||!box.querySelectorAll)return;
  Array.prototype.forEach.call(box.querySelectorAll('button[data-lang]'),function(b){var on=b.getAttribute('data-lang')===LANG;b.setAttribute('aria-pressed',on?'true':'false');
   b.onclick=function(){if(!on)location.search='?lang='+b.getAttribute('data-lang')}})})();
-if(LANG!=='en'&&typeof document!=='undefined'&&document.documentElement){document.documentElement.lang=LANG;['sidebar','pageTitle','pageSubtitle','quickTabs'].forEach(function(id){translateStatic(document.getElementById(id))});translateStatic(document.getElementById('quickPanel-general'));translateStatic(document.getElementById('quickPanel-privacy'));translateStatic(document.getElementById('quickPanel-voice'))}
+if(LANG!=='en'&&typeof document!=='undefined'&&document.documentElement){document.documentElement.lang=LANG;['sidebar','pageTitle','pageSubtitle','quickTabs'].forEach(function(id){translateStatic(document.getElementById(id))});translateStatic(document.getElementById('quickPanel-general'));translateStatic(document.getElementById('quickPanel-privacy'));translateStatic(document.getElementById('quickPanel-voice'));translateStatic(document.getElementById('quickPanel-memory'))}
 /* Regular expressions are built once, here, before any function can run. */
 var HTML_SPECIAL_RE=/[&<>"']/g,MIXED_RE=/Mixed/,UNKNOWN_RE=/Unknown/,ENABLED_RE=/^enabled/,KEY_CODE_RE=/^\\d{1,3}$/,SPACES_RE=/\\s+/,NETWORK_QUERY_RE=/^(network)$/,SOURCES_QUERY_RE=/input|source|hdmi/,DEVICE_QUERY_RE=/model|firmware|region|smart hub/,VERSION_RE=/^\\d+(\\.\\d+)*$/,SHA256_I_RE=/^[0-9a-f]{64}$/i,SHA256_RE=/^[0-9a-f]{64}$/,UPDATE_FILE_RE=/^vetro-update-[0-9.]+[.]json$/;
 var inventory=[], appNameCount={}, rules=[], reservedKeys=[], remapTuner=false, selected=null, feedbackTimer, lastSeq=0, lastDevice=null, closeFocus=null;
@@ -1315,14 +1347,14 @@ function partialText(s){var parts=[],open=s.markersOpen||[],left=s.markersBlocke
 // s: the group's state, when the caller already has it.
 function groupItem(g,compact,s){
  s=s||quickState(g,inventory,quickData.markers);var rows=s.installed.map(function(id){return inventory.find(function(a){return a.appId===id})});
- var title=t(groupTitles[g.id]||'Disable '+g.label);
+ var title=groupTitles[g.id]?t(groupTitles[g.id]):t('Disable')+' '+t(g.label);
  var done=s.status==='off';
  var state=!inventory.length?appsChip():s.status==='unavailable'?chip(t('Not installed on this TV')):s.status==='unknown'?chip(t('State unavailable · refresh the app list'),'partial'):done?chip(compact&&s.installed.length===1?t('Done'):'Done · '+s.installed.length+' component'+(s.installed.length===1?'':'s')+' disabled','on'):s.status==='on'?'':chip(partialText(s),'partial');
  var homeLocked=g.id==='samsung-home'&&launcherEnabled!==false;
  var disabled=quickBusy||winsBusy||homeLocked||['on','off','partial'].indexOf(s.status)<0;
  if(homeLocked)state+=chip(launcherEnabled?'Locked while the Vetro launcher is on':'Reading launcher state…');
  var list=rows.length>(compact?1:0)?'<details><summary>'+rows.length+' component'+(rows.length===1?'':'s')+'</summary><ul class="member-list">'+rows.map(function(a){return '<li><button data-quick-app="'+esc(a.appId)+'">'+esc(a.appId)+'</button>'+chip(t(a.disabled?'Disabled':'Enabled'),a.disabled?'on':'')+(a.disabled&&(a.onboot||a.autorestart)?chip(t('Startup setting saved'),'partial'):'')+'</li>'}).join('')+'</ul></details>':'';
- var confirmText=g.confirmText?g.confirmText:g.confirm?'Samsung’s Home stops now and the Home key no longer opens it. While it is off the TV may not finish starting: turn it back on before you restart or switch off the TV. Map the Home key to your other launcher in the Remapper first. Another app in Vetro UI → Launcher → Home and sources does the same without this risk.':g.everything?t('The microphone button on the remote and voice control stop working, and so do Voice Guide (read-aloud) and voice suggestions in search until you turn this off again. Running components stop now.'):t('The microphone button on the remote and voice control stop working until you turn this off again. Running components stop now.');
+ var confirmText=g.confirmText?t(g.confirmText):g.confirm?'Samsung’s Home stops now and the Home key no longer opens it. While it is off the TV may not finish starting: turn it back on before you restart or switch off the TV. Map the Home key to your other launcher in the Remapper first. Another app in Vetro UI → Launcher → Home and sources does the same without this risk.':g.everything?t('The microphone button on the remote and voice control stop working, and so do Voice Guide (read-aloud) and voice suggestions in search until you turn this off again. Running components stop now.'):t('The microphone button on the remote and voice control stop working until you turn this off again. Running components stop now.');
  var confirm=quickConfirm===g.id&&!homeLocked?'<div class="inline-confirm" role="group" aria-label="Confirm '+esc(title)+'"><p><strong>'+esc(title)+'?</strong> '+esc(confirmText)+'</p><div class="row"><button data-quick-cancel>'+t('Cancel')+'</button><button class="primary" data-quick-confirm="'+esc(g.id)+'">'+esc(title)+'</button></div></div>':'';
  return quickItem(g.id,title,compact?'':t(g.description),state,switchMarkup('data-quick-toggle="'+esc(g.id)+'"',done,disabled,title),list,confirm);
 }
@@ -1412,14 +1444,14 @@ function winItem(id){
 }
 function hbbtvItem(){
  var h=hbbtvData,c=winCopy.hbbtv,state='',control='';
- if(!h)state=chip(quickData.hbbtvError||'Reading…',quickData.hbbtvError?'partial':'');
+ if(!h)state=chip(t(quickData.hbbtvError||'Reading…'),quickData.hbbtvError?'partial':'');
  else{
   var blocked=h.off&&!h.canRestore;
-  if(h.off)state=chip('Done · HbbTV and its service are stopped','on');
+  if(h.off)state=chip(t('Done · HbbTV and its service are stopped'),'on');
   else if(h.valueOff)state=chip('Partly done · the menu says Off, but '+(h.running?'the app is still running':h.serviceRunning?'its service can start it again':!h.flag?'the relaunch brake is missing':h.appDisabled===false?'the app is not disabled yet':'its service is not disabled yet'),'partial');
-  control=switchMarkup('data-hbbtv-disable',!!h.off,settingBusy||blocked||!!(uninstallView&&uninstallView.busy),c.title)+(blocked?'<p class="section-note">Vetro does not have the previous value. Turn HbbTV on from the TV menu.</p>':'');
+  control=switchMarkup('data-hbbtv-disable',!!h.off,settingBusy||blocked||!!(uninstallView&&uninstallView.busy),t(c.title))+(blocked?'<p class="section-note">'+t('Vetro does not have the previous value. Turn HbbTV on from the TV menu.')+'</p>':'');
  }
- return quickItem('hbbtv',c.title,c.desc,state,control,'<details><summary>What this changes</summary><p>'+esc(c.detail)+'</p></details>');
+ return quickItem('hbbtv',t(c.title),t(c.desc),state,control,'<details><summary>'+t('What this changes')+'</summary><p>'+esc(t(c.detail))+'</p></details>');
 }
 var quickTab='general';
 function revealTab(tab){
