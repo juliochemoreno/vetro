@@ -288,7 +288,34 @@ var I18N={es:{
  'On: apps you remove from now on stay off the TV.':'Activado: las apps que quites desde ahora no volverán a la TV.',
  'Off: the ids Vetro added are taken out of Samsung’s list; the saved list of apps is kept.':'Desactivado: se quitan de la lista de Samsung los IDs añadidos por Vetro; la lista guardada se conserva.',
  'Saved, not applied':'Guardado, sin aplicar',
- 'Keep removed unreadable':'No se pudo leer Mantener quitadas'
+ 'Keep removed unreadable':'No se pudo leer Mantener quitadas',
+ // Quick settings → Experimental
+ 'New settings, and settings that may not work on every TV. Each one turns off here.':'Ajustes nuevos y ajustes que pueden no funcionar en todas las TVs. Cada uno se desactiva desde aquí.',
+ 'Closes apps left in the background for 15 minutes, sooner when memory runs low. It changes no other setting.':'Cierra apps en segundo plano tras 15 minutos, o antes si falta memoria. No cambia ningún otro ajuste.',
+ 'Extra performance mode unreadable':'Modo de rendimiento extra ilegible',
+ 'Reduce motion':'Reducir movimiento',
+ 'Close idle Samsung Home':'Cerrar Samsung Home inactivo',
+ 'Reduce motion, Close idle Samsung Home and the background services keep their own switches: this mode does not touch them.':'Reducir movimiento, Cerrar Samsung Home inactivo y los servicios en segundo plano mantienen sus propios interruptores: este modo no los toca.',
+ 'Never closed in any case: the app on screen, apps that report playing sound, Vetro, the TV’s own apps and Samsung Home (it has its own switch). Tick the others to keep open.':'Nunca se cierran: la app en pantalla, apps que reproducen sonido, Vetro, las apps del sistema y Samsung Home (tiene su propio interruptor). Marca las demás para mantenerlas abiertas.',
+ 'The list comes from the launcher’s All apps page: it appears once the launcher has been on.':'La lista sale de la página Todas las apps del launcher: aparece una vez activado el launcher.',
+ 'Undo · Extra performance mode':'Deshacer · Modo de rendimiento extra',
+ 'Quick boot':'Arranque rápido',
+ 'Starts Vetro and the launcher earlier after power-on. On some newer TVs it makes no difference.':'Inicia Vetro y el launcher antes tras encender. En algunas TVs nuevas no supone diferencia.',
+ 'Measured on a 2021 TV (Tizen 6.0); on a 2024 The Frame (Tizen 9) it saved no time, as Vetro starts there with Samsung’s web services. Creates the four boot-completion markers the TV waits for at about 10 s, through the same AT-HUB boot step the update lock uses. The vendor update services are left alone and keep failing as before, so the boot targets are not delayed. Measured on a Q80A: Vetro from about 97 s to 28-31 s, the launcher from about 103 s to 42-45 s. It replaces /opt/etc/parseinfo.sh and keeps the vendor copy; a TV without the AT-HUB step cannot use it. On Tizen 6.5 and 9 it also sets the system-default event the user boot waits for; those models are untested. Turning it off restores the vendor script if the update lock is off too. Experimental: tested on a Q80A only; the boot order or another model may differ.':'Medido en una TV de 2021 (Tizen 6.0); en The Frame 2024 (Tizen 9) no ahorró tiempo. Crea los cuatro marcadores de fin de arranque a los ~10 s mediante el paso AT-HUB. Sustituye /opt/etc/parseinfo.sh y conserva la copia original; una TV sin AT-HUB no puede usarlo. Al desactivarlo restaura el script original si el bloqueo de actualizaciones también está apagado. Experimental: probado solo en Q80A.',
+ 'Hide remote key guides':'Ocultar guías de teclas del mando',
+ 'Stops the picture of the remote that pops up on Vol, Play and other keys (\u201cPress Volume: Mute\u201d), now and after every restart.':'Quita la imagen del mando que aparece al pulsar Vol, Play y otras teclas, ahora y tras cada reinicio.',
+ 'Samsung\u2019s volume and TV apps show the guide until they note it was seen; on 2024 and later TVs that note is lost at every power-on. Vetro marks the guides as seen now and after each restart. Switch off to let Samsung show them again.':'Las apps de volumen y TV de Samsung muestran la guía hasta que anotan que ya se vio; en TVs desde 2024 esa marca se pierde al encender. Vetro marca las guías como vistas ahora y tras cada reinicio. Desactívalo para volver a mostrarlas.',
+ 'Keep TV-Store running with the TV':'Mantener TV-Store en marcha con la TV',
+ 'Lets TV-Store update apps while it is closed. Some firmware turns this off after every install; Vetro turns it back on when it finds it off.':'Permite a TV-Store actualizar apps estando cerrada. Algunos firmwares lo apagan tras cada instalación; Vetro vuelve a activarlo si lo encuentra apagado.',
+ 'TV-Store asks the TV to start its background service when the TV starts, so it can update apps without being opened (its switch Update while TV-Store is closed). Some firmware drops that flag when TV-Store is installed or updated. With this on, Vetro reads the flag of that one service in the TV\u2019s package list at every start and every half hour, and sets it again if it is off. Nothing else is changed: no download, no install, auto-restart is left alone. The flag counts from the next time the TV starts; TV-Store\u2019s Settings then say when the TV last started it by itself. Where the flag is on, TV-Store\u2019s service runs from the start of the TV and its port 8077 is open in your home network, even with every switch of TV-Store off. Turning this off puts the flag back to off only if Vetro had turned it on. Idea and first version as a Shard by PatrickSt1991.':'TV-Store pide a la TV iniciar su servicio en segundo plano al arrancar para actualizar apps sin abrirla. Algunos firmwares borran esa marca al instalar o actualizar TV-Store. Con esto activado, Vetro revisa la marca en cada arranque y cada media hora y la reactiva si está apagada. Al desactivarlo solo la apaga si Vetro la había activado. Idea y primera versión como Shard por PatrickSt1991.',
+ 'Done · boot starts earlier':'Hecho · el arranque empieza antes',
+ 'Done · the guides count as seen':'Hecho · las guías constan como vistas',
+ 'Done · TV-Store starts with the TV':'Hecho · TV-Store arranca con la TV',
+ 'TV-Store is not installed':'TV-Store no está instalado',
+ 'a guide can still show':'aún puede mostrarse una guía',
+ 'it was turned off again; Vetro tries again soon':'volvió a desactivarse; Vetro lo reintentará pronto',
+ 'the early boot step is not installed':'el paso de arranque temprano no está instalado',
+ 'Samsung started it again':'Samsung volvió a iniciarlo'
 }};
 var aboutPhoto=require('./about-photo.js');
 var tunerPage=require('./tuner-page.js');
@@ -795,7 +822,7 @@ function translateStatic(root){if(LANG==='en'||!root||typeof document.createTree
 (function(){var box=typeof document!=='undefined'&&document.getElementById&&document.getElementById('langPick');if(!box||!box.querySelectorAll)return;
  Array.prototype.forEach.call(box.querySelectorAll('button[data-lang]'),function(b){var on=b.getAttribute('data-lang')===LANG;b.setAttribute('aria-pressed',on?'true':'false');
   b.onclick=function(){if(!on)location.search='?lang='+b.getAttribute('data-lang')}})})();
-if(LANG!=='en'&&typeof document!=='undefined'&&document.documentElement){document.documentElement.lang=LANG;['sidebar','pageTitle','pageSubtitle','quickTabs'].forEach(function(id){translateStatic(document.getElementById(id))});translateStatic(document.getElementById('quickPanel-general'));translateStatic(document.getElementById('quickPanel-privacy'));translateStatic(document.getElementById('quickPanel-voice'));translateStatic(document.getElementById('quickPanel-memory'));translateStatic(document.getElementById('quickPanel-uninstall'))}
+if(LANG!=='en'&&typeof document!=='undefined'&&document.documentElement){document.documentElement.lang=LANG;['sidebar','pageTitle','pageSubtitle','quickTabs'].forEach(function(id){translateStatic(document.getElementById(id))});translateStatic(document.getElementById('quickPanel-general'));translateStatic(document.getElementById('quickPanel-privacy'));translateStatic(document.getElementById('quickPanel-voice'));translateStatic(document.getElementById('quickPanel-memory'));translateStatic(document.getElementById('quickPanel-uninstall'));translateStatic(document.getElementById('quickPanel-experimental'))}
 /* Regular expressions are built once, here, before any function can run. */
 var HTML_SPECIAL_RE=/[&<>"']/g,MIXED_RE=/Mixed/,UNKNOWN_RE=/Unknown/,ENABLED_RE=/^enabled/,KEY_CODE_RE=/^\\d{1,3}$/,SPACES_RE=/\\s+/,NETWORK_QUERY_RE=/^(network)$/,SOURCES_QUERY_RE=/input|source|hdmi/,DEVICE_QUERY_RE=/model|firmware|region|smart hub/,VERSION_RE=/^\\d+(\\.\\d+)*$/,SHA256_I_RE=/^[0-9a-f]{64}$/i,SHA256_RE=/^[0-9a-f]{64}$/,UPDATE_FILE_RE=/^vetro-update-[0-9.]+[.]json$/;
 var inventory=[], appNameCount={}, rules=[], reservedKeys=[], remapTuner=false, selected=null, feedbackTimer, lastSeq=0, lastDevice=null, closeFocus=null;
@@ -1506,12 +1533,12 @@ function groupItem(g,compact,s){
 }
 // What a switch in the partial state still lacks. The firmware lock: units masked out of the update units found, and the Auto update value.
 function winPartial(id,w){
- if(id==='keyguides')return 'a guide can still show';
- if(id==='tvstoreboot')return w.installed===false?'TV-Store is not installed':'it was turned off again; Vetro tries again soon';
- if(id==='quickboot')return 'the early boot step is not installed';
+ if(id==='keyguides')return t('a guide can still show');
+ if(id==='tvstoreboot')return t(w.installed===false?'TV-Store is not installed':'it was turned off again; Vetro tries again soon');
+ if(id==='quickboot')return t('the early boot step is not installed');
  if(id==='telemetry')return w.running+' service'+(w.running===1?'':'s')+' started again';
  if(id==='remotesupport'||id==='delivery'||id==='wifipresence')return w.running?t('a service is running again'):w.masked<w.units?w.masked+' of '+w.units+' services blocked':w.appsOff<w.apps?(w.apps-w.appsOff)+' app'+(w.apps-w.appsOff===1?' is':'s are')+' still on':t('not every service is blocked');
- if(id!=='firmware')return 'Samsung started it again';
+ if(id!=='firmware')return t('Samsung started it again');
  var n=w.masked,m=w.units;
  if(m>0&&n>0&&n<m)return n+' of '+m+' update services blocked';
  if(m>0&&!n)return t('no update service blocked')+(w.value===0?t(', Auto update is off'):'');
@@ -1534,7 +1561,7 @@ function winNoRoot(id){
 // Extra performance mode (performance-mode.js): closes apps left in the background, and the apps it never closes.
 var perfData=null,perfBusy=false;
 var PERF_LEGACY={motion:'Reduce motion',idleHome:'Close idle Samsung Home',telemetry:'Stop viewing-data collection',multiscreen:'Disable Multi View autostart',ambient:'Stop Ambient'};
-function loadPerf(){return api('/performance').then(function(d){if(typeof d.on!=='boolean'||!Array.isArray(d.keepOpen))throw Error('Extra performance mode unreadable');perfData=d;quickReadAt.perf=Date.now();}).catch(function(e){perfData={error:e.message};}).finally(function(){renderQuick();});}
+function loadPerf(){return api('/performance').then(function(d){if(typeof d.on!=='boolean'||!Array.isArray(d.keepOpen))throw Error(t('Extra performance mode unreadable'));perfData=d;quickReadAt.perf=Date.now();}).catch(function(e){perfData={error:e.message};}).finally(function(){renderQuick();});}
 // The apps of the launcher's All apps page (the service reads its list), plus any already kept that the list lacks.
 function keepOpenChoices(d){
  var seen={},out=[];
@@ -1543,29 +1570,29 @@ function keepOpenChoices(d){
  return out.sort(function(x,y){return x.name.localeCompare(y.name)});
 }
 function perfItem(){
- var d=perfData,title='Extra performance mode';
- var desc='Closes apps left in the background for 15 minutes, sooner when memory runs low. It changes no other setting.';
- if(quickData.root===false)return quickItem('performance',title,desc,chip('Root required','partial'),'');
- if(!d)return quickItem('performance',title,desc,chip('Reading…'),'');
+ var d=perfData,title=t('Extra performance mode');
+ var desc=t('Closes apps left in the background for 15 minutes, sooner when memory runs low. It changes no other setting.');
+ if(quickData.root===false)return quickItem('performance',title,desc,chip(t('Root required'),'partial'),'');
+ if(!d)return quickItem('performance',title,desc,chip(t('Reading…')),'');
  if(d.error)return quickItem('performance',title,desc,chip(d.error,'partial'),'');
- var state=d.on?chip('On','on'):chip('Off');
+ var state=d.on?chip(t('On'),'on'):chip(t('Off'));
  if(d.on&&d.closed)state+=chip('Closed '+d.closed+(d.closed===1?' app':' apps')+' since Vetro started');
- var legacy=(d.legacy||[]).map(function(k){return PERF_LEGACY[k]||k});
- var detail='<details><summary>What this changes</summary><p>Background apps are closed after '+d.idleMinutes+' minutes off screen, or the one idle longest after '+(d.lowIdleMinutes||2)+' minutes when the TV has less than '+d.lowMemoryMiB+' MiB available. A closed app starts from the beginning when you open it again, a few seconds slower.</p>'+
-  '<p>Reduce motion, Close idle Samsung Home and the background services keep their own switches: this mode does not touch them.</p>'+
+ var legacy=(d.legacy||[]).map(function(k){return t(PERF_LEGACY[k]||k)});
+ var detail='<details><summary>'+t('What this changes')+'</summary><p>Background apps are closed after '+d.idleMinutes+' minutes off screen, or the one idle longest after '+(d.lowIdleMinutes||2)+' minutes when the TV has less than '+d.lowMemoryMiB+' MiB available. A closed app starts from the beginning when you open it again, a few seconds slower.</p>'+
+  '<p>'+t('Reduce motion, Close idle Samsung Home and the background services keep their own switches: this mode does not touch them.')+'</p>'+
   (legacy.length?'<p>Turning it off also turns off '+esc(legacy.join(', '))+', which an earlier test build of this mode turned on, unless you changed them since.</p>':'')+'</details>';
  var apps=keepOpenChoices(d);
- var keep='<details><summary>Apps never closed ('+d.keepOpen.length+' chosen)</summary><p>Never closed in any case: the app on screen, apps that report playing sound, Vetro, the TV’s own apps and Samsung Home (it has its own switch). Tick the others to keep open.</p>'+
-  (apps.length?'<div class="perf-keep">'+apps.map(function(a){return '<label><input type="checkbox" data-perf-keep="'+esc(a.appId)+'"'+(d.keepOpen.indexOf(a.appId)>=0?' checked':'')+(perfBusy?' disabled':'')+'> '+esc(a.name)+'</label>'}).join('')+'</div>':'<p class="section-note">The list comes from the launcher’s All apps page: it appears once the launcher has been on.</p>')+'</details>';
+ var keep='<details><summary>Apps never closed ('+d.keepOpen.length+' chosen)</summary><p>'+t('Never closed in any case: the app on screen, apps that report playing sound, Vetro, the TV’s own apps and Samsung Home (it has its own switch). Tick the others to keep open.')+'</p>'+
+  (apps.length?'<div class="perf-keep">'+apps.map(function(a){return '<label><input type="checkbox" data-perf-keep="'+esc(a.appId)+'"'+(d.keepOpen.indexOf(a.appId)>=0?' checked':'')+(perfBusy?' disabled':'')+'> '+esc(a.name)+'</label>'}).join('')+'</div>':'<p class="section-note">'+t('The list comes from the launcher’s All apps page: it appears once the launcher has been on.')+'</p>')+'</details>';
  return quickItem('performance',title,desc,state,switchMarkup('data-perf-switch',d.on,perfBusy||quickBusy||winsBusy||!!d.busy,title),detail+keep);
 }
 function setPerf(on){
  if(perfBusy||quickBusy||winsBusy)return;perfBusy=true;renderQuick();
- return runUiOperation('performance',(on?'':'Undo · ')+'Extra performance mode','Quick settings',null,function(mark){return api('/performance',{on:on}).then(function(d){
+ return runUiOperation('performance',t(on?'Extra performance mode':'Undo · Extra performance mode'),t('Quick settings'),null,function(mark){return api('/performance',{on:on}).then(function(d){
   perfData=d;quickReadAt.perf=Date.now();
   var msg='Extra performance mode '+(d.on?'on':'off')+'.'+(d.errors&&d.errors.length?' Not done: '+d.errors.join(' · ')+'.':'');
-  mark(msg,'Checked on the TV');
-  return {state:d.errors&&d.errors.length?'warning':'success',resultLabel:d.errors&&d.errors.length?'Partly done':'Checked on the TV',message:msg};
+  mark(msg,t('Checked on the TV'));
+  return {state:d.errors&&d.errors.length?'warning':'success',resultLabel:d.errors&&d.errors.length?'Partly done':t('Checked on the TV'),message:msg};
  })}).finally(function(){perfBusy=false;delete quickReadAt.wins;loadWins();renderQuick();});
 }
 function setKeepOpen(id,on){
