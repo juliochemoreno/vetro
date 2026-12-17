@@ -1398,7 +1398,13 @@ function winMessage(id,on,d){
  if(id==='tvstoreboot')return on?'TV-Store\u2019s service starts with the TV from the next restart'+(d.wrote?': the flag was off and is on now.':': the flag was on already.'):'Keep TV-Store running with the TV is off'+(d.wrote?': the flag is back the way the firmware had it.':'.');
  if(id==='airplay')return 'AirPlay '+(on?'disabled: the receiver stays off after a restart.':'back on: the receiver has restarted.');
  if(id==='multiscreen')return 'Multi View autostart '+(on?'disabled: Multi View is stopped':'back on')+' (read back). '+(on?'Multi View still opens on demand.':'It loads again at the next restart.');
- return 'Ambient autostart '+(on?'disabled: the app is stopped and will be stopped after each restart':'back on: Ambient has started')+'.';
+ if(id==='telemetry')return (on?'Viewing-data collection stopped: the collectors are stopped now and after every restart.':'Viewing-data collection back on: the collectors have started again.')+(d.dns==='saved'?' Its log host is in the DNS list; turn on Enable DNS blocking to block it.':d.dns==='blocked'?' Its log host is blocked by the DNS filter.':d.dns==='removed'?' Vetro took its log host out of the DNS list.':d.dns==='failed'?' Its log host could not be added to the DNS list.':'');
+ if(id==='remotesupport')return on?'Samsung remote support disabled: its services are stopped and kept off after every restart.':'Samsung remote support back on: its services can start again when the TV needs them.';
+ if(id==='delivery')return on?'Background app delivery disabled: Samsung’s service is stopped and kept off after every restart.':'Background app delivery back on: Samsung’s service and the apps Vetro turned off are back.';
+ if(id==='wifipresence')return on?'Wi-Fi presence disabled: the service is stopped and kept off after every restart.':'Wi-Fi presence back on: the service has started again.';
+ if(id==='quickboot')return on?'Quick boot on: Vetro and the launcher start earlier from the next power-on.':'Quick boot off: Vetro starts at its usual time from the next power-on.';
+ if(id==='ambient')return 'Ambient autostart '+(on?'disabled: the app is stopped and will be stopped after each restart':'back on: Ambient has started')+'.';
+ return winCopy[id].title+(on?': done.':': undone.');
 }
 function setWin(id,on){
  if(quickBusy||winsBusy||!winCopy[id])return;winsBusy=true;renderQuick();
