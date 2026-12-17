@@ -19,8 +19,8 @@ sameOriginFetches.forEach(([snippet, route]) => {
 
 // 2. Cross-origin GitHub/catalog fetches must NOT attach same-origin credentials
 const crossOriginSnippets = [
-    "return fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw Error(r.status===404?'The catalog is not published yet.'",
-    "return fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('Download answered '+r.status)",
+    "return fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw Error(r.status===404?t('The catalog is not published yet.')",
+    "return fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw Error(t('Download answered {status}',{status:r.status}))",
     "function updateFetch(url,kind){return fetch(url,{cache:'no-store'})",
 ];
 crossOriginSnippets.forEach(snippet => {

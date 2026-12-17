@@ -824,7 +824,878 @@ var I18N={es:{
  'The launcher’s Control center: two example cards side by side, the running apps with their memory (the first selected) and the sound outputs (TV speakers ticked).':'El Centro de control del launcher: dos tarjetas de ejemplo una junto a otra, las apps en marcha con su memoria (la primera seleccionada) y las salidas de sonido (altavoces de la TV marcados).',
  'Preview of the launcher over a TV picture':'Vista previa del launcher sobre una imagen de TV',
  // Page tag
- 'Experimental · some parts may not work on your TV':'Experimental · algunas partes pueden no funcionar en tu TV'
+ 'Experimental · some parts may not work on your TV':'Experimental · algunas partes pueden no funcionar en tu TV',
+ // Remaining pages: whole strings
+ 'Menu':'Menú',
+ 'Full notice':'Aviso completo',
+ 'Repository ↗':'Repositorio ↗',
+ 'Guide ↗':'Guía ↗',
+ 'Live updates off':'Actualización en vivo desactivada',
+ 'Start live · 2 min':'Iniciar en vivo · 2 min',
+ 'Apps and processes views':'Vistas de Apps y procesos',
+ 'Start live updates to sample the TV':'Inicia la actualización en vivo para medir la TV',
+ 'Available RAM':'RAM disponible',
+ 'Free storage':'Almacenamiento libre',
+ 'App partition':'Partición de apps',
+ 'Network · down / up':'Red · bajada / subida',
+ 'CPU usage':'Uso de CPU',
+ 'Last 100 samples':'Últimas 100 muestras',
+ 'Now':'Ahora',
+ 'CPU by core':'CPU por núcleo',
+ 'Load: —':'Carga: —',
+ 'Temperature unavailable':'Temperatura no disponible',
+ 'Compressed memory':'Memoria comprimida',
+ 'Logical data':'Datos lógicos',
+ 'RAM used':'RAM usada',
+ 'Available swap':'Swap disponible',
+ 'Logical size is larger than the RAM it occupies.':'El tamaño lógico es mayor que la RAM que ocupa.',
+ 'Apps and processes →':'Apps y procesos →',
+ 'Top processes':'Procesos principales',
+ 'All processes':'Todos los procesos',
+ 'User space':'Espacio de usuario',
+ 'Kernel threads':'Hilos del kernel',
+ 'Memory ↓':'Memoria ↓',
+ 'Name A–Z':'Nombre A–Z',
+ 'Process':'Proceso',
+ 'RSS memory':'Memoria RSS',
+ 'State':'Estado',
+ 'Threads':'Hilos',
+ 'Search processes':'Buscar procesos',
+ 'Search process or PID…':'Buscar proceso o PID…',
+ 'Process type':'Tipo de proceso',
+ 'Sort processes':'Ordenar procesos',
+ 'Waiting':'En espera',
+ 'I/O wait':'Espera de E/S',
+ 'Stopped':'Detenido',
+ 'Traced':'Rastreado',
+ 'Zombie':'Zombi',
+ 'Idle':'Inactivo',
+ 'No matching processes.':'No hay procesos que coincidan.',
+ 'Kernel thread':'Hilo del kernel',
+ 'User-space process':'Proceso de espacio de usuario',
+ 'PID / parent':'PID / padre',
+ 'Sampled CPU':'CPU medida',
+ 'Virtual memory':'Memoria virtual',
+ 'Thread':'Hilo',
+ 'RSS includes shared RAM. Stopping this process may free less.':'RSS incluye RAM compartida. Detener este proceso puede liberar menos.',
+ 'Manage component':'Gestionar componente',
+ 'Data unavailable':'Datos no disponibles',
+ 'Stop live':'Detener en vivo',
+ 'Open Apps and processes to sample processes.':'Abre Apps y procesos para medir los procesos.',
+ 'frequency unavailable':'frecuencia no disponible',
+ 'Tracking':'Rastreo',
+ 'collects viewing or ad data.':'recoge datos de visualización o de anuncios.',
+ 'Optional':'Opcional',
+ 'is a feature you may not use.':'es una función que quizá no uses.',
+ 'Keep':'Mantener',
+ 'is needed by the TV.':'lo necesita la TV.',
+ 'Disabling keeps the app installed. Uninstalling requires a reinstall to restore it.':'Desactivar deja la app instalada. Desinstalar obliga a reinstalarla para recuperarla.',
+ 'All areas':'Todas las áreas',
+ 'TV and channels':'TV y canales',
+ 'Home and menus':'Inicio y menús',
+ 'Apps and media':'Apps y multimedia',
+ 'Ambient and art':'Ambient y arte',
+ 'Multi View and mirroring':'Multi View y duplicación de pantalla',
+ 'Bluetooth and devices':'Bluetooth y dispositivos',
+ 'Samsung account and SmartThings':'Cuenta Samsung y SmartThings',
+ 'Diagnostics and support':'Diagnóstico y soporte',
+ 'Hotel, shop and factory':'Hotel, tienda y fábrica',
+ 'System services':'Servicios del sistema',
+ 'All states':'Todos los estados',
+ 'Menu-visible':'Visible en el menú',
+ 'Unknown app state':'Estado de app desconocido',
+ 'Role':'Función',
+ 'No matching apps.':'No hay apps que coincidan.',
+ 'Filter by role':'Filtrar por función',
+ 'Area':'Área',
+ 'App state':'Estado de la app',
+ 'App flags':'Opciones de la app',
+ 'Can start: flag set, app enabled':'Puede arrancar: opción activa, app activada',
+ 'Flag set, including disabled apps':'Opción activa, incluidas apps desactivadas',
+ 'Disabled apps keep their startup settings. Other components can start enabled apps even with both settings off.':'Las apps desactivadas conservan sus ajustes de arranque. Otros componentes pueden arrancar apps activadas aunque ambos ajustes estén desactivados.',
+ 'On boot':'Al encender',
+ 'Auto restart':'Reinicio automático',
+ 'Select an app to change its flags.':'Elige una app para cambiar sus opciones.',
+ 'Service':'Servicio',
+ 'Current state':'Estado actual',
+ 'Substate':'Subestado',
+ 'System services · read-only':'Servicios del sistema · solo lectura',
+ 'Startup views':'Vistas de arranque',
+ 'Search app or service…':'Buscar app o servicio…',
+ 'Search startup entries':'Buscar entradas de arranque',
+ 'Filter startup entries':'Filtrar entradas de arranque',
+ 'Reading apps…':'Leyendo apps…',
+ 'Still reading the app list…':'Todavía leyendo la lista de apps…',
+ 'App list not read':'Lista de apps sin leer',
+ 'No apps found':'No se encontraron apps',
+ 'Inventory unavailable.':'Inventario no disponible.',
+ 'Basic list from the Vetro app on the TV · details need root access':'Lista básica de la app Vetro en la TV · los detalles requieren acceso root',
+ 'App information from the TV · expand a row for components':'Información de apps de la TV · despliega una fila para ver los componentes',
+ 'Basic list from the Vetro app on the TV':'Lista básica de la app Vetro en la TV',
+ 'Unknown':'Desconocido',
+ 'None declared':'Ninguna declarada',
+ 'Process state is unavailable. Refresh state to check it.':'El estado del proceso no está disponible. Refresca el estado para comprobarlo.',
+ 'No linked processes in the latest sample.':'No hay procesos vinculados en la última muestra.',
+ 'Close ×':'Cerrar ×',
+ 'These packages mention this one. Dependencies are listed separately.':'Estos paquetes mencionan a este. Las dependencias se listan aparte.',
+ 'No other package in this firmware names it.':'Ningún otro paquete de este firmware lo menciona.',
+ 'Actions':'Acciones',
+ 'Enable':'Activar',
+ 'Stop now':'Detener ahora',
+ 'Uninstall package':'Desinstalar paquete',
+ 'Process state unknown':'Estado del proceso desconocido',
+ 'Start at boot':'Arrancar al encender',
+ 'Restart automatically':'Reiniciar automáticamente',
+ 'Startup settings are saved separately. Other components can start the app.':'Los ajustes de arranque se guardan aparte. Otros componentes pueden arrancar la app.',
+ 'Refresh state':'Refrescar estado',
+ 'Package details':'Detalles del paquete',
+ 'Package':'Paquete',
+ 'Version':'Versión',
+ 'Size':'Tamaño',
+ 'Author':'Autor',
+ 'Category':'Categoría',
+ 'Classification unavailable':'Clasificación no disponible',
+ 'Type':'Tipo',
+ 'System':'Sistema',
+ 'Yes':'Sí',
+ 'Removable':'Desinstalable',
+ 'Declared dependencies':'Dependencias declaradas',
+ 'Declared dependents':'Dependientes declarados',
+ 'Registry dependencies only. Other links may exist.':'Solo dependencias del registro. Puede haber otros vínculos.',
+ 'User apps':'Apps del usuario',
+ 'Media':'Multimedia',
+ 'Advertising / viewing recognition':'Publicidad / reconocimiento de lo que ves',
+ 'Connectivity':'Conectividad',
+ 'Hotel / retail':'Hotel / tienda',
+ 'Protected':'Protegido',
+ 'Installed':'Instalado',
+ 'Preinstalled':'Preinstalado',
+ 'Mixed':'Mixto',
+ 'Components have different states. Expand the row to inspect each one.':'Los componentes tienen estados distintos. Despliega la fila para revisar cada uno.',
+ 'Not available in the latest verified data.':'No disponible en los últimos datos verificados.',
+ 'Boot':'Arranque',
+ 'Restart':'Reinicio',
+ '(some)':'(algunos)',
+ 'This component is disabled but still has a startup flag, so the switch is partly done.':'Este componente está desactivado pero conserva una opción de arranque, así que el interruptor está hecho en parte.',
+ 'Reading which apps are running…':'Leyendo qué apps están en marcha…',
+ 'No apps.':'No hay apps.',
+ 'No matching services.':'No hay servicios que coincidan.',
+ 'System services are read-only. Static ones may start through dependencies.':'Los servicios del sistema son de solo lectura. Los estáticos pueden arrancar por dependencias.',
+ 'Disable app':'Desactivar app',
+ 'Enable app':'Activar app',
+ 'Stop':'Detener',
+ 'Sending the command and checking the TV state…':'Enviando la orden y comprobando el estado de la TV…',
+ 'The service did not confirm the requested state.':'El servicio no confirmó el estado pedido.',
+ 'Refreshing views…':'Refrescando vistas…',
+ 'App list and processes refreshed.':'Lista de apps y procesos refrescados.',
+ 'Requested':'Solicitado',
+ 'Launch requested. Check the TV to see if the app opened.':'Apertura solicitada. Mira la TV para ver si la app se abrió.',
+ 'Open a hotel, shop or factory app?':'¿Abrir una app de hotel, tienda o fábrica?',
+ 'Open anyway':'Abrir igualmente',
+ 'Confirm disable':'Confirmar la desactivación',
+ 'Confirm stop':'Confirmar la detención',
+ 'Confirm uninstall':'Confirmar la desinstalación',
+ 'Component is no longer installed.':'El componente ya no está instalado.',
+ 'Already in the requested state.':'Ya está en el estado pedido.',
+ 'App disabled. Existing processes may keep running until the next launch. This does not confirm a reduction in RAM or CPU usage.':'App desactivada. Los procesos existentes pueden seguir en marcha hasta el próximo arranque. Esto no confirma una reducción del uso de RAM o CPU.',
+ 'Package removed, including all its components. Reinstall the package to restore it.':'Paquete eliminado, con todos sus componentes. Reinstala el paquete para recuperarlo.',
+ 'No linked processes found after the stop command. The app may start again if requested or if auto restart is on.':'No se encontraron procesos vinculados tras la orden de detener. La app puede volver a arrancar si se pide o si el reinicio automático está activado.',
+ 'History · this session':'Historial · esta sesión',
+ 'No changes in this session.':'No hay cambios en esta sesión.',
+ 'Shows up to 10 changes until you reload.':'Muestra hasta 10 cambios hasta que recargues.',
+ 'In progress':'En curso',
+ 'Check result':'Comprobar resultado',
+ 'Confirmed':'Confirmado',
+ 'In progress…':'En curso…',
+ 'Waiting for the service to confirm the change…':'Esperando a que el servicio confirme el cambio…',
+ 'Refreshing the view…':'Refrescando la vista…',
+ 'Shortcut list unreadable. Nothing was changed.':'No se pudo leer la lista de atajos. No se cambió nada.',
+ 'Returned rules do not match the requested change':'Las reglas devueltas no coinciden con el cambio pedido',
+ 'Saving was not confirmed: the change may be lost when the TV restarts.':'No se confirmó el guardado: el cambio puede perderse al reiniciar la TV.',
+ 'Saved on the TV.':'Guardado en la TV.',
+ 'Action failed':'La acción falló',
+ 'The TV did not answer in time':'La TV no respondió a tiempo',
+ 'Unavailable':'No disponible',
+ 'Home Assistant connection':'Conexión con Home Assistant',
+ 'Use a broker such as Mosquitto. The TV shows up in Home Assistant with its sensors and controls.':'Usa un broker como Mosquitto. La TV aparece en Home Assistant con sus sensores y controles.',
+ 'Connect to Home Assistant (MQTT)':'Conectar con Home Assistant (MQTT)',
+ 'Broker host / IP':'Host / IP del broker',
+ 'Port':'Puerto',
+ 'Username':'Usuario',
+ 'Password':'Contraseña',
+ 'Remove saved password':'Quitar la contraseña guardada',
+ 'TLS · verify the broker certificate':'TLS · verificar el certificado del broker',
+ 'Custom CA certificate (optional, PEM)':'Certificado de CA propio (opcional, PEM)',
+ 'Topic prefix':'Prefijo de tema',
+ 'Device name':'Nombre del dispositivo',
+ 'Send remote key presses':'Enviar las pulsaciones del mando',
+ 'Only these keys':'Solo estas teclas',
+ 'All keys':'Todas las teclas',
+ 'Key codes, comma-separated (the Remapper\'s Listen shows them)':'Códigos de tecla separados por comas (los muestra Escuchar en el Remapeo)',
+ 'Each press of the physical remote goes to':'Cada pulsación del mando físico va a',
+ 'Save configuration':'Guardar configuración',
+ 'Connection':'Conexión',
+ 'Reading state…':'Leyendo el estado…',
+ 'Counts show messages sent. The log excludes message contents and passwords.':'Los contadores muestran los mensajes enviados. El registro excluye el contenido de los mensajes y las contraseñas.',
+ 'Rules':'Reglas',
+ 'A trigger opens an app, sends a key or publishes a message. Topics match exactly. Retained messages cannot trigger rules. Rules cannot publish to trigger topics.':'Un disparador abre una app, envía una tecla o publica un mensaje. Los temas deben coincidir exactamente. Los mensajes retenidos no disparan reglas. Las reglas no pueden publicar en temas de disparo.',
+ 'Trigger type':'Tipo de disparador',
+ 'MQTT message':'Mensaje MQTT',
+ 'Physical key':'Tecla física',
+ 'HTTP trigger':'Disparador HTTP',
+ 'Trigger topic / key code / HTTP name':'Tema de disparo / código de tecla / nombre HTTP',
+ 'Action':'Acción',
+ 'Open app':'Abrir app',
+ 'Send key':'Enviar tecla',
+ 'Publish MQTT message':'Publicar mensaje MQTT',
+ 'Key':'Tecla',
+ 'Destination topic':'Tema de destino',
+ 'Message':'Mensaje',
+ 'Only when the screen is':'Solo cuando la pantalla está',
+ 'Always':'Siempre',
+ 'Off (Picture Off)':'Apagada (imagen apagada)',
+ 'Add rule':'Añadir regla',
+ 'MQTT broker address':'Dirección del broker MQTT',
+ 'Blank keeps the saved one':'En blanco conserva la guardada',
+ 'No password saved':'No hay contraseña guardada',
+ 'Connecting':'Conectando',
+ 'Connected to broker':'Conectado al broker',
+ 'Reconnecting':'Reconectando',
+ 'State unavailable':'Estado no disponible',
+ 'saved identity':'identidad guardada',
+ 'temporary identity':'identidad temporal',
+ 'Subscribed':'Suscrito',
+ 'Awaiting confirmation':'Esperando confirmación',
+ 'Refused':'Rechazado',
+ 'No connection events yet.':'Aún no hay eventos de conexión.',
+ 'Home Assistant configuration':'Configuración de Home Assistant',
+ 'Configuration save not confirmed':'No se confirmó el guardado de la configuración',
+ 'Configuration saved.':'Configuración guardada.',
+ 'Connected to the broker.':'Conectado al broker.',
+ 'Home Assistant connection is off.':'La conexión con Home Assistant está desactivada.',
+ 'Broker connection not confirmed. Check the Connection panel.':'No se confirmó la conexión con el broker. Revisa el panel Conexión.',
+ 'Saving does not confirm message delivery to Home Assistant.':'Guardar no confirma que los mensajes lleguen a Home Assistant.',
+ 'Turn off':'Apagar',
+ 'No rules yet. Choose a trigger and an action above, then select Add rule.':'Aún no hay reglas. Elige un disparador y una acción arriba y luego pulsa Añadir regla.',
+ 'Delete rule':'Borrar regla',
+ 'Rule state':'Estado de la regla',
+ 'Picture and sound':'Imagen y sonido',
+ 'Network and inputs':'Red y entradas',
+ 'Privacy':'Privacidad',
+ 'Device':'Dispositivo',
+ 'Remote keys':'Teclas del mando',
+ 'Network':'Red',
+ 'Privacy and HbbTV':'Privacidad y HbbTV',
+ 'Information':'Información',
+ 'Advanced':'Avanzado',
+ 'TV catalog':'Catálogo de la TV',
+ 'Refresh values':'Refrescar valores',
+ 'Reading from TV…':'Leyendo de la TV…',
+ 'Send remote keys to the TV.':'Envía teclas del mando a la TV.',
+ 'Back':'Atrás',
+ 'Volume +':'Volumen +',
+ 'Volume −':'Volumen −',
+ 'Mute':'Silencio',
+ 'Power':'Encendido',
+ 'Settings sections':'Secciones de ajustes',
+ 'Search settings':'Buscar ajustes',
+ 'Search settings…':'Buscar ajustes…',
+ 'Send Up key':'Enviar tecla Arriba',
+ 'Send Down key':'Enviar tecla Abajo',
+ 'Send Left key':'Enviar tecla Izquierda',
+ 'Send Right key':'Enviar tecla Derecha',
+ 'Code':'Código',
+ 'Reported as supported by this TV.':'Indicado como compatible por esta TV.',
+ 'Read-only':'Solo lectura',
+ 'Ethernet · wired':'Ethernet · por cable',
+ 'Connected':'Conectado',
+ 'Connected · online':'Conectado · en línea',
+ 'Disconnected':'Desconectado',
+ 'Associating':'Asociando',
+ 'Configuring':'Configurando',
+ 'Automatic · DHCP':'Automático · DHCP',
+ 'Automatic':'Automático',
+ 'From IPv4 DHCP':'Desde DHCP IPv4',
+ 'IPv6 origin not reported':'Origen IPv6 no indicado',
+ 'Active interface':'Interfaz activa',
+ 'MAC address':'Dirección MAC',
+ 'IPv4 · method':'IPv4 · método',
+ 'IPv4 address':'Dirección IPv4',
+ 'Subnet mask':'Máscara de subred',
+ 'Gateway IPv4':'Puerta de enlace IPv4',
+ 'DHCP server':'Servidor DHCP',
+ 'DHCP lease duration':'Duración de la concesión DHCP',
+ 'IPv6 · method':'IPv6 · método',
+ 'IPv6 address':'Dirección IPv6',
+ 'Gateway IPv6':'Puerta de enlace IPv6',
+ 'System DNS servers':'Servidores DNS del sistema',
+ 'ConnMan DNS servers':'Servidores DNS de ConnMan',
+ 'Configured DNS in ConnMan':'DNS configurados en ConnMan',
+ 'Direct connection · no proxy':'Conexión directa · sin proxy',
+ 'Auto connect':'Conexión automática',
+ 'Active connection':'Conexión activa',
+ 'Network settings are read-only here.':'Aquí los ajustes de red son de solo lectura.',
+ 'Open DNS blocking':'Abrir Bloqueo DNS',
+ 'Available interfaces':'Interfaces disponibles',
+ 'Interface':'Interfaz',
+ 'Addresses':'Direcciones',
+ 'Network passwords are not read.':'No se leen las contraseñas de red.',
+ 'Advanced picture':'Imagen avanzada',
+ 'Setting':'Ajuste',
+ 'Value':'Valor',
+ 'Volume and mute':'Volumen y silencio',
+ 'Toggle mute':'Alternar silencio',
+ 'Series':'Serie',
+ 'Model':'Modelo',
+ 'Model code':'Código de modelo',
+ 'Region':'Región',
+ 'Smart Hub server':'Servidor de Smart Hub',
+ 'Tizen version':'Versión de Tizen',
+ 'TV information':'Información de la TV',
+ 'No matching settings.':'No hay ajustes que coincidan.',
+ 'Privacy state from the TV. Consents are read-only.':'Estado de privacidad de la TV. Los consentimientos son de solo lectura.',
+ 'Reading privacy state…':'Leyendo el estado de privacidad…',
+ 'HbbTV app':'App HbbTV',
+ 'HbbTV stored value':'Valor guardado de HbbTV',
+ 'Saved previous value':'Valor anterior guardado',
+ 'Do Not Track value':'Valor de No rastrear',
+ 'ACR recognition':'Reconocimiento ACR',
+ 'Advertising ID':'ID de publicidad',
+ 'Present':'Presente',
+ 'Not present':'No presente',
+ 'TV Plus consent':'Consentimiento de TV Plus',
+ 'Given':'Dado',
+ 'Not given':'No dado',
+ 'Applies your HbbTV choice and reloads HbbTV. Check the red button on the TV afterwards.':'Aplica tu elección de HbbTV y recarga HbbTV. Después comprueba el botón rojo en la TV.',
+ 'Reported consents':'Consentimientos indicados',
+ 'Consent state unavailable.':'Estado de los consentimientos no disponible.',
+ 'Reading catalog…':'Leyendo el catálogo…',
+ 'Some entries open TV panels or need a provider. Values are read one at a time.':'Algunas entradas abren paneles de la TV o necesitan un proveedor. Los valores se leen de uno en uno.',
+ 'Entry / group':'Entrada / grupo',
+ 'Value / state':'Valor / estado',
+ 'Source / access':'Origen / acceso',
+ 'TV panel':'Panel de la TV',
+ 'Requires a TV provider':'Requiere un proveedor de la TV',
+ 'Not available in storage':'No disponible en el almacenamiento',
+ 'Not read':'Sin leer',
+ 'TV panel · open on the TV':'Panel de la TV · abrir en la TV',
+ 'Provider access unavailable':'Acceso al proveedor no disponible',
+ 'Storage key missing':'Falta la clave de almacenamiento',
+ 'Storage readable':'Almacenamiento legible',
+ 'Group not declared':'Grupo no declarado',
+ 'Provider not declared':'Proveedor no declarado',
+ 'Change setting':'Cambiar ajuste',
+ 'Requested value not confirmed':'No se confirmó el valor pedido',
+ 'Options and writes have not been tested':'Las opciones y escrituras no se han probado',
+ 'Save':'Guardar',
+ 'Block the saved domains on the TV':'Bloquear en la TV los dominios guardados',
+ 'One domain per line. Add subdomains separately. Some apps can bypass blocking.':'Un dominio por línea. Añade los subdominios por separado. Algunas apps pueden saltarse el bloqueo.',
+ 'Save domains':'Guardar dominios',
+ 'Observe requests · 6 seconds':'Observar peticiones · 6 segundos',
+ 'Observed requests':'Peticiones observadas',
+ 'Use an app while observing, then add the domains you want.':'Usa una app mientras observas y luego añade los dominios que quieras.',
+ 'Candidate domains':'Dominios candidatos',
+ 'Candidates start unselected. The TV’s internet-check and clock domains cannot be added. Blocking resumes when Vetro starts.':'Los candidatos empiezan sin marcar. No se pueden añadir los dominios de comprobación de internet y del reloj de la TV. El bloqueo se reanuda al arrancar Vetro.',
+ 'Domains to block':'Dominios a bloquear',
+ 'Filter configured, but not applied':'Filtro configurado, pero no aplicado',
+ 'Filter off':'Filtro desactivado',
+ 'TV hosts':'Hosts de la TV',
+ 'Filter configuration not confirmed':'No se confirmó la configuración del filtro',
+ 'Some apps bypass DNS blocking with cached addresses or their own DNS.':'Algunas apps se saltan el bloqueo DNS con direcciones en caché o su propio DNS.',
+ 'Observing requests…':'Observando peticiones…',
+ 'No UDP DNS requests observed during this capture.':'No se observaron peticiones DNS por UDP durante esta captura.',
+ 'Turn on DNS blocking':'Activar el bloqueo DNS',
+ 'Turn off DNS blocking':'Desactivar el bloqueo DNS',
+ 'Filter state not confirmed':'No se confirmó el estado del filtro',
+ 'Vetro Shard page':'Página del Shard de Vetro',
+ 'Manage':'Gestionar',
+ 'The Shard list is unavailable':'La lista de Shards no está disponible',
+ 'run commands as root':'ejecutar comandos como root',
+ 'Two Shards claim this app. Its tile opens the app as usual. Turn one Shard off.':'Dos Shards reclaman esta app. Su mosaico abre la app como siempre. Desactiva uno de los Shards.',
+ 'From the catalog, signed':'Del catálogo, firmado',
+ 'From a file, not signed':'De un archivo, sin firmar',
+ 'Copied in by hand, not signed':'Copiado a mano, sin firmar',
+ 'Invalid':'No válido',
+ 'No special permission':'Sin permisos especiales',
+ 'Shards paused after Vetro stopped within a minute of starting twice in a row.':'Shards en pausa porque Vetro se detuvo menos de un minuto después de arrancar dos veces seguidas.',
+ 'Resume Shards':'Reanudar Shards',
+ 'Each Shard that is on uses some of the TV’s memory, more with a Control center card. Keep on only the ones you use.':'Cada Shard activo usa algo de memoria de la TV, más si tiene una tarjeta del Centro de control. Deja activos solo los que uses.',
+ 'No catalog is configured.':'No hay ningún catálogo configurado.',
+ 'The catalog is not published yet.':'El catálogo aún no está publicado.',
+ 'The catalog has an unexpected format.':'El catálogo tiene un formato inesperado.',
+ 'Could not reach the catalog. This browser needs internet access.':'No se pudo acceder al catálogo. Este navegador necesita acceso a internet.',
+ 'Loading the catalog…':'Cargando el catálogo…',
+ 'Load the catalog':'Cargar el catálogo',
+ 'Downloads are checked against the catalog’s signature.':'Las descargas se comprueban con la firma del catálogo.',
+ 'No checksum':'Sin suma de comprobación',
+ 'Not signed':'Sin firmar',
+ 'Install':'Instalar',
+ 'Adds a card to the Control center':'Añade una tarjeta al Centro de control',
+ 'The catalog has no Shards yet.':'El catálogo aún no tiene Shards.',
+ 'Catalog':'Catálogo',
+ 'Install from a file or develop a Shard':'Instalar desde un archivo o desarrollar un Shard',
+ 'Developer mode':'Modo desarrollador',
+ 'Not available in this package: it has no sign-in.':'No disponible en este paquete: no tiene inicio de sesión.',
+ 'Choose a Shard file':'Elegir un archivo de Shard',
+ 'Turn on Developer mode to choose a file.':'Activa el modo desarrollador para elegir un archivo.',
+ 'To write and package your own Shard, read the':'Para escribir y empaquetar tu propio Shard, lee la',
+ 'Third-party code, not audited. Install it only if you trust its author. Continue?':'Código de terceros, sin auditar. Instálalo solo si confías en su autor. ¿Continuar?',
+ 'Install failed':'La instalación falló',
+ 'It is running again.':'Vuelve a estar en marcha.',
+ 'The update needs different permissions or failed to load. Review the Shard before turning it on.':'La actualización necesita otros permisos o no se pudo cargar. Revisa el Shard antes de activarlo.',
+ 'It is switched off.':'Está desactivado.',
+ 'The catalog entry has no valid https address.':'La entrada del catálogo no tiene una dirección https válida.',
+ 'The downloaded file intercepts different apps than the catalog says. Not installed.':'El archivo descargado intercepta apps distintas de las que dice el catálogo. No se instaló.',
+ 'The downloaded file differs from the catalog on the Control center card. Not installed.':'El archivo descargado no coincide con el catálogo en la tarjeta del Centro de control. No se instaló.',
+ 'Step 1 · Listen to the remote':'Paso 1 · Escuchar el mando',
+ 'Select a device, start listening and press a key. Keys keep working normally. Listening stops after 2 minutes.':'Elige un dispositivo, empieza a escuchar y pulsa una tecla. Las teclas siguen funcionando con normalidad. La escucha se detiene tras 2 minutos.',
+ 'Physical device':'Dispositivo físico',
+ 'Loading…':'Cargando…',
+ 'Start listening':'Empezar a escuchar',
+ 'No key captured':'Ninguna tecla capturada',
+ 'Interception off':'Intercepción desactivada',
+ 'Step 2 · Create a shortcut':'Paso 2 · Crear un atajo',
+ 'Captured key code':'Código de tecla capturado',
+ 'Press':'Pulsación',
+ 'Single press':'Pulsación simple',
+ 'Double press':'Doble pulsación',
+ 'Hold':'Mantener',
+ 'Turn off screen (keep sound)':'Apagar la pantalla (mantener el sonido)',
+ 'Do nothing (switch the key off)':'No hacer nada (desactivar la tecla)',
+ 'App to open':'App que abrir',
+ 'Select an app…':'Elige una app…',
+ 'Show hidden apps (advanced)':'Mostrar apps ocultas (avanzado)',
+ 'Key to send':'Tecla que enviar',
+ 'The picture goes off and the sound plays on. Press any key to bring the picture back (Volume and Power do not). Shortcuts need the remote interception on.':'La imagen se apaga y el sonido sigue. Pulsa cualquier tecla para recuperar la imagen (Volumen y Encendido no la recuperan). Los atajos necesitan la intercepción del mando activada.',
+ 'Open the Remapper to read this display’s inputs.':'Abre el Remapeo para leer las entradas de esta pantalla.',
+ 'Save shortcut':'Guardar atajo',
+ 'Remote interception':'Intercepción del mando',
+ 'Shortcuts':'Atajos',
+ 'No shortcuts yet. Capture a key and choose what it does.':'Aún no hay atajos. Captura una tecla y elige qué hace.',
+ 'Press a key while listening':'Pulsa una tecla mientras escuchas',
+ 'Input choices match this display.':'Las opciones de entrada corresponden a esta pantalla.',
+ 'No inputs reported by this display.':'Esta pantalla no indicó ninguna entrada.',
+ 'Input list unreadable':'No se pudo leer la lista de entradas',
+ 'No inputs reported yet.':'Aún no se indicó ninguna entrada.',
+ 'That input is no longer available. Refresh inputs.':'Esa entrada ya no está disponible. Refresca las entradas.',
+ 'Switch input':'Cambiar de entrada',
+ 'Selected input was not confirmed':'No se confirmó la entrada elegida',
+ 'Refresh inputs':'Refrescar entradas',
+ 'Open Vetro UI':'Abrir Vetro UI',
+ '(off)':'(desactivado)',
+ 'Overridden by Vetro UI':'Anulado por Vetro UI',
+ 'Delete shortcut':'Borrar atajo',
+ 'Shortcut list unreadable':'No se pudo leer la lista de atajos',
+ 'Runs when you let go':'Se ejecuta al soltar',
+ 'Save a Single press shortcut on this key first: a Double press or a Hold adds to it.':'Guarda primero un atajo de pulsación simple en esta tecla: una doble pulsación o mantener se suman a él.',
+ 'Do nothing is only for a Single press.':'No hacer nada solo vale para una pulsación simple.',
+ 'Stop interception':'Detener la intercepción',
+ 'Listen to remote':'Escuchar el mando',
+ 'Physical remote':'Mando físico',
+ 'Remote mode not confirmed':'No se confirmó el modo del mando',
+ 'Interception stopped. Remote keys work normally.':'Intercepción detenida. Las teclas del mando funcionan con normalidad.',
+ 'Mode requested. Check the device connection before testing keys.':'Modo solicitado. Comprueba la conexión del dispositivo antes de probar teclas.',
+ 'Listening. Keys work normally. Press a remote key to test.':'Escuchando. Las teclas funcionan con normalidad. Pulsa una tecla del mando para probar.',
+ 'Interception on. Test a saved shortcut. This setting survives a restart.':'Intercepción activada. Prueba un atajo guardado. Este ajuste se mantiene tras reiniciar.',
+ 'Detect automatically (listen only)':'Detectar automáticamente (solo escuchar)',
+ 'No compatible device':'Ningún dispositivo compatible',
+ 'Stop listening':'Dejar de escuchar',
+ 'Interception enabled · waiting for remote':'Intercepción activada · esperando al mando',
+ 'Listening':'Escuchando',
+ 'Interception':'Intercepción',
+ 'all remotes':'todos los mandos',
+ 'Root not supported on this firmware':'Este firmware no admite root',
+ 'Root not connected':'Root no conectado',
+ 'Service not reachable':'No se puede acceder al servicio',
+ 'Listening stopped after 2 minutes. Start it again to capture another key.':'La escucha se detuvo tras 2 minutos. Vuelve a empezar para capturar otra tecla.',
+ 'Close About Vetro':'Cerrar Acerca de Vetro',
+ 'A TV manager for Samsung Tizen.':'Un gestor de TV para Samsung Tizen.',
+ 'Made by Andrea Ricci':'Hecho por Andrea Ricci',
+ 'Free and open source (MIT). Questions and reports from your TV go to Discord or GitHub.':'Libre y de código abierto (MIT). Las preguntas y los informes de tu TV van a Discord o GitHub.',
+ 'Banner, Channel list, Channel pad and TV guide over live TV.':'Banner, lista de canales, teclado de canales y guía de TV sobre la TV en directo.',
+ 'Your own row of apps on the Home key, with a Control center.':'Tu propia fila de apps en la tecla Home, con un Centro de control.',
+ 'Privacy and cleanup':'Privacidad y limpieza',
+ 'Switch off ads, viewing-data collection, voice assistants and apps you don’t use.':'Desactiva anuncios, la recogida de datos de visualización, los asistentes de voz y las apps que no uses.',
+ 'Also':'Además',
+ 'Shards (plugins), DNS blocking, TV settings and signed updates.':'Shards (plugins), bloqueo DNS, ajustes de la TV y actualizaciones firmadas.',
+ 'Add your TV ↗':'Añade tu TV ↗',
+ 'Changelog ↗':'Novedades ↗',
+ 'Vetro builds on':'Vetro se basa en',
+ 'Chris Ritsen’s Samsung TV root research':'la investigación de Chris Ritsen sobre root en TV Samsung',
+ 'No update has been published yet.':'Aún no se ha publicado ninguna actualización.',
+ 'A Vetro update is available':'Hay una actualización de Vetro disponible',
+ 'A new Vetro version needs a reinstall':'Una versión nueva de Vetro necesita reinstalarse',
+ 'A Shard update is available':'Hay una actualización de Shard disponible',
+ 'Shard updates are available':'Hay actualizaciones de Shards disponibles',
+ 'Restore':'Restaurar',
+ 'Every recorded change is put back.':'Se restauró cada cambio registrado.',
+ 'Review again to see what is left.':'Vuelve a revisar para ver qué queda.',
+ 'Vetro makes them one at a time and continues if one fails.':'Vetro los hace de uno en uno y sigue si alguno falla.',
+ 'Settings saved.':'Ajustes guardados.',
+ 'Done.':'Hecho.',
+ 'Partly loaded':'Cargado en parte',
+ 'Loaded':'Cargado',
+ 'Quick wins unreadable':'No se pudieron leer los ajustes rápidos',
+ 'The factory colour test is switched on.':'La prueba de color de fábrica está activada.',
+ 'Turn off the factory test':'Desactivar la prueba de fábrica',
+ 'No change':'Sin cambios',
+ 'The factory test could not be turned off. Check the operation log, then try again.':'No se pudo desactivar la prueba de fábrica. Revisa el registro de operaciones y vuelve a intentarlo.',
+ 'Asking the TV…':'Preguntando a la TV…',
+ 'HbbTV state unreadable':'No se pudo leer el estado de HbbTV',
+ 'Filter state unreadable':'No se pudo leer el estado del filtro',
+ 'Running components could not be checked.':'No se pudieron comprobar los componentes en marcha.',
+ 'The power-on setting is off.':'El ajuste de encendido está desactivado.',
+ 'The power-on setting is back as it was.':'El ajuste de encendido volvió a como estaba.',
+ 'The power-on setting could not be changed.':'No se pudo cambiar el ajuste de encendido.',
+ 'Check Home and the remote before relying on this change.':'Comprueba Home y el mando antes de fiarte de este cambio.',
+ 'Map the Home key to your other launcher with the Remapper.':'Asigna la tecla Home a tu otro launcher con el Remapeo.',
+ 'Enable HbbTV':'Activar HbbTV',
+ 'HbbTV state not confirmed':'No se confirmó el estado de HbbTV',
+ 'Menu value':'Valor del menú',
+ 'The update servers could not be added to the DNS list.':'No se pudieron añadir los servidores de actualización a la lista DNS.',
+ 'Updates allowed again':'Actualizaciones permitidas de nuevo',
+ 'Remote key guides':'Guías de teclas del mando',
+ 'Multi View still opens on demand.':'Multi View sigue abriéndose cuando lo pides.',
+ 'It loads again at the next restart.':'Vuelve a cargarse en el próximo reinicio.',
+ 'Not confirmed':'Sin confirmar',
+ 'Nothing to delete.':'Nada que borrar.',
+ 'Skipped app caches and Prime Video pictures. Could not read running apps.':'Se omitieron las cachés de apps y las imágenes de Prime Video. No se pudieron leer las apps en marcha.',
+ 'Partly done':'Hecho en parte',
+ 'Reading launcher state…':'Leyendo el estado del launcher…',
+ 'Locked while the Vetro launcher is on':'Bloqueado mientras el launcher de Vetro esté activado',
+ 'Disable Samsung Home':'Desactivar Samsung Home',
+ 'The previous value was not saved by Vetro. Turn HbbTV on from the TV menu.':'Vetro no guardó el valor anterior. Activa HbbTV desde el menú de la TV.',
+ 'Samsung’s list could not be updated':'No se pudo actualizar la lista de Samsung',
+ 'Samsung installed an app again · Vetro removed it again':'Samsung volvió a instalar una app · Vetro la quitó de nuevo',
+ 'Turn on Fix TizenTube':'Activar Arreglar TizenTube',
+ 'Turn off Fix TizenTube':'Desactivar Arreglar TizenTube',
+ 'Use TV-Store in All apps':'Usar TV-Store en Todas las apps',
+ 'Use Samsung’s store in All apps':'Usar la tienda de Samsung en Todas las apps',
+ 'Turn on the clock':'Activar el reloj',
+ 'Turn off the clock':'Desactivar el reloj',
+ 'Show the Control center name':'Mostrar el nombre del Centro de control',
+ 'Hide the Control center name':'Ocultar el nombre del Centro de control',
+ 'Turn on the Sources page':'Activar la página de fuentes',
+ 'Turn off the Sources page':'Desactivar la página de fuentes',
+ 'Show the name of the selected tile':'Mostrar el nombre del mosaico seleccionado',
+ 'Hide the name of the selected tile':'Ocultar el nombre del mosaico seleccionado',
+ 'Turn on Reduce motion':'Activar Reducir movimiento',
+ 'Turn off Reduce motion':'Desactivar Reducir movimiento',
+ 'Turn on Close idle Samsung Home':'Activar Cerrar Samsung Home inactivo',
+ 'Turn off Close idle Samsung Home':'Desactivar Cerrar Samsung Home inactivo',
+ 'Row changes canceled.':'Cambios de la fila cancelados.',
+ 'Save the launcher row':'Guardar la fila del launcher',
+ 'Turn off the launcher':'Desactivar el launcher',
+ 'Delete a tile':'Borrar un mosaico',
+ 'Remove the picture':'Quitar la imagen',
+ 'Give the tile a name, or use the original one.':'Ponle un nombre al mosaico o usa el original.',
+ 'Rename':'Renombrar',
+ 'Change the custom launcher app':'Cambiar la app del launcher personalizado',
+ 'Turn on the launcher':'Activar el launcher',
+ 'Rebuild the launcher app list':'Reconstruir la lista de apps del launcher',
+ 'Put Samsung’s Home row back in the launcher':'Volver a poner la fila de inicio de Samsung en el launcher',
+ 'Apply Control center card order':'Aplicar el orden de las tarjetas del Centro de control',
+ 'Use the 12-hour clock':'Usar el reloj de 12 horas',
+ 'Use the 24-hour clock':'Usar el reloj de 24 horas',
+ 'Turn off Vetro TV Tuner':'Desactivar Vetro TV Tuner',
+ 'Show the tuner':'Mostrar el sintonizador',
+ 'Hide the Volume bar':'Ocultar la barra de volumen',
+ 'Turn on the Control center':'Activar el Centro de control',
+ 'Turn off the Control center':'Desactivar el Centro de control',
+ 'Navigation':'Navegación',
+ 'Play':'Reproducir',
+ 'Pause':'Pausa',
+ 'Show':'Mostrar',
+ 'Hide':'Ocultar',
+ 'Sport':'Deporte',
+ 'Music':'Música',
+ // Shards, launcher messages and updates
+ '{name} · could not open: {error}':'{name} · no se pudo abrir: {error}',
+ 'Conflict · {app} tile':'Conflicto · mosaico de {app}',
+ 'Intercepts the {app} app':'Intercepta la app {app}',
+ 'While it is on, the launcher tile of {apps} opens this Shard. If the Shard fails, the tile opens the app.':'Mientras está activado, el mosaico del launcher de {apps} abre este Shard. Si el Shard falla, el mosaico abre la app.',
+ 'It adds a card to the Control center (“{card}”).':'Añade una tarjeta al Centro de control («{card}»).',
+ 'Adds a Control center card (“{card}”). Enable it in Vetro UI → Launcher → Control center.':'Añade una tarjeta al Centro de control («{card}»). Actívala en Vetro UI → Launcher → Centro de control.',
+ 'Control center card: {error}':'Tarjeta del Centro de control: {error}',
+ 'It intercepts the launcher tile of {apps} while it is on.':'Intercepta el mosaico del launcher de {apps} mientras está activado.',
+ 'By {author}':'Por {author}',
+ 'Needs: {permissions}':'Necesita: {permissions}',
+ 'Could not read the Shards: {error}':'No se pudieron leer los Shards: {error}',
+ 'Could not refresh the Shards: {error}. What you see may be out of date.':'No se pudieron refrescar los Shards: {error}. Lo que ves puede estar desactualizado.',
+ 'Switched off after repeated errors: {error}':'Desactivado tras errores repetidos: {error}',
+ 'Not loaded: {error}':'Sin cargar: {error}',
+ 'The catalog answered {status}':'El catálogo respondió {status}',
+ 'Downloads are checked against the catalog’s checksum.':'Las descargas se comprueban con la suma de comprobación del catálogo.',
+ 'You have {version}':'Tienes la {version}',
+ 'Installed, but not valid: {error}':'Instalado, pero no es válido: {error}',
+ '{action} done. SHA-256 {hash}…':'{action}: hecho. SHA-256 {hash}…',
+ 'The new version could not start ({error}), so it is switched off.':'La versión nueva no pudo arrancar ({error}), así que está desactivada.',
+ 'The catalog gives no SHA-256 for {name}, so it is not installed.':'El catálogo no da SHA-256 para {name}, así que no se instaló.',
+ 'It asks for: {permissions}.':'Pide: {permissions}.',
+ 'Download answered {status}':'La descarga respondió {status}',
+ 'The downloaded file is {got}, not {want} as the catalog says. Not installed.':'El archivo descargado es {got}, no {want} como dice el catálogo. No se instaló.',
+ 'Update {name}':'Actualizar {name}',
+ 'Install {name}':'Instalar {name}',
+ 'Developer mode lets you install Shards the catalog has not signed. Their code can do anything Vetro can, including running commands as root. Turn it on?':'El modo desarrollador te deja instalar Shards que el catálogo no ha firmado. Su código puede hacer todo lo que hace Vetro, incluso ejecutar comandos como root. ¿Activarlo?',
+ '{file} is not a Shard file: choose a .vplugin file.':'{file} no es un archivo de Shard: elige un archivo .vplugin.',
+ '{file} is larger than 512 KB, so it is not a Shard file.':'{file} ocupa más de 512 KB, así que no es un archivo de Shard.',
+ 'Install {file} from an unsigned file. The author’s identity is unverified.':'Instalar {file} desde un archivo sin firmar. La identidad del autor no está verificada.',
+ 'Could not read {file}.':'No se pudo leer {file}.',
+ 'Remove {name}? Its saved settings are deleted too.':'¿Quitar {name}? También se borran sus ajustes guardados.',
+ 'Remove {name}':'Quitar {name}',
+ 'Removed {name}.':'{name} quitado.',
+ 'Hide {name} from All apps':'Ocultar {name} de Todas las apps',
+ 'Turn on the {name} card':'Activar la tarjeta {name}',
+ 'Turn off the {name} card':'Desactivar la tarjeta {name}',
+ '{name} moved to position {n}.':'{name} movido a la posición {n}.',
+ '{name} removed from the row.':'{name} quitado de la fila.',
+ '{name} added at the end of the row.':'{name} añadido al final de la fila.',
+ 'Update 1 icon from the icon library':'Actualizar 1 icono desde la biblioteca de iconos',
+ 'Update {n} icons from the icon library':'Actualizar {n} iconos desde la biblioteca de iconos',
+ 'Move the Volume bar to the left':'Mover la barra de volumen a la izquierda',
+ 'Move the Volume bar to the right':'Mover la barra de volumen a la derecha',
+ 'Move the Volume bar to the top':'Mover la barra de volumen arriba',
+ 'Move the Volume bar to the bottom':'Mover la barra de volumen abajo',
+ 'The last update did not start, so Vetro went back to {version}.':'La última actualización no arrancó, así que Vetro volvió a la {version}.',
+ '{error}. Reload this page to try again.':'{error}. Recarga esta página para volver a intentarlo.',
+ 'GitHub answered {status} for the update list':'GitHub respondió {status} para la lista de actualizaciones',
+ 'GitHub answered {status} for the update':'GitHub respondió {status} para la actualización',
+ 'Vetro {version} is the latest version.':'Vetro {version} es la última versión.',
+ 'Vetro {version} changes the package itself. Install it again with Apps2Samsung.':'Vetro {version} cambia el propio paquete. Vuelve a instalarlo con Apps2Samsung.',
+ 'Vetro {version} is available.':'Vetro {version} está disponible.',
+ 'Update to {version}':'Actualizar a {version}',
+ 'Could not check: {error}':'No se pudo comprobar: {error}',
+ 'Updated to Vetro {version}.':'Actualizado a Vetro {version}.',
+ 'Confirm: update to {version} and restart Vetro':'Confirmar: actualizar a {version} y reiniciar Vetro',
+ 'Update failed: {error}':'La actualización falló: {error}',
+ 'Restarting with Vetro {version}…':'Reiniciando con Vetro {version}…',
+ // Remapper sentences
+ 'The key stops doing anything: Vetro holds it back and runs nothing. Like every shortcut it needs the remote interception on, and the key works as before while Listen is on or before Vetro starts. Delete the shortcut to get the key back.':'La tecla deja de hacer nada: Vetro la retiene y no ejecuta nada. Como todo atajo, necesita la intercepción del mando activada, y la tecla funciona como antes mientras Escuchar está activo o antes de que arranque Vetro. Borra el atajo para recuperar la tecla.',
+ 'With the picture off, only Power (and Volume and Mute, when Vetro’s Volume bar is off) reach a shortcut: any other key brings the picture back and does nothing else. If Vetro cannot read the TV’s picture state, a shortcut with this choice does not run.':'Con la imagen apagada, solo Encendido (y Volumen y Silencio, cuando la barra de volumen de Vetro está desactivada) llegan a un atajo: cualquier otra tecla recupera la imagen y no hace nada más. Si Vetro no puede leer el estado de la imagen de la TV, un atajo con esta opción no se ejecuta.',
+ 'Could not read inputs: {error}':'No se pudieron leer las entradas: {error}',
+ 'Current input: {name}':'Entrada actual: {name}',
+ 'waits for a launcher':'espera a un launcher',
+ 'Live TV does not get {key}':'La TV en directo no recibe {key}',
+ 'Delete shortcut: {press} of key {key}':'Borrar atajo: {press} de la tecla {key}',
+ 'Could not read the saved shortcuts: {error}':'No se pudieron leer los atajos guardados: {error}',
+ 'Key {key} also has a {press}. It works only with the Single press, so it is deleted too. Delete both?':'La tecla {key} también tiene: {press}. Solo funciona con la pulsación simple, así que también se borra. ¿Borrar ambos?',
+ 'Key {key} also has a Double press and a Hold. They work only with the Single press, so they are deleted too. Delete all of them?':'La tecla {key} también tiene una doble pulsación y mantener. Solo funcionan con la pulsación simple, así que también se borran. ¿Borrarlos todos?',
+ 'Waits {s} s for a second press':'Espera {s} s una segunda pulsación',
+ 'Press {key} twice quickly. While a Double press is saved, a single press of the key runs {s} s after you let go, to see if a second press follows.':'Pulsa {key} dos veces rápido. Mientras haya una doble pulsación guardada, una pulsación simple de la tecla se ejecuta {s} s después de soltarla, para ver si llega una segunda pulsación.',
+ 'Hold {key} for {s} s. Requires a remote that reports when you release the key.':'Mantén {key} durante {s} s. Requiere un mando que indique cuándo sueltas la tecla.',
+ 'This key has a Double press, so its single press runs {s} s after you let go.':'Esta tecla tiene una doble pulsación, así que su pulsación simple se ejecuta {s} s después de soltarla.',
+ 'Save a Single press shortcut on key {key} first: a Double press adds to it.':'Guarda primero un atajo de pulsación simple en la tecla {key}: una doble pulsación se suma a él.',
+ 'Save a Single press shortcut on key {key} first: a Hold adds to it.':'Guarda primero un atajo de pulsación simple en la tecla {key}: mantener se suma a él.',
+ 'Save Double press':'Guardar doble pulsación',
+ 'Save Hold':'Guardar mantener',
+ 'Only when the screen is off':'Solo con la pantalla apagada',
+ 'Only when the screen is on':'Solo con la pantalla encendida',
+ 'Enter a key code from 0 to 767 and select a key to send.':'Escribe un código de tecla de 0 a 767 y elige una tecla que enviar.',
+ 'Enter a key code from 0 to 767 and select an app.':'Escribe un código de tecla de 0 a 767 y elige una app.',
+ 'Key {key} ({label}) is used by Vetro UI ({name}). Vetro UI comes first: this shortcut will not run while the {lname} is on. Save it anyway?':'La tecla {key} ({label}) la usa Vetro UI ({name}). Vetro UI va primero: este atajo no se ejecutará mientras {lname} esté activado. ¿Guardarlo igualmente?',
+ 'Key {key} is {label} for Vetro’s live TV. With this shortcut the key {what} and never reaches the tuner. Save it anyway?':'La tecla {key} es {label} en la TV en directo de Vetro. Con este atajo la tecla {what} y nunca llega al sintonizador. ¿Guardarlo igualmente?',
+ 'does nothing':'no hace nada',
+ 'turns the screen off':'apaga la pantalla',
+ 'sends {key}':'envía {key}',
+ 'opens the app':'abre la app',
+ 'Connected, but some remotes failed: {error}':'Conectado, pero algunos mandos fallaron: {error}',
+ 'The volume bar or the 123 pad of Vetro UI use the remote interception. Without it Vol, Mute and 123 go back to Samsung’s own bar and pad. Turn it off anyway?':'La barra de volumen y el teclado 123 de Vetro UI usan la intercepción del mando. Sin ella, Vol, Silencio y 123 vuelven a la barra y el teclado de Samsung. ¿Desactivarla igualmente?',
+ '1 input':'1 entrada',
+ '{n} inputs':'{n} entradas',
+ 'connected':'conectado',
+ 'connecting…':'conectando…',
+ // Apps and processes sentences
+ 'TV registry unavailable: {error}':'Registro de la TV no disponible: {error}',
+ 'App list unavailable · {error}':'Lista de apps no disponible · {error}',
+ 'version {version}':'versión {version}',
+ 'The firmware starts it on {events}. Disable it to block those launches.':'El firmware lo arranca con {events}. Desactívalo para bloquear esos arranques.',
+ 'key sequences':'secuencias de teclas',
+ 'system events':'eventos del sistema',
+ 'and':'y',
+ 'May use: {what}.':'Puede usar: {what}.',
+ 'camera':'cámara',
+ 'location':'ubicación',
+ 'microphone':'micrófono',
+ 'Mentioned by 1 other package':'Lo menciona 1 paquete más',
+ 'Mentioned by {n} other packages':'Lo mencionan {n} paquetes más',
+ '1 linked process':'1 proceso vinculado',
+ '{n} linked processes':'{n} procesos vinculados',
+ 'RSS includes shared RAM.':'RSS incluye RAM compartida.',
+ 'Running · {n}':'En marcha · {n}',
+ 'Covered by Quick settings: {names}. Turning on a switch disables this component and clears Start at boot and Restart automatically. Turning it off restores both settings.':'Cubierto por Ajustes rápidos: {names}. Activar un interruptor desactiva este componente y quita Arrancar al encender y Reiniciar automáticamente. Desactivarlo restaura ambos ajustes.',
+ 'Could not read the running apps: {error}':'No se pudieron leer las apps en marcha: {error}',
+ '{shown} / {total} entries · {n} components':'{shown} / {total} entradas · {n} componentes',
+ 'Not used at home':'No se usa en casa',
+ // Monitor, history, DNS, Home Assistant and TV settings sentences
+ '{n} cores':'{n} núcleos',
+ '{n}% used':'{n}% usado',
+ 'Uptime: {n} h':'Tiempo encendida: {n} h',
+ 'Load 1 / 5 / 15 min:':'Carga 1 / 5 / 15 min:',
+ 'Temperature: {n} °C':'Temperatura: {n} °C',
+ '{shown} / {total} processes':'{shown} / {total} procesos',
+ 'last sample {time}':'última muestra {time}',
+ 'Live · {time} left':'En vivo · quedan {time}',
+ 'RSS is memory held in RAM, including memory shared with other processes.':'RSS es la memoria ocupada en RAM, incluida la compartida con otros procesos.',
+ 'Services unavailable: {error}':'Servicios no disponibles: {error}',
+ 'History · in progress':'Historial · en curso',
+ 'View refresh failed: {error}. Refresh the view; do not repeat the command.':'No se pudo refrescar la vista: {error}. Refresca la vista; no repitas la orden.',
+ 'Result not confirmed: {error}. Read the state before trying again.':'Resultado sin confirmar: {error}. Lee el estado antes de volver a intentarlo.',
+ 'The factory test setting could not be checked: {error}. If the colour test comes back after a restart, use Turn off the factory test in Quick settings.':'No se pudo comprobar el ajuste de la prueba de fábrica: {error}. Si la prueba de color vuelve tras reiniciar, usa Desactivar la prueba de fábrica en Ajustes rápidos.',
+ 'State confirmed, but the view could not refresh: {error}. Refresh the view; do not repeat the command.':'Estado confirmado, pero la vista no se pudo refrescar: {error}. Refresca la vista; no repitas la orden.',
+ 'Result not confirmed: {error}. The command may have taken effect. Refresh the state before trying again.':'Resultado sin confirmar: {error}. Puede que la orden se aplicara. Refresca el estado antes de volver a intentarlo.',
+ '{name} may leave the TV in hotel, shop or factory mode after a restart or factory reset. Vetro may be unable to turn it off. Open it only if you know what it does.':'{name} puede dejar la TV en modo hotel, tienda o fábrica tras un reinicio o un restablecimiento de fábrica. Puede que Vetro no logre desactivarlo. Ábrela solo si sabes lo que hace.',
+ 'Disable {name}? Existing processes may keep running.':'¿Desactivar {name}? Los procesos existentes pueden seguir en marcha.',
+ 'Declared dependents: {n}.':'Dependientes declarados: {n}.',
+ 'Stop {name}? Auto restart may start it again.':'¿Detener {name}? El reinicio automático puede volver a arrancarlo.',
+ 'Uninstall package {package} and all {n} of its components? This removes {names}. Reinstall the package to restore it.':'¿Desinstalar el paquete {package} y sus {n} componentes? Esto elimina {names}. Reinstala el paquete para recuperarlo.',
+ 'Refresh failed: {error}':'No se pudo refrescar: {error}',
+ 'Filter applied on TV · {n} domains':'Filtro aplicado en la TV · {n} dominios',
+ '{n} inaccessible namespaces':'{n} espacios de nombres inaccesibles',
+ 'Current DNS servers (read-only): {servers}':'Servidores DNS actuales (solo lectura): {servers}',
+ 'Configuration saved. System hosts: filter detected.':'Configuración guardada. Hosts del sistema: filtro detectado.',
+ 'Configuration saved. System hosts: filter not detected.':'Configuración guardada. Hosts del sistema: filtro no detectado.',
+ 'Filter disabled. System hosts: filter still detected.':'Filtro desactivado. Hosts del sistema: el filtro sigue detectado.',
+ 'Filter disabled. System hosts: filter not detected.':'Filtro desactivado. Hosts del sistema: filtro no detectado.',
+ '{n} inaccessible namespaces.':'{n} espacios de nombres inaccesibles.',
+ 'Device {id}':'Dispositivo {id}',
+ 'Availability: {topic}':'Disponibilidad: {topic}',
+ '{sent} sent · {received} messages received':'{sent} enviados · {received} mensajes recibidos',
+ 'connected since {time}':'conectado desde {time}',
+ 'required payload':'contenido obligatorio',
+ 'active':'activa',
+ 'Read at {time} · {n} values · {w} editable.':'Leído a las {time} · {n} valores · {w} editables.',
+ 'TV catalog · {n} entries':'Catálogo de la TV · {n} entradas',
+ 'Read failed: {error}':'No se pudo leer: {error}',
+ 'Protected setting':'Ajuste protegido',
+ 'Allowed value: {min}–{max}':'Valor permitido: {min}–{max}',
+ '{setting}: {from} → {to} read from the TV. Applies to the current source. Apps and HDR can change the context.':'{setting}: {from} → {to} leído de la TV. Se aplica a la fuente actual. Las apps y el HDR pueden cambiar el contexto.',
+ // Quick settings results
+ '{n} of {total} components still enabled':'{n} de {total} componentes siguen activados',
+ '1 still starts at boot or restart':'1 sigue arrancando al encender o reiniciar',
+ '{n} still start at boot or restart':'{n} siguen arrancando al encender o reiniciar',
+ '1 background service can still start':'1 servicio en segundo plano aún puede arrancar',
+ '{n} background services can still start':'{n} servicios en segundo plano aún pueden arrancar',
+ '1 background service is still kept from starting':'1 servicio en segundo plano sigue sin poder arrancar',
+ '{n} background services are still kept from starting':'{n} servicios en segundo plano siguen sin poder arrancar',
+ 'Samsung’s Home stops now and the Home key no longer opens it. While it is off the TV may not finish starting: turn it back on before you restart or switch off the TV. Map the Home key to your other launcher in the Remapper first. Another app in Vetro UI → Launcher → Home and sources does the same without this risk.':'Samsung Home se detiene ahora y la tecla Home deja de abrirlo. Mientras esté desactivado puede que la TV no termine de arrancar: vuelve a activarlo antes de reiniciar o apagar la TV. Asigna primero la tecla Home a tu otro launcher en el Remapeo. Otra app en Vetro UI → Launcher → Home y fuentes hace lo mismo sin este riesgo.',
+ '1 service started again':'1 servicio volvió a arrancar',
+ '{n} services started again':'{n} servicios volvieron a arrancar',
+ '{n} of {total} services blocked':'{n} de {total} servicios bloqueados',
+ '1 app is still on':'1 app sigue activada',
+ '{n} apps are still on':'{n} apps siguen activadas',
+ '{n} of {total} update services blocked':'{n} de {total} servicios de actualización bloqueados',
+ 'Closed 1 app since Vetro started':'1 app cerrada desde que arrancó Vetro',
+ 'Closed {n} apps since Vetro started':'{n} apps cerradas desde que arrancó Vetro',
+ 'Turning it off also turns off {names}, which an earlier test build of this mode turned on, unless you changed them since.':'Desactivarlo también desactiva {names}, que una versión de prueba anterior de este modo activó, salvo que los hayas cambiado después.',
+ 'Extra performance mode on.':'Modo de rendimiento extra activado.',
+ 'Extra performance mode off.':'Modo de rendimiento extra desactivado.',
+ 'Not done: {list}.':'Sin hacer: {list}.',
+ 'Partly done · the menu says Off, but {why}':'Hecho en parte · el menú dice Desactivado, pero {why}',
+ 'the app is still running':'la app sigue en marcha',
+ 'its service can start it again':'su servicio puede volver a arrancarla',
+ 'the relaunch brake is missing':'falta el freno de reinicio',
+ 'the app is not disabled yet':'la app aún no está desactivada',
+ 'its service is not disabled yet':'su servicio aún no está desactivado',
+ '1 app on the list':'1 app en la lista',
+ '{n} apps on the list':'{n} apps en la lista',
+ 'Allowed again: Samsung may install {name} again.':'Permitida de nuevo: Samsung puede volver a instalar {name}.',
+ 'this app':'esta app',
+ 'But {why}.':'Pero {why}.',
+ '1 item · {size} can be cleared':'1 elemento · se pueden liberar {size}',
+ '{n} items · {size} can be cleared':'{n} elementos · se pueden liberar {size}',
+ // Quick settings results, part 2
+ 'The TV starts Samsung’s AgingApp at every boot, and the volume bar may stay hidden. A factory reset may not clear it. Turn it off here, then restart the TV.':'La TV arranca AgingApp de Samsung en cada encendido y la barra de volumen puede quedar oculta. Puede que un restablecimiento de fábrica no lo quite. Desactívala aquí y luego reinicia la TV.',
+ 'Enter the 6-digit code shown on the TV. It expires in {n} seconds.':'Escribe el código de 6 dígitos que aparece en la TV. Caduca en {n} segundos.',
+ 'Start at boot and restart cleared on 1 component.':'Arrancar al encender y reiniciar quitados en 1 componente.',
+ 'Start at boot and restart cleared on {n} components.':'Arrancar al encender y reiniciar quitados en {n} componentes.',
+ 'Start at boot and restart put back as they were on 1 component.':'Arrancar al encender y reiniciar restaurados como estaban en 1 componente.',
+ 'Start at boot and restart put back as they were on {n} components.':'Arrancar al encender y reiniciar restaurados como estaban en {n} componentes.',
+ 'Could not put back the startup flags of {names}; check them in Apps and processes.':'No se pudieron restaurar las opciones de arranque de {names}; revísalas en Apps y procesos.',
+ '1 running component stopped.':'1 componente en marcha detenido.',
+ '{n} running components stopped.':'{n} componentes en marcha detenidos.',
+ 'Could not stop: {names}.':'No se pudo detener: {names}.',
+ 'Still running after the stop: {names}.':'Siguen en marcha tras detenerlos: {names}.',
+ 'Samsung’s own start-up block set for {n} background services.':'Bloqueo de arranque propio de Samsung puesto en {n} servicios en segundo plano.',
+ 'Samsung’s own start-up block removed for {n} background services.':'Bloqueo de arranque propio de Samsung quitado en {n} servicios en segundo plano.',
+ 'Samsung’s own start-up block could not be set for every background service.':'No se pudo poner el bloqueo de arranque propio de Samsung en todos los servicios en segundo plano.',
+ 'Samsung’s own start-up block could not be removed for every background service.':'No se pudo quitar el bloqueo de arranque propio de Samsung en todos los servicios en segundo plano.',
+ 'HbbTV off.':'HbbTV desactivado.',
+ 'HbbTV on.':'HbbTV activado.',
+ 'Menu value {from} → {to} read back; the app and its service are stopped. Check the red button on the TV.':'Valor del menú {from} → {to} leído de nuevo; la app y su servicio están detenidos. Comprueba el botón rojo en la TV.',
+ 'Menu value {from} → {to} read back; the service and the app were started. Check the red button on the TV.':'Valor del menú {from} → {to} leído de nuevo; el servicio y la app se arrancaron. Comprueba el botón rojo en la TV.',
+ '{name}: already in the requested state.':'{name}: ya está en el estado pedido.',
+ 'Updates blocked: the update services are stopped and kept from starting, but the guard against Samsung’s update mode did not start; it is tried again at the next restart.':'Actualizaciones bloqueadas: los servicios de actualización están detenidos y sin poder arrancar, pero la protección contra el modo de actualización de Samsung no arrancó; se vuelve a intentar en el próximo reinicio.',
+ 'Updates blocked: firmware, app and system updates are stopped, Samsung’s update mode is kept off, and they stay off after every restart.':'Actualizaciones bloqueadas: las actualizaciones de firmware, apps y sistema están detenidas, el modo de actualización de Samsung se mantiene apagado y siguen así tras cada reinicio.',
+ 'The update servers are in the DNS list; turn on Enable DNS blocking to block them.':'Los servidores de actualización están en la lista DNS; activa el bloqueo DNS para bloquearlos.',
+ 'Updates allowed again; Auto update is on in the TV menu.':'Actualizaciones permitidas de nuevo; la actualización automática está activada en el menú de la TV.',
+ 'Updates allowed again; Auto update is off in the TV menu.':'Actualizaciones permitidas de nuevo; la actualización automática está desactivada en el menú de la TV.',
+ 'Updates allowed again.':'Actualizaciones permitidas de nuevo.',
+ 'Remote key guides hidden: they count as seen now and after every restart.':'Guías de teclas del mando ocultas: cuentan como vistas ahora y tras cada reinicio.',
+ 'Remote key guides back: Samsung shows them again.':'Guías de teclas del mando de vuelta: Samsung las vuelve a mostrar.',
+ 'TV-Store’s service starts with the TV from the next restart: the flag was off and is on now.':'El servicio de TV-Store arranca con la TV desde el próximo reinicio: la opción estaba desactivada y ahora está activada.',
+ 'TV-Store’s service starts with the TV from the next restart: the flag was on already.':'El servicio de TV-Store arranca con la TV desde el próximo reinicio: la opción ya estaba activada.',
+ 'Keep TV-Store running with the TV is off: the flag is back the way the firmware had it.':'Mantener TV-Store en marcha con la TV está desactivado: la opción volvió a como la tenía el firmware.',
+ 'Keep TV-Store running with the TV is off.':'Mantener TV-Store en marcha con la TV está desactivado.',
+ 'AirPlay disabled: the receiver stays off after a restart.':'AirPlay desactivado: el receptor sigue apagado tras reiniciar.',
+ 'AirPlay back on: the receiver has restarted.':'AirPlay activado de nuevo: el receptor se reinició.',
+ 'Multi View autostart disabled: Multi View is stopped (read back). Multi View still opens on demand.':'Arranque automático de Multi View desactivado: Multi View está detenido (leído de nuevo). Multi View sigue abriéndose cuando lo pides.',
+ 'Multi View autostart back on (read back). It loads again at the next restart.':'Arranque automático de Multi View activado de nuevo (leído de nuevo). Vuelve a cargarse en el próximo reinicio.',
+ 'Ambient autostart disabled: the app is stopped and will be stopped after each restart.':'Arranque automático de Ambient desactivado: la app está detenida y se detendrá tras cada reinicio.',
+ 'Ambient autostart back on: Ambient has started.':'Arranque automático de Ambient activado de nuevo: Ambient arrancó.',
+ 'Undo':'Deshacer',
+ 'partly done':'hecho en parte',
+ 'the state could not be read back':'no se pudo volver a leer el estado',
+ 'the TV did not keep the change':'la TV no conservó el cambio',
+ 'DNS blocking on · {n} domains applied on the TV.':'Bloqueo DNS activado · {n} dominios aplicados en la TV.',
+ 'DNS blocking off.':'Bloqueo DNS desactivado.',
+ '{n} could not be deleted.':'{n} no se pudieron borrar.',
+ // Uninstall, restore and settings file sentences
+ 'Confirm uninstalling {name}':'Confirmar la desinstalación de {name}',
+ 'Uninstall {name}?':'¿Desinstalar {name}?',
+ 'Uninstall {name}':'Desinstalar {name}',
+ 'It is deleted from the TV, freeing {size}. To have it again, install it from Samsung’s Apps.':'Se borra de la TV y libera {size}. Para tenerla de nuevo, instálala desde Apps de Samsung.',
+ 'It is deleted from the TV. To have it again, install it from Samsung’s Apps.':'Se borra de la TV. Para tenerla de nuevo, instálala desde Apps de Samsung.',
+ 'Part of it was removed ({n} of {total}).':'Se quitó una parte ({n} de {total}).',
+ '1 item already as before':'1 elemento ya está como antes',
+ '{n} items already as before':'{n} elementos ya están como antes',
+ 'Restore 1 item?':'¿Restaurar 1 elemento?',
+ 'Restore {n} items?':'¿Restaurar {n} elementos?',
+ 'Restores Samsung Home, restarts services Vetro stopped and ends DNS blocking. Vetro keeps running and keeps your settings. It checks each step and continues if one fails.':'Restaura Samsung Home, vuelve a arrancar los servicios que Vetro detuvo y termina el bloqueo DNS. Vetro sigue en marcha y conserva tus ajustes. Comprueba cada paso y sigue si alguno falla.',
+ 'Vetro’s saved data was removed (a few items could not be deleted). Vetro keeps running until you remove the app; browsers stay paired until it restarts.':'Se borraron los datos guardados de Vetro (algunos elementos no se pudieron borrar). Vetro sigue en marcha hasta que quites la app; los navegadores siguen emparejados hasta que se reinicie.',
+ 'Vetro’s saved data was removed. Vetro keeps running until you remove the app; browsers stay paired until it restarts.':'Se borraron los datos guardados de Vetro. Vetro sigue en marcha hasta que quites la app; los navegadores siguen emparejados hasta que se reinicie.',
+ 'Delete Vetro’s saved data on the TV?':'¿Borrar los datos guardados de Vetro en la TV?',
+ 'Deletes restore values, settings, rules, Shards and pairings for good. The launcher is off and recorded changes are restored.':'Borra para siempre los valores de restauración, ajustes, reglas, Shards y emparejamientos. El launcher queda desactivado y los cambios registrados se restauran.',
+ 'Could not be checked: {names}.':'No se pudo comprobar: {names}.',
+ 'If Vetro changed them, the values needed to restore them will be lost.':'Si Vetro los cambió, se perderán los valores necesarios para restaurarlos.',
+ 'Nothing to change: this TV already has these settings, apart from what is listed below.':'Nada que cambiar: esta TV ya tiene estos ajustes, salvo lo que aparece abajo.',
+ 'Nothing to change: this TV already has these settings.':'Nada que cambiar: esta TV ya tiene estos ajustes.',
+ '1 item not loaded':'1 elemento sin cargar',
+ '{n} items not loaded':'{n} elementos sin cargar',
+ 'Not readable in the file: {names}.':'No se puede leer en el archivo: {names}.',
+ 'Not in the file (the TV it came from could not read them): {names}.':'No están en el archivo (la TV de origen no pudo leerlos): {names}.',
+ 'Apply 1 change?':'¿Aplicar 1 cambio?',
+ 'Apply {n} changes?':'¿Aplicar {n} cambios?',
+ 'This switches off 1 Quick settings group on this TV.':'Esto desactiva 1 grupo de Ajustes rápidos en esta TV.',
+ 'This switches off {n} Quick settings groups on this TV.':'Esto desactiva {n} grupos de Ajustes rápidos en esta TV.',
+ 'Not in the file: {names} (they need Root access).':'No están en el archivo: {names} (necesitan acceso root).',
+ 'Not in the file: {names}.':'No están en el archivo: {names}.',
+ 'Nothing was uploaded.':'No se subió nada.',
+ 'Not saved: {error}':'Sin guardar: {error}',
+ '{file} is larger than 256 KB, so it is not a Vetro settings file.':'{file} ocupa más de 256 KB, así que no es un archivo de ajustes de Vetro.',
+ '{file} is not a Vetro settings file.':'{file} no es un archivo de ajustes de Vetro.',
+ 'It could not start: {error}':'No pudo arrancar: {error}',
+ 'Download failed: {error}':'La descarga falló: {error}',
+ // Last page strings
+ 'Lets you install Shards the catalog has not signed; their code can do anything Vetro can, including running commands as root.':'Te deja instalar Shards que el catálogo no ha firmado; su código puede hacer todo lo que hace Vetro, incluso ejecutar comandos como root.',
+ 'Saved on the TV and restored when Vetro starts. Interception covers every physical remote; listening pauses interception.':'Se guarda en la TV y se restaura al arrancar Vetro. La intercepción cubre todos los mandos físicos; escuchar pausa la intercepción.',
+ 'as JSON (key, code, source), not retained. Anyone who can read that topic on the broker sees what is pressed: choose only the keys your automations need. Needs root; keys from the phone, the dashboard or Home Assistant are not sent.':'como JSON (tecla, código, origen), sin retener. Cualquiera que pueda leer ese tema en el broker ve lo que se pulsa: elige solo las teclas que necesiten tus automatizaciones. Requiere root; no se envían las teclas del móvil, del panel ni de Home Assistant.',
+ 'Required payload (MQTT only; blank = any)':'Contenido obligatorio (solo MQTT; en blanco = cualquiera)',
+ 'Panel brightness':'Brillo del panel',
+ 'Contrast':'Contraste',
+ 'Sharpness':'Nitidez',
+ 'Color tone':'Tono de color',
+ 'Brightness':'Brillo',
+ '{n} packages':'{n} paquetes'
 }};
 var aboutPhoto=require('./about-photo.js');
 var tunerPage=require('./tuner-page.js');
@@ -1371,12 +2242,12 @@ function refreshAppsAndMonitor(){return Promise.all([loadApps(true,true),api('/m
 // The apps a shortcut can open: the ones with an icon, and on request the hidden ones (no icon, nodisplay in the manifest: Samsung's screensaver launcher, for example).
 // Factory, hotel and shop apps and disabled ones are never offered. The Home Assistant rule list has the same apps.
 function fillAppPickers(){var ok=function(a){return !a.disabled&&!a.launchRisk&&a.appId!==NOT_LAUNCHABLE&&String(a.appId).indexOf(NOT_LAUNCHABLE+'.')!==0},by=function(a,b){return(a.name||a.appId).localeCompare(b.name||b.appId)||a.appId.localeCompare(b.appId)};var shown=inventory.filter(function(a){return a.show&&ok(a)}).sort(by),box=$('showHiddenApps'),hidden=box&&box.checked?inventory.filter(function(a){return !a.show&&ok(a)}).sort(by):[];appNameCount={};shown.concat(hidden).forEach(function(a){var n=a.name||a.appId;appNameCount[n]=(appNameCount[n]||0)+1});var opt=function(a){return '<option value="'+esc(a.appId)+'">'+esc(appLabel(a))+'</option>'};var html='<option value="">Select an app…</option>'+shown.map(opt).join('')+(hidden.length?'<optgroup label="Hidden apps (advanced)">'+hidden.map(opt).join('')+'</optgroup>':'');var pa=$('targetApp').value,pm=$('mqttTarget').value;$('targetApp').innerHTML=html;$('mqttTarget').innerHTML=html;$('targetApp').value=pa;$('mqttTarget').value=pm}
-function loadApps(refresh,strict){appsState={state:'loading',error:null};clearTimeout(appsSlowTimer);appsSlowTimer=setTimeout(function(){if(appsState.state==='loading'){appsState={state:'slow',error:null};renderQuick();}},30000);if(!inventory.length)renderQuick();return api('/apps'+(refresh?'?refresh=1':'')).then(function(d){clearTimeout(appsSlowTimer);iconMissing.clear();appsState=d.apps&&d.apps.length?{state:'ok',error:null}:{state:'empty',error:d.registryError||null};if(strict&&d.registryError)throw Error('TV registry unavailable: '+d.registryError);inventory=d.apps;if(currentPanel==='vetroui')renderDock();$('inventorySource').textContent=d.registryError?'Basic list from the Vetro app on the TV · details need root access':d.source==='package registry + public probe'?'App information from the TV · expand a row for components':'Basic list from the Vetro app on the TV';if(currentPanel==='apps')render();fillAppPickers();if(bootData){bootData.apps=inventory;renderStartup()}renderQuick();return d;}).catch(function(e){clearTimeout(appsSlowTimer);if(appsState.state!=='empty')appsState={state:'error',error:e.message};renderQuick();if(strict)throw e;$('appGrid').textContent='Inventory unavailable. '+e.message;say(e.message)})}
+function loadApps(refresh,strict){appsState={state:'loading',error:null};clearTimeout(appsSlowTimer);appsSlowTimer=setTimeout(function(){if(appsState.state==='loading'){appsState={state:'slow',error:null};renderQuick();}},30000);if(!inventory.length)renderQuick();return api('/apps'+(refresh?'?refresh=1':'')).then(function(d){clearTimeout(appsSlowTimer);iconMissing.clear();appsState=d.apps&&d.apps.length?{state:'ok',error:null}:{state:'empty',error:d.registryError||null};if(strict&&d.registryError)throw Error(t('TV registry unavailable: {error}',{error:d.registryError}));inventory=d.apps;if(currentPanel==='vetroui')renderDock();$('inventorySource').textContent=d.registryError?'Basic list from the Vetro app on the TV · details need root access':d.source==='package registry + public probe'?'App information from the TV · expand a row for components':'Basic list from the Vetro app on the TV';if(currentPanel==='apps')render();fillAppPickers();if(bootData){bootData.apps=inventory;renderStartup()}renderQuick();return d;}).catch(function(e){clearTimeout(appsSlowTimer);if(appsState.state!=='empty')appsState={state:'error',error:e.message};renderQuick();if(strict)throw e;$('appGrid').textContent='Inventory unavailable. '+e.message;say(e.message)})}
 function appsChip(){var s=appsState.state,retry=' <button data-apps-retry>Retry</button>',why=String(appsState.error||'').slice(0,120);
  if(s==='loading')return chip('Reading apps…');
  if(s==='slow')return chip('Still reading the app list…','partial')+retry;
- if(s==='error')return chip('App list not read'+(why?' · '+why:''),'partial')+retry;
- return chip(why?'App list unavailable · '+why:'No apps found','partial')+retry;}
+ if(s==='error')return chip(t('App list not read')+(why?' · '+why:''),'partial')+retry;
+ return chip(why?t('App list unavailable · {error}',{error:why}):t('No apps found'),'partial')+retry;}
 var NOT_LAUNCHABLE=${JSON.stringify(require('./remap.js').NOT_LAUNCHABLE_PREFIX)};
 var SEND_KEY_LABELS=${JSON.stringify(sendKeyLabels)};
 // Double press and Hold: the app keys they work on and their times, from remap-gestures.js.
@@ -1386,7 +2257,7 @@ function inputKeyLabel(key){return (SEND_KEY_LABELS[key]||key)+(key.indexOf('KEY
 function updateInputKeyChoices(){
  var items=(inputChoices.items||[]).filter(function(x){return !!x.key}),html='<option value="">Select a key…</option>'+(items.length?'<optgroup label="Inputs">'+items.map(function(x){SEND_KEY_LABELS[x.key]=x.label;return '<option value="'+esc(x.key)+'">'+esc(x.label)+'</option>'}).join('')+'</optgroup>':'')+BASE_KEY_OPTIONS;
  ['targetKey','mqttKey'].forEach(function(id){var node=$(id),value=node.value;node.innerHTML=html;if(value)node.value=value});
- if($('sourceChoicesStatus'))$('sourceChoicesStatus').textContent=inputChoices.error?'Could not read inputs: '+inputChoices.error:inputChoices.warning|| (items.length?'Input choices match this display.':'No inputs reported by this display.');
+ if($('sourceChoicesStatus'))$('sourceChoicesStatus').textContent=inputChoices.error?t('Could not read inputs: {error}',{error:inputChoices.error}):inputChoices.warning|| (items.length?'Input choices match this display.':'No inputs reported by this display.');
  showRules();
 }
 function loadInputChoices(fresh){
@@ -1397,7 +2268,7 @@ function loadInputChoices(fresh){
 }
 function renderInputChoices(){
  var d=inputChoices,items=d.items||[],current=items.filter(function(x){return x.sourceType===d.currentSourceType})[0];
- var body=d.error?'<p class="notice">Could not read inputs: '+esc(d.error)+'</p>':!items.length?'<p class="notice">No inputs reported yet.</p>':'<p class="notice">Current input: '+esc(current?current.label:'Unknown')+'</p><div class="row">'+items.map(function(x){return '<button data-input-source="'+x.sourceType+'" aria-pressed="'+(x.sourceType===d.currentSourceType?'true':'false')+'" '+(inputSelectionBusy?'disabled':'')+'>'+esc(x.label)+'</button>'}).join('')+'</div>';
+ var body=d.error?'<p class="notice">'+t('Could not read inputs: {error}',{error:esc(d.error)})+'</p>':!items.length?'<p class="notice">No inputs reported yet.</p>':'<p class="notice">'+t('Current input: {name}',{name:esc(current?current.label:t('Unknown'))})+'</p><div class="row">'+items.map(function(x){return '<button data-input-source="'+x.sourceType+'" aria-pressed="'+(x.sourceType===d.currentSourceType?'true':'false')+'" '+(inputSelectionBusy?'disabled':'')+'>'+esc(x.label)+'</button>'}).join('')+'</div>';
  return '<div class="panel"><h2>Inputs</h2>'+body+'<div class="row"><button data-refresh-inputs '+(inputSelectionBusy?'disabled':'')+'>Refresh inputs</button></div></div>';
 }
 function selectInputChoice(type,button){
@@ -1407,16 +2278,16 @@ function selectInputChoice(type,button){
  return runUiOperation('settings','Switch input',item.label,button,function(mark){renderTVSettings();return api('/inputs',{sourceType:type}).then(function(d){if(d.currentSourceType!==type)throw Error('Selected input was not confirmed');inputChoices.currentSourceType=type;var message=item.label+' selected.';mark(message,'Checked on the TV');return {resultLabel:'Checked on the TV',message:message}});}).finally(function(){inputSelectionBusy=false;return loadInputChoices(true)});
 }
 var componentAvailability=${componentAvailability.toString()},verifiedDisableIds=${JSON.stringify(verifiedDisableIds)};
-function depList(list){return !list?'Unknown':!list.length?'None declared':list.map(function(d){return '<div class="deps">'+esc(d.packageId)+'<small>'+esc(d.type)+(d.version?' · version '+esc(d.version):'')+'</small></div>'}).join('')}
+function depList(list){return !list?'Unknown':!list.length?'None declared':list.map(function(d){return '<div class="deps">'+esc(d.packageId)+'<small>'+esc(d.type)+(d.version?' · '+t('version {version}',{version:esc(d.version)}):'')+'</small></div>'}).join('')}
 function commandButton(id,label,reason,primary){return '<div class="drawer-command"><button id="'+id+'"'+(primary?' class="primary"':'')+(reason?' disabled':'')+' aria-describedby="'+id+'Reason"'+'>'+label+'</button>'+'<p id="'+id+'Reason" class="muted"'+(reason?'':' hidden')+'>'+esc(reason||'')+'</p>'+'</div>';}
 function detailMarkup(a){
  var cap=componentAvailability(a,inventory,verifiedDisableIds),u=usage([a]);
  var stopReason=cap.flags.reason||(!u.known?'Process state is unavailable. Refresh state to check it.':!u.count?'No linked processes in the latest sample.':'');
- return '<button id="closeDetail">Close ×</button>'+icon(a)+'<h2>'+esc(a.name||a.appId)+'</h2><code>'+esc(a.appId)+'</code>'+'<div class="drawer-about">'+(a.purpose?'<p>'+esc(a.purpose)+'</p>':'')+'<div class="row">'+roleChip(a.role)+'<span class="muted">'+esc(areaLabels[a.area]||'')+'</span></div>'+((a.startsOn||[]).length?'<p class="notice">The firmware starts it on '+esc(a.startsOn.join(' and '))+'s. Disable it to block those launches.</p>':'')+((a.access||[]).length?'<p class="notice">May use: '+esc(a.access.join(', '))+'.</p>':'')+(Array.isArray(a.referencedBy)?(a.referencedBy.length?'<details><summary>Mentioned by '+a.referencedBy.length+' other package'+(a.referencedBy.length===1?'':'s')+'</summary><p class="notice">These packages mention this one. Dependencies are listed separately.</p><ul class="member-list">'+a.referencedBy.map(function(r){return '<li><span class="small-mono">'+esc(r)+'</span></li>'}).join('')+'</ul></details>':'<p class="notice">No other package in this firmware names it.</p>'):'')+'</div>'+
+ return '<button id="closeDetail">Close ×</button>'+icon(a)+'<h2>'+esc(a.name||a.appId)+'</h2><code>'+esc(a.appId)+'</code>'+'<div class="drawer-about">'+(a.purpose?'<p>'+esc(a.purpose)+'</p>':'')+'<div class="row">'+roleChip(a.role)+'<span class="muted">'+esc(areaLabels[a.area]||'')+'</span></div>'+((a.startsOn||[]).length?'<p class="notice">'+t('The firmware starts it on {events}. Disable it to block those launches.',{events:esc(a.startsOn.map(function(x){return t(x+'s')}).join(' '+t('and')+' '))})+'</p>':'')+((a.access||[]).length?'<p class="notice">'+t('May use: {what}.',{what:esc(a.access.map(function(x){return t(x)}).join(', '))})+'</p>':'')+(Array.isArray(a.referencedBy)?(a.referencedBy.length?'<details><summary>'+(a.referencedBy.length===1?t('Mentioned by 1 other package'):t('Mentioned by {n} other packages',{n:a.referencedBy.length}))+'</summary><p class="notice">These packages mention this one. Dependencies are listed separately.</p><ul class="member-list">'+a.referencedBy.map(function(r){return '<li><span class="small-mono">'+esc(r)+'</span></li>'}).join('')+'</ul></details>':'<p class="notice">No other package in this firmware names it.</p>'):'')+'</div>'+
  '<div class="drawer-state"><span>App state <strong id="componentAppState">'+groupTag({members:[a]})+'</strong></span><span>Processes <span id="componentRuntime">'+runtimeTag(u)+'</span></span></div>'+
  '<div class="component-tools"><h3>Actions</h3><div class="drawer-actions">'+commandButton('launchApp','Open app',cap.launch.reason,true)+commandButton('toggleApp',a.disabled?'Enable':'Disable',cap.toggle.reason)+commandButton('stopComponent','Stop now',stopReason)+commandButton('uninstallComponent','Uninstall package',cap.uninstall.reason)+'</div>'+
- '<div id="componentConfirmation" class="component-confirmation" hidden></div><p id="componentProgress" class="notice" role="status" aria-live="polite"></p><p id="componentUsage" class="notice">'+(u.known?u.count+' linked processes':'Process state unknown')+' · CPU '+number(u.cpu)+(u.cpu==null?'':'%')+' · RSS '+memory(u.rss)+'. RSS includes shared RAM.</p>'+
- '<h3>Startup</h3><label class="switch"><input type="checkbox" role="switch" id="bootFlag" '+(a.onboot?'checked':'')+' '+(!cap.flags.allowed||a.onboot==null?'disabled':'')+'><span>Start at boot'+(a.onboot==null?' · Unknown':'')+'</span></label><label class="switch"><input type="checkbox" role="switch" id="restartFlag" '+(a.autorestart?'checked':'')+' '+(!cap.flags.allowed||a.autorestart==null?'disabled':'')+'><span>Restart automatically'+(a.autorestart==null?' · Unknown':'')+'</span></label><p class="muted">'+esc(cap.flags.reason||'Startup settings are saved separately. Other components can start the app.')+'</p>'+quickNote(a)+'<button id="refreshDetail">Refresh state</button></div>'+
+ '<div id="componentConfirmation" class="component-confirmation" hidden></div><p id="componentProgress" class="notice" role="status" aria-live="polite"></p><p id="componentUsage" class="notice">'+(u.known?(u.count===1?t('1 linked process'):t('{n} linked processes',{n:u.count})):t('Process state unknown'))+' · CPU '+number(u.cpu)+(u.cpu==null?'':'%')+' · RSS '+memory(u.rss)+'. '+t('RSS includes shared RAM.')+'</p>'+
+ '<h3>Startup</h3><label class="switch"><input type="checkbox" role="switch" id="bootFlag" '+(a.onboot?'checked':'')+' '+(!cap.flags.allowed||a.onboot==null?'disabled':'')+'><span>'+t('Start at boot')+(a.onboot==null?' · '+t('Unknown'):'')+'</span></label><label class="switch"><input type="checkbox" role="switch" id="restartFlag" '+(a.autorestart?'checked':'')+' '+(!cap.flags.allowed||a.autorestart==null?'disabled':'')+'><span>Restart automatically'+(a.autorestart==null?' · Unknown':'')+'</span></label><p class="muted">'+esc(cap.flags.reason||'Startup settings are saved separately. Other components can start the app.')+'</p>'+quickNote(a)+'<button id="refreshDetail">Refresh state</button></div>'+
  '<details class="component-tools"><summary>Package details</summary><dl><dt>Package</dt><dd>'+esc(a.packageId)+'</dd><dt>Version</dt><dd>'+esc(a.version)+'</dd><dt>Size</dt><dd>'+bytes(a.size)+'</dd><dt>Author</dt><dd>'+esc(a.author)+'</dd><dt>Category</dt><dd>'+esc(categories[a.category]||'Other')+'<br><span class="muted">'+esc(a.categoryReason||'Classification unavailable')+'</span></dd><dt>Type</dt><dd>'+esc(a.type)+' · '+esc(a.component)+'</dd><dt>System</dt><dd>'+(a.system==null?'Unknown':a.system?'Yes':'No')+'</dd><dt>Removable</dt><dd>'+(a.removable==null?'Unknown':a.removable?'Yes':'No')+'</dd></dl><h3>Declared dependencies</h3>'+depList(a.dependencies)+'<h3>Declared dependents</h3>'+depList(a.dependents)+'<p class="notice">Registry dependencies only. Other links may exist.</p></details>';
 }
 function detail(id){
@@ -1450,22 +2321,22 @@ $('overlay').onclick=closeDetail;document.addEventListener('keydown',function(e)
 $('search').oninput=render;$('category').onchange=render;$('refresh').onclick=function(){loadApps(true)};
 function showRules(){renderMqttRules();
  var lock='<svg class="lock-icon" viewBox="0 0 24 24" role="img" aria-label="Locked"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg>';
- var held=reservedKeys.map(function(k){return '<div class="rule rule-locked" data-held="'+esc(k.code)+'"><div>'+lock+' '+(k.icon?remoteKey(k.icon,k.label)+' ':'')+'Key <code>'+esc(k.code)+'</code> ('+esc(k.label)+') → '+esc(k.name)+' <span class="muted">Vetro UI'+(k.live?'':' · waits for a launcher')+'</span></div><button data-open-ui="osd">Open Vetro UI</button></div>'}).join('');
- var mine=pressOrder(rules).map(function(r){var a=r.actions[0],name=a.type==='launch'?appLabel(inventory.find(function(x){return x.appId===a.appId})||{appId:a.appId}):a.type==='key'?inputKeyLabel(a.key):a.type==='screenoff'?'Turn off screen':a.type==='none'?'Nothing (key off)':a.type;var over=r.enabled&&r.trigger.type==='physical'&&reservedKeys.some(function(k){return k.live&&k.code===String(r.trigger.value)});var tk=!over&&remapTuner&&r.enabled&&r.trigger.type==='physical'?UI_TUNER_KEYS.filter(function(k){return k.code===String(r.trigger.value)})[0]:null;var gest=PRESS_NAMES[r.trigger.type]&&r.trigger.type!=='physical';return '<div class="rule"><div>'+(r.trigger.type==='physical'||gest?'Key <code>'+esc(r.trigger.value)+'</code>'+pressLabel(r):'<code>'+esc(r.trigger.type)+' / '+esc(r.trigger.value)+'</code>')+' → '+esc(name)+whenTag(r)+pressTags(r)+' <span class="muted">'+(r.enabled?'':'(off)')+'</span>'+(over?' <span class="tag">Overridden by Vetro UI</span>':'')+(tk?' <span class="tag">Live TV does not get '+esc(tk.label)+'</span>':'')+'</div><button class="danger" data-delete="'+esc(r.id)+'"'+(gest?' aria-label="Delete shortcut: '+esc(PRESS_NAMES[r.trigger.type])+' of key '+esc(r.trigger.value)+'"':'')+'>Delete shortcut</button></div>'}).join('');
+ var held=reservedKeys.map(function(k){return '<div class="rule rule-locked" data-held="'+esc(k.code)+'"><div>'+lock+' '+(k.icon?remoteKey(k.icon,k.label)+' ':'')+'Key <code>'+esc(k.code)+'</code> ('+esc(k.label)+') → '+esc(k.name)+' <span class="muted">Vetro UI'+(k.live?'':' · '+t('waits for a launcher'))+'</span></div><button data-open-ui="osd">Open Vetro UI</button></div>'}).join('');
+ var mine=pressOrder(rules).map(function(r){var a=r.actions[0],name=a.type==='launch'?appLabel(inventory.find(function(x){return x.appId===a.appId})||{appId:a.appId}):a.type==='key'?inputKeyLabel(a.key):a.type==='screenoff'?'Turn off screen':a.type==='none'?'Nothing (key off)':a.type;var over=r.enabled&&r.trigger.type==='physical'&&reservedKeys.some(function(k){return k.live&&k.code===String(r.trigger.value)});var tk=!over&&remapTuner&&r.enabled&&r.trigger.type==='physical'?UI_TUNER_KEYS.filter(function(k){return k.code===String(r.trigger.value)})[0]:null;var gest=PRESS_NAMES[r.trigger.type]&&r.trigger.type!=='physical';return '<div class="rule"><div>'+(r.trigger.type==='physical'||gest?'Key <code>'+esc(r.trigger.value)+'</code>'+pressLabel(r):'<code>'+esc(r.trigger.type)+' / '+esc(r.trigger.value)+'</code>')+' → '+esc(name)+whenTag(r)+pressTags(r)+' <span class="muted">'+(r.enabled?'':'(off)')+'</span>'+(over?' <span class="tag">Overridden by Vetro UI</span>':'')+(tk?' <span class="tag">'+t('Live TV does not get {key}',{key:esc(tk.label)})+'</span>':'')+'</div><button class="danger" data-delete="'+esc(r.id)+'"'+(gest?' aria-label="'+t('Delete shortcut: {press} of key {key}',{press:esc(t(PRESS_NAMES[r.trigger.type])),key:esc(r.trigger.value)})+'"':'')+'>Delete shortcut</button></div>'}).join('');
  $('rules').innerHTML=held||mine?held+mine:'No shortcuts yet. Capture a key and choose what it does.';syncPress()}
-function loadRules(){return api('/remap').then(function(d){if(!Array.isArray(d.rules))throw Error('Shortcut list unreadable');rules=d.rules;reservedKeys=Array.isArray(d.reserved)?d.reserved:[];remapTuner=!!(d.tuner&&d.tuner.enabled);showRules()}).catch(function(e){$('rules').textContent='Could not read the saved shortcuts: '+e.message})}
+function loadRules(){return api('/remap').then(function(d){if(!Array.isArray(d.rules))throw Error('Shortcut list unreadable');rules=d.rules;reservedKeys=Array.isArray(d.reserved)?d.reserved:[];remapTuner=!!(d.tuner&&d.tuner.enabled);showRules()}).catch(function(e){$('rules').textContent=t('Could not read the saved shortcuts: {error}',{error:e.message})})}
 $('rules').onclick=function(e){if(e.target.dataset.openUi!=null)return switchPanel(e.target.dataset.openUi);var id=e.target.dataset.delete;if(!id)return;var gone=rules.filter(function(r){return r.id===id})[0],next=rules.filter(function(r){return r.id!==id});
  // A Double press or a Hold needs its key's Single press: deleting the last one asks first and deletes them with it, never one without telling.
- if(gone&&gone.trigger.type==='physical'&&!next.some(function(r){return r.trigger.type==='physical'&&r.trigger.value===gone.trigger.value})){var with_=pressesOf(gone.trigger.value);if(with_.length){if(!confirm('Key '+gone.trigger.value+' also has '+with_.map(function(r){return 'a '+PRESS_NAMES[r.trigger.type]}).join(' and ')+'. '+(with_.length===1?'It works':'They work')+' only with the Single press, so '+(with_.length===1?'it is':'they are')+' deleted too. Delete '+(with_.length===1?'both':'all of them')+'?'))return;next=next.filter(function(r){return with_.indexOf(r)<0})}}
+ if(gone&&gone.trigger.type==='physical'&&!next.some(function(r){return r.trigger.type==='physical'&&r.trigger.value===gone.trigger.value})){var with_=pressesOf(gone.trigger.value);if(with_.length){if(!confirm(with_.length===1?t('Key {key} also has a {press}. It works only with the Single press, so it is deleted too. Delete both?',{key:gone.trigger.value,press:t(PRESS_NAMES[with_[0].trigger.type])}):t('Key {key} also has a Double press and a Hold. They work only with the Single press, so they are deleted too. Delete all of them?',{key:gone.trigger.value})))return;next=next.filter(function(r){return with_.indexOf(r)<0})}}
  return saveRuleSet(next,'Delete shortcut',e.target)};
 // The Double press and Hold rules of a key, and the list with each one right after its key's Single press.
 function pressesOf(code,list){
  var matches=(list||rules).filter(function(rule){return (rule.trigger.type==='double'||rule.trigger.type==='hold')&&rule.trigger.value===code});
  return matches.sort(function(left,right){return (left.trigger.type==='hold')-(right.trigger.type==='hold')})}
 function pressOrder(list){var out=[];list.forEach(function(r){var g=r.trigger.type==='double'||r.trigger.type==='hold';if(g&&list.some(function(p){return p.trigger.type==='physical'&&p.trigger.value===r.trigger.value}))return;out.push(r);if(r.trigger.type==='physical'&&out.filter(function(p){return p.trigger.type==='physical'&&p.trigger.value===r.trigger.value}).length===1)pressesOf(r.trigger.value,list).forEach(function(gesture){out.push(gesture)})});return out}
-function pressLabel(r){return r.trigger.type!=='physical'||pressesOf(r.trigger.value).length?' · '+esc(PRESS_NAMES[r.trigger.type]):''}
+function pressLabel(r){return r.trigger.type!=='physical'||pressesOf(r.trigger.value).length?' · '+esc(t(PRESS_NAMES[r.trigger.type])):''}
 // Where the wait shows: on a Single press that now runs later because its key has a Double press (on) or a Hold (on).
-function pressTags(rule){if(rule.trigger.type!=='physical'||!rule.enabled)return '';var active=pressesOf(rule.trigger.value).filter(function(gesture){return gesture.enabled});if(!active.length)return '';return active.some(function(gesture){return gesture.trigger.type==='double'})?' <span class="tag">Waits '+PRESS.doubleMs/1000+' s for a second press</span>':' <span class="tag">Runs when you let go</span>'}
+function pressTags(rule){if(rule.trigger.type!=='physical'||!rule.enabled)return '';var active=pressesOf(rule.trigger.value).filter(function(gesture){return gesture.enabled});if(!active.length)return '';return active.some(function(gesture){return gesture.trigger.type==='double'})?' <span class="tag">'+t('Waits {s} s for a second press',{s:PRESS.doubleMs/1000})+'</span>':' <span class="tag">Runs when you let go</span>'}
 function pressKey(code){return PRESS.keys.filter(function(k){return k.code===String(+code)})[0]||null}
 function pressChoice(){return $('pressField').hidden?'physical':$('rulePress').value}
 // The Press choice shows only for the app keys; what it says depends on the choice and on the key's saved shortcuts.
@@ -1473,30 +2344,30 @@ function pressChoice(){return $('pressField').hidden?'physical':$('rulePress').v
 var pressCode=null;
 function syncPress(){var code=$('inputCode').value,key=KEY_CODE_RE.test(code)?pressKey(code):null;$('pressField').hidden=!key;if(!key||key.code!==pressCode)$('rulePress').value='physical';pressCode=key&&key.code;var p=pressChoice(),note='';
  $('ruleActionNone').disabled=p!=='physical';if(p!=='physical'&&$('ruleAction').value==='none'){$('ruleAction').value='launch';$('ruleAction').onchange.call($('ruleAction'))}
- if(key){code=key.code;var hasSingle=rules.some(function(r){return r.trigger.type==='physical'&&r.trigger.value===code&&r.enabled}),first=hasSingle?'':' Save a Single press shortcut on this key first: a Double press or a Hold adds to it.';
-  if(p==='double')note='Press '+key.label+' twice quickly. While a Double press is saved, a single press of the key runs '+PRESS.doubleMs/1000+' s after you let go, to see if a second press follows.'+first;
-  else if(p==='hold')note='Hold '+key.label+' for '+PRESS.holdMs/1000+' s. Requires a remote that reports when you release the key.'+first;
-  else if(pressesOf(code).some(function(r){return r.enabled&&r.trigger.type==='double'}))note='This key has a Double press, so its single press runs '+PRESS.doubleMs/1000+' s after you let go.'}
+ if(key){code=key.code;var hasSingle=rules.some(function(r){return r.trigger.type==='physical'&&r.trigger.value===code&&r.enabled}),first=hasSingle?'':' '+t('Save a Single press shortcut on this key first: a Double press or a Hold adds to it.');
+  if(p==='double')note=t('Press {key} twice quickly. While a Double press is saved, a single press of the key runs {s} s after you let go, to see if a second press follows.',{key:key.label,s:PRESS.doubleMs/1000})+first;
+  else if(p==='hold')note=t('Hold {key} for {s} s. Requires a remote that reports when you release the key.',{key:key.label,s:PRESS.holdMs/1000})+first;
+  else if(pressesOf(code).some(function(r){return r.enabled&&r.trigger.type==='double'}))note=t('This key has a Double press, so its single press runs {s} s after you let go.',{s:PRESS.doubleMs/1000})}
  $('pressNote').textContent=note;$('pressNote').hidden=!note}
 $('inputCode').oninput=syncPress;$('rulePress').onchange=syncPress;
 function saveGesture(code,press,kind,id,button){
- if(kind==='none'){say('Do nothing is only for a Single press.');return}
- if(!rules.some(function(r){return r.trigger.type==='physical'&&r.trigger.value===code&&r.enabled})){say('Save a Single press shortcut on key '+code+' first: a '+PRESS_NAMES[press]+' adds to it.');return}
+ if(kind==='none'){say(t('Do nothing is only for a Single press.'));return}
+ if(!rules.some(function(r){return r.trigger.type==='physical'&&r.trigger.value===code&&r.enabled})){say(press==='double'?t('Save a Single press shortcut on key {key} first: a Double press adds to it.',{key:code}):t('Save a Single press shortcut on key {key} first: a Hold adds to it.',{key:code}));return}
  var next=rules.filter(function(r){return !(r.trigger.type===press&&r.trigger.value===code)});
  next.push({id:press+'_'+code,enabled:true,trigger:{type:press,value:code},actions:[kind==='screenoff'?{type:'screenoff'}:kind==='key'?{type:'key',key:id}:{type:'launch',appId:id}].concat($('ruleWhen').value?[{type:'when',screen:$('ruleWhen').value}]:[])});
- return saveRuleSet(next,'Save '+PRESS_NAMES[press],button).then(function(ok){if(ok){$('rulePress').value='physical';syncPress()}return ok})}
+ return saveRuleSet(next,press==='double'?t('Save Double press'):t('Save Hold'),button).then(function(ok){if(ok){$('rulePress').value='physical';syncPress()}return ok})}
 function ruleGuard(r){var g=(r.actions||[]).filter(function(a){return a.type==='when'})[0];return g?g.screen:null}
-function whenTag(r){var g=ruleGuard(r);return g?' <span class="tag">Only when the screen is '+esc(g)+'</span>':''}
+function whenTag(r){var g=ruleGuard(r);return g?' <span class="tag">'+(g==='off'?t('Only when the screen is off'):t('Only when the screen is on'))+'</span>':''}
 $('ruleWhen').onchange=function(){$('ruleWhenNote').hidden=this.value!=='off'};
 $('showHiddenApps').onchange=fillAppPickers;
 $('ruleAction').onchange=function(){$('targetAppField').hidden=$('hiddenAppsField').hidden=this.value!=='launch';$('targetKeyField').hidden=this.value!=='key';$('screenOffNote').hidden=this.value!=='screenoff';$('blockNote').hidden=this.value!=='none';$('ruleWhenField').hidden=this.value==='none';if(this.value==='none')$('ruleWhen').value=''};
-$('saveRule').onclick=function(){var code=$('inputCode').value,kind=$('ruleAction').value,sends=kind==='key',off=kind==='screenoff',none=kind==='none',id=none?'none':off?'screenoff':sends?$('targetKey').value:$('targetApp').value;if(!KEY_CODE_RE.test(code)||+code>767||!id){say('Enter a key code from 0 to 767 and select '+(sends?'a key to send.':'an app.'));return}code=String(+code);var press=pressChoice();if(press!=='physical')return saveGesture(code,press,kind,id,this);var held=reservedKeys.filter(function(k){return k.code===code})[0];if(held&&!confirm('Key '+code+' ('+held.label+') is used by Vetro UI ('+held.name+'). Vetro UI comes first: this shortcut will not run while the '+held.name.toLowerCase()+' is on. Save it anyway?'))return;var tkey=remapTuner?UI_TUNER_KEYS.filter(function(k){return k.code===code})[0]:null;if(tkey&&!confirm('Key '+code+' is '+tkey.label+' for Vetro’s live TV. With this shortcut the key '+(none?'does nothing':off?'turns the screen off':sends?'sends '+SEND_KEY_LABELS[id]:'opens the app')+' and never reaches the tuner. Save it anyway?'))return;var next=rules.filter(function(r){return !(r.trigger.type==='physical'&&r.trigger.value===code)});next.push({id:'physical_'+code,enabled:true,trigger:{type:'physical',value:code},actions:[none?{type:'none'}:off?{type:'screenoff'}:sends?{type:'key',key:id}:{type:'launch',appId:id}].concat(!none&&$('ruleWhen').value?[{type:'when',screen:$('ruleWhen').value}]:[])});return saveRuleSet(next,'Save shortcut',this)};
-function policy(mode,device){return runUiOperation('rules',mode==='off'?'Stop interception':mode==='observe'?'Listen to remote':'Remote interception','Physical remote',mode==='observe'?$('observe'):$('filter'),function(mark){return api('/input',{device:device||$('device').value,mode:mode}).then(function(d){var p=d.status&&d.status.policy;if(!p||p.mode!==mode)throw Error('Remote mode not confirmed');lastSeq=0;pollInput();return {state:mode!=='off'&&(!p.connected||d.status.error)?'warning':'success',resultLabel:'Checked on the TV',message:mode==='off'?'Interception stopped. Remote keys work normally.':!p.connected?'Mode requested. Check the device connection before testing keys.':d.status.error?'Connected, but some remotes failed: '+d.status.error:mode==='observe'?'Listening. Keys work normally. Press a remote key to test.':'Interception on. Test a saved shortcut. This setting survives a restart.'}})})}
+$('saveRule').onclick=function(){var code=$('inputCode').value,kind=$('ruleAction').value,sends=kind==='key',off=kind==='screenoff',none=kind==='none',id=none?'none':off?'screenoff':sends?$('targetKey').value:$('targetApp').value;if(!KEY_CODE_RE.test(code)||+code>767||!id){say(sends?t('Enter a key code from 0 to 767 and select a key to send.'):t('Enter a key code from 0 to 767 and select an app.'));return}code=String(+code);var press=pressChoice();if(press!=='physical')return saveGesture(code,press,kind,id,this);var held=reservedKeys.filter(function(k){return k.code===code})[0];if(held&&!confirm(t('Key {key} ({label}) is used by Vetro UI ({name}). Vetro UI comes first: this shortcut will not run while the {lname} is on. Save it anyway?',{key:code,label:held.label,name:t(held.name),lname:t(held.name).toLowerCase()})))return;var tkey=remapTuner?UI_TUNER_KEYS.filter(function(k){return k.code===code})[0]:null;if(tkey&&!confirm(t('Key {key} is {label} for Vetro’s live TV. With this shortcut the key {what} and never reaches the tuner. Save it anyway?',{key:code,label:tkey.label,what:none?t('does nothing'):off?t('turns the screen off'):sends?t('sends {key}',{key:SEND_KEY_LABELS[id]}):t('opens the app')})))return;var next=rules.filter(function(r){return !(r.trigger.type==='physical'&&r.trigger.value===code)});next.push({id:'physical_'+code,enabled:true,trigger:{type:'physical',value:code},actions:[none?{type:'none'}:off?{type:'screenoff'}:sends?{type:'key',key:id}:{type:'launch',appId:id}].concat(!none&&$('ruleWhen').value?[{type:'when',screen:$('ruleWhen').value}]:[])});return saveRuleSet(next,'Save shortcut',this)};
+function policy(mode,device){return runUiOperation('rules',mode==='off'?'Stop interception':mode==='observe'?'Listen to remote':'Remote interception','Physical remote',mode==='observe'?$('observe'):$('filter'),function(mark){return api('/input',{device:device||$('device').value,mode:mode}).then(function(d){var p=d.status&&d.status.policy;if(!p||p.mode!==mode)throw Error('Remote mode not confirmed');lastSeq=0;pollInput();return {state:mode!=='off'&&(!p.connected||d.status.error)?'warning':'success',resultLabel:'Checked on the TV',message:mode==='off'?t('Interception stopped. Remote keys work normally.'):!p.connected?t('Mode requested. Check the device connection before testing keys.'):d.status.error?t('Connected, but some remotes failed: {error}',{error:d.status.error}):mode==='observe'?t('Listening. Keys work normally. Press a remote key to test.'):t('Interception on. Test a saved shortcut. This setting survives a restart.')}})})}
 // Stopping capture returns to the saved choice: mode off would also save interception as off.
 function listenStopBody(){var pref=inputPreferenceState;return pref&&pref.enabled&&(pref.node||pref.device)?{device:pref.node||pref.device,mode:'filter'}:{device:$('device').value,mode:'off'}}
-$('observe').onclick=function(){if(!inputListening)return policy('observe');var b=listenStopBody();return policy(b.mode,b.device)};$('filter').onchange=function(){if(!this.checked&&reservedKeys.some(function(k){return k.live})&&!confirm('The volume bar or the 123 pad of Vetro UI use the remote interception. Without it Vol, Mute and 123 go back to Samsung’s own bar and pad. Turn it off anyway?')){this.checked=true;return}return policy(this.checked?'filter':'off').then(function(){return pollInput()})};
+$('observe').onclick=function(){if(!inputListening)return policy('observe');var b=listenStopBody();return policy(b.mode,b.device)};$('filter').onchange=function(){if(!this.checked&&reservedKeys.some(function(k){return k.live})&&!confirm(t('The volume bar or the 123 pad of Vetro UI use the remote interception. Without it Vol, Mute and 123 go back to Samsung’s own bar and pad. Turn it off anyway?'))){this.checked=true;return}return policy(this.checked?'filter':'off').then(function(){return pollInput()})};
 // Listening pauses the remote interception (and with it Vetro UI's Volume bar and 123 pad): it ends by itself after LIVE_MS, and when the page goes away.
-var polling=false,inputListening=false,inputPreferenceState=null,listenSince=0;function pollInput(){if(polling)return;polling=true;return api('/input').then(function(d){var value=$('device').value, options=d.devices.filter(function(x){return x.selectable});if(options.map(function(x){return x.node}).join('|')!==lastDevice){lastDevice=options.map(function(x){return x.node}).join('|');$('device').innerHTML=options.length?'<option value="auto">Detect automatically (listen only)</option>'+options.map(function(x){return '<option value="'+esc(x.node)+'">'+esc(x.name)+' · '+esc(x.node)+'</option>'}).join(''):'<option value="">No compatible device</option>';if(options.some(function(x){return x.node===value}))$('device').value=value}var p=d.status.policy;inputListening=p.mode==='observe';listenSince=inputListening?listenSince||Date.now():0;inputPreferenceState=d.status.preference||null;$('observe').textContent=inputListening?'Stop listening':'Start listening';if(!uiOperationBusy.rules)$('filter').checked=d.status.preference?d.status.preference.enabled:p.mode==='filter';if(p.node&&options.some(function(x){return x.node===p.node}))$('device').value=p.node;$('inputStatus').textContent=d.error||d.status.error|| (p.mode==='off'?(d.status.preference&&d.status.preference.enabled?'Interception enabled · waiting for remote':'Interception off'):(p.mode==='observe'?'Listening':'Interception')+' · '+(p.device==='all'?'all remotes'+(p.nodes&&p.nodes.length?' ('+p.nodes.length+(p.nodes.length===1?' input)':' inputs)'):''):p.device)+(p.connected?' · connected':' · connecting…'));var down=d.status.events.filter(function(e){return e.action==='down'}), event=down[down.length-1];if(event&&event.node+':'+event.sequence!==lastSeq){lastSeq=event.node+':'+event.sequence;$('device').value=event.node;$('keyEvent').textContent=(event.key||'Key')+' · '+event.code;$('keyEvent').className='has-key';$('inputCode').value=event.code;syncPress()}}).catch(function(e){$('inputStatus').textContent=e.message}).finally(function(){polling=false})}
+var polling=false,inputListening=false,inputPreferenceState=null,listenSince=0;function pollInput(){if(polling)return;polling=true;return api('/input').then(function(d){var value=$('device').value, options=d.devices.filter(function(x){return x.selectable});if(options.map(function(x){return x.node}).join('|')!==lastDevice){lastDevice=options.map(function(x){return x.node}).join('|');$('device').innerHTML=options.length?'<option value="auto">Detect automatically (listen only)</option>'+options.map(function(x){return '<option value="'+esc(x.node)+'">'+esc(x.name)+' · '+esc(x.node)+'</option>'}).join(''):'<option value="">No compatible device</option>';if(options.some(function(x){return x.node===value}))$('device').value=value}var p=d.status.policy;inputListening=p.mode==='observe';listenSince=inputListening?listenSince||Date.now():0;inputPreferenceState=d.status.preference||null;$('observe').textContent=inputListening?'Stop listening':'Start listening';if(!uiOperationBusy.rules)$('filter').checked=d.status.preference?d.status.preference.enabled:p.mode==='filter';if(p.node&&options.some(function(x){return x.node===p.node}))$('device').value=p.node;$('inputStatus').textContent=d.error||d.status.error|| (p.mode==='off'?(d.status.preference&&d.status.preference.enabled?t('Interception enabled · waiting for remote'):t('Interception off')):(p.mode==='observe'?t('Listening'):t('Interception'))+' · '+(p.device==='all'?t('all remotes')+(p.nodes&&p.nodes.length?' ('+(p.nodes.length===1?t('1 input'):t('{n} inputs',{n:p.nodes.length}))+')':''):p.device)+' · '+(p.connected?t('connected'):t('connecting…')));var down=d.status.events.filter(function(e){return e.action==='down'}), event=down[down.length-1];if(event&&event.node+':'+event.sequence!==lastSeq){lastSeq=event.node+':'+event.sequence;$('device').value=event.node;$('keyEvent').textContent=(event.key||'Key')+' · '+event.code;$('keyEvent').className='has-key';$('inputCode').value=event.code;syncPress()}}).catch(function(e){$('inputStatus').textContent=e.message}).finally(function(){polling=false})}
 function k(key){api('/control',{key:key}).catch(function(e){say(e.message)})}
 // The sidebar says something only when something is wrong: nothing while root is connected or on an app-only install.
 // blocked: the TV's firmware refuses the way Vetro gets root (1722.x, 1740.x), so "Root not connected" would suggest it may still come.
@@ -1555,15 +2426,15 @@ function flagState(members,field){var on=members.filter(function(a){return a[fie
 function groupTag(g){var state=flagState(g.members,'disabled');return state==='On'?'Disabled':state==='Off'?'Enabled':state;}
 function mixedCount(members,field){if(flagState(members,field)!=='Mixed')return '';var on=members.filter(function(a){return a[field]===true}).length;return '<small class="running-note"> '+on+' of '+members.length+' on</small>'}
 function stateTag(text,kind){var title=MIXED_RE.test(text)?'Components have different states. Expand the row to inspect each one.':UNKNOWN_RE.test(text)?'Not available in the latest verified data.':'';return '<span class="tag '+kind+'"'+(title?' title="'+title+'"':'')+'>'+esc(text)+'</span>';}
-function runtimeTag(stats){return stateTag(!stats.known?'Unknown':stats.count?'Running · '+stats.count:'Not running',stats.known&&stats.count?'running':'off');}
+function runtimeTag(stats){return stateTag(!stats.known?'Unknown':stats.count?t('Running · {n}',{n:stats.count}):'Not running',stats.known&&stats.count?'running':'off');}
 function startupText(members){var parts=[];[['onboot','Boot'],['autorestart','Restart']].forEach(function(f){var s=flagState(members,f[0]);if(s==='On')parts.push(f[1]);else if(s==='Mixed')parts.push(f[1]+' (some)');else if(s==='Unknown')parts.push('<span class="muted" title="Not available in the latest verified data.">'+f[1]+' ?</span>');});return parts.length?'<span class="startup-flags">'+parts.join(' · ')+'</span>':'<span class="muted" title="No startup settings are on. Firmware or dependencies can still start the app.">—</span>';}
 function roleOf(members){var order=['tracking','optional','keep'],roles=members.map(function(a){return a.role}).filter(Boolean);for(var i=0;i<order.length;i++)if(roles.indexOf(order[i])>=0)return order[i];return null;}
 function roleChip(role){return role&&role!=='unused'?'<span class="role role-'+role+'">'+esc(roleLabels[role])+'</span>':'<span class="muted">—</span>';}
 function appStateCells(g){var enabled=groupTag(g),u=usage(g.members);return '<td>'+roleChip(roleOf(g.members))+'</td><td>'+stateTag(enabled,enabled==='Mixed'?'mixed':enabled==='Enabled'?'good':'off')+(u.known?'<small class="running-note'+(u.count?'':' off')+'">'+(u.count?'Running · '+u.count:'Not running')+'</small>':'')+'</td><td>'+startupText(g.members)+'</td>'+useCells(u);}
 function uniqueText(g,field,labels){var out=[];g.members.forEach(function(a){var v=labels?(labels[a[field]]||'Unknown'):a[field]||'—';if(out.indexOf(v)<0)out.push(v)});if(field==='category'&&out.length>1)out=out.filter(function(v){return v!==categories.other});return out.join(' / ');}
-function groupName(g,expanded,duplicate){var more=g.members.length>1,purpose=(g.members.filter(function(a){return a.purpose})[0]||{}).purpose;return '<div class="app-name">'+icon(g.primary)+'<button '+(more?'data-group="'+esc(g.key)+'" aria-expanded="'+!!expanded+'"':'data-app="'+esc(g.primary.appId)+'"')+'>'+(more?'<span class="caret" aria-hidden="true">'+(expanded?'▾':'▸')+'</span>':'')+esc(g.name)+(duplicate?' <span class="muted">· '+esc(g.packages[0])+'</span>':'')+(purpose?'<span class="purpose">'+esc(purpose)+'</span>':'')+'<span class="mobile-role">'+roleChip(roleOf(g.members))+'</span>'+'<small>'+esc(g.packages.length===1?g.packages[0]:g.packages.length+' packages')+(more?' · '+g.members.length+' components':'')+' · '+esc(uniqueText(g,'area',areaLabels))+'</small></button></div>';}
+function groupName(g,expanded,duplicate){var more=g.members.length>1,purpose=(g.members.filter(function(a){return a.purpose})[0]||{}).purpose;return '<div class="app-name">'+icon(g.primary)+'<button '+(more?'data-group="'+esc(g.key)+'" aria-expanded="'+!!expanded+'"':'data-app="'+esc(g.primary.appId)+'"')+'>'+(more?'<span class="caret" aria-hidden="true">'+(expanded?'▾':'▸')+'</span>':'')+esc(g.name)+(duplicate?' <span class="muted">· '+esc(g.packages[0])+'</span>':'')+(purpose?'<span class="purpose">'+esc(purpose)+'</span>':'')+'<span class="mobile-role">'+roleChip(roleOf(g.members))+'</span>'+'<small>'+esc(g.packages.length===1?g.packages[0]:t('{n} packages',{n:g.packages.length}))+(more?' · '+t('{n} components',{n:g.members.length}):'')+' · '+esc(t(uniqueText(g,'area',areaLabels)))+'</small></button></div>';}
 // Tells, in the Startup section, that a Quick settings switch covers this component and what it does to the two flags.
-function quickNote(a){var g=quickGroups.filter(function(x){var s=quickState(x,inventory);return s.installed.indexOf(a.appId)>=0&&(s.status==='off'||s.status==='partial'||s.disabled.indexOf(a.appId)>=0)});if(!g.length)return '';var names=g.map(function(x){return groupTitles[x.id]||x.label}).filter(function(n,i,all){return all.indexOf(n)===i});return '<p class="notice">Covered by Quick settings: '+esc(names.join(', '))+'. Turning on a switch disables this component and clears Start at boot and Restart automatically. Turning it off restores both settings.'+(a.disabled&&(a.onboot||a.autorestart)?' This component is disabled but still has a startup flag, so the switch is partly done.':'')+'</p>';}
+function quickNote(a){var g=quickGroups.filter(function(x){var s=quickState(x,inventory);return s.installed.indexOf(a.appId)>=0&&(s.status==='off'||s.status==='partial'||s.disabled.indexOf(a.appId)>=0)});if(!g.length)return '';var names=g.map(function(x){return groupTitles[x.id]||x.label}).filter(function(n,i,all){return all.indexOf(n)===i});return '<p class="notice">'+t('Covered by Quick settings: {names}. Turning on a switch disables this component and clears Start at boot and Restart automatically. Turning it off restores both settings.',{names:esc(names.map(function(n){return t(n)}).join(', '))})+(a.disabled&&(a.onboot||a.autorestart)?' '+t('This component is disabled but still has a startup flag, so the switch is partly done.'):'')+'</p>';}
 function componentRow(a,boot){return '<tr class="component-row '+(a.disabled===true?'disabled-row':'')+'"><td><button data-app="'+esc(a.appId)+'">'+esc(a.name||a.appId)+'<small>'+esc(a.appId)+'</small><small>'+esc(areaLabels[a.area]||'Other')+' · '+esc(origins[a.origin]||'Unknown')+' · '+esc(a.version)+'</small></button></td>'+(boot?'<td>'+stateTag(flagState([a],'onboot'),a.onboot===true?'good':'off')+'</td><td>'+stateTag(flagState([a],'autorestart'),a.autorestart===true?'good':'off')+'</td><td>'+stateTag(groupTag({members:[a]}),a.disabled===false?'good':'off')+'</td>':appStateCells({members:[a]}))+'</tr>';}
 // A section is written only when its markup differs from what was last written there, so a background read that changes
 // nothing keeps focus, open <details> and the pictures as they are. The comparison is with the string written, not with
@@ -1619,7 +2490,7 @@ function paintRows(box,parts,attributes){
  });
 }
 // 'Running' and 'Not running' need a process sample. Without live updates there is none, so one is read now.
-function ensureSample(){if(sampleFetching||monitorBusy||Date.now()-sampleFailedAt<15000)return;sampleFetching=true;$('impactResult').textContent='Reading which apps are running…';api('/monitor').then(function(d){sampleFetching=false;$('impactResult').textContent='';drawMonitor(d)}).catch(function(e){sampleFetching=false;sampleFailedAt=Date.now();$('impactResult').textContent='Could not read the running apps: '+e.message})}
+function ensureSample(){if(sampleFetching||monitorBusy||Date.now()-sampleFailedAt<15000)return;sampleFetching=true;$('impactResult').textContent='Reading which apps are running…';api('/monitor').then(function(d){sampleFetching=false;$('impactResult').textContent='';drawMonitor(d)}).catch(function(e){sampleFetching=false;sampleFailedAt=Date.now();$('impactResult').textContent=t('Could not read the running apps: {error}',{error:e.message})})}
 function render(){
  var query=$('search').value.toLowerCase(),area=$('category').value||'all',status=$('appStatus').value||'all';
  var all=groupApps(inventory),sampled=!!processData&&Date.now()-processAt<30000;
@@ -1643,7 +2514,7 @@ function render(){
  replaceControls($('roleFilters'),['all','tracking','optional','keep'].map(function(r){return '<button data-role="'+r+'" aria-pressed="'+(roleFilter===r)+'">'+(r==='all'?'All':esc(roleLabels[r]))+' <span>'+(counts[r]||0)+'</span></button>'}).join(''),['data-role']);
  $('appTable').className='app-table'+(sampled?'':' no-sample');
  paintRows($('appGrid'),rows.map(function(g){return '<tr class="'+(g.members.every(function(a){return a.disabled})?'disabled-row':'')+'"><td>'+groupName(g,expandedApps[g.key],names[g.name]>1)+'</td>'+appStateCells(g)+'</tr>'+(expandedApps[g.key]&&g.members.length>1?g.members.map(function(a){return componentRow(a,false)}).join(''):'')}),['data-group','data-app']);
- $('empty').hidden=rows.length!==0;$('appCount').textContent=rows.length+' / '+all.length+' entries · '+inventory.length+' components';
+ $('empty').hidden=rows.length!==0;$('appCount').textContent=t('{shown} / {total} entries · {n} components',{shown:rows.length,total:all.length,n:inventory.length});
 }
 $('appGrid').onclick=function(e){var g=e.target.closest('[data-group]'),a=e.target.closest('[data-app]');if(g){expandedApps[g.dataset.group]=!expandedApps[g.dataset.group];render()}else if(a)detail(a.dataset.app)};
 
@@ -1671,24 +2542,24 @@ document.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function()
 function spark(values,max){var v=values.filter(function(n){return n!=null}),scale=max||Math.max.apply(Math,v.concat([1]));var pts=values.map(function(n,i){return n==null?null:((100-(values.length-1-i))*5)+','+(100-Math.max(0,Math.min(1,n/scale))*90)}).filter(Boolean).join(' ');return '<svg class="spark" viewBox="0 0 500 110" preserveAspectRatio="none" aria-hidden="true"><path class="gridline" d="M0 10H500 M0 55H500 M0 100H500"/><polyline points="'+pts+'"/></svg>'}
 function updateComponentRuntime(u){
  var cap=componentAvailability(selected,inventory,verifiedDisableIds),reason=cap.flags.reason||(!u.known?'Process state is unavailable. Refresh state to check it.':!u.count?'No linked processes in the latest sample.':'');
- $('componentUsage').textContent=(u.known?u.count+' linked processes':'Process state unknown')+' · CPU '+number(u.cpu)+(u.cpu==null?'':'%')+' · RSS '+memory(u.rss)+'. RSS is memory held in RAM, including memory shared with other processes.';
- $('componentRuntime').innerHTML=stateTag(!u.known?'Unknown':u.count?'Running · '+u.count:'Not running',u.known&&u.count?'running':'off');
+ $('componentUsage').textContent=(u.known?(u.count===1?t('1 linked process'):t('{n} linked processes',{n:u.count})):t('Process state unknown'))+' · CPU '+number(u.cpu)+(u.cpu==null?'':'%')+' · RSS '+memory(u.rss)+'. '+t('RSS is memory held in RAM, including memory shared with other processes.');
+ $('componentRuntime').innerHTML=stateTag(!u.known?'Unknown':u.count?t('Running · {n}',{n:u.count}):'Not running',u.known&&u.count?'running':'off');
  $('stopComponent').disabled=componentBusy||!!reason;$('stopComponentReason').textContent=reason;$('stopComponentReason').hidden=!reason;
 }
-function drawMonitor(d){if(liveData&&liveData.ts&&d.ts&&d.ts<liveData.ts)return;liveData=d;if(Array.isArray(d.processes))setProcessSample(d);setConnection(true);if(inventoryNeedsRefresh){inventoryNeedsRefresh=false;loadApps(true);}var t=d.telemetry||{},m=d.memory||{},cpu=d.cpu||{};histCpu.push(cpu.percent);histRam.push(m.availableBytes==null?null:m.availableBytes/1048576);if(histCpu.length>100){histCpu.shift();histRam.shift();}$('cpuValue').textContent=number(cpu.percent,0)+(cpu.percent==null?'':'%');$('cpuMeta').textContent=(cpu.cores||[]).length+' cores · '+(t.cpu_freq_khz?number(t.cpu_freq_khz/1000,0)+' MHz':'frequency unavailable');$('ramValue').textContent=memory(m.availableBytes);$('ramMeta').textContent='Total '+memory(m.totalBytes);$('diskValue').textContent=memory(d.storage&&d.storage.availableBytes);$('diskMeta').textContent=d.storage?number(d.storage.usedPercent,0)+'% used · '+d.storage.mount:'Unavailable';var rx=null,tx=null;(d.network||[]).forEach(function(n){if(n.rxPerSecond!=null){rx=(rx||0)+n.rxPerSecond;tx=(tx||0)+n.txPerSecond;}});$('networkValue').textContent=rate(rx)+' / '+rate(tx);$('networkMeta').textContent=(d.network||[]).map(function(n){return n.name}).join(' · ');$('cpuChart').innerHTML=spark(histCpu,100);$('ramChart').innerHTML=spark(histRam,m.totalBytes/1048576);$('cores').innerHTML=(cpu.cores||[]).map(function(c){return '<div class="core"><span>'+esc(c.name.toUpperCase())+'</span><div class="bar"><i style="width:'+(c.percent||0)+'%"></i></div><span class="numeric">'+number(c.percent,0)+(c.percent==null?'':'%')+'</span></div>'}).join('');$('uptime').textContent=d.uptimeSeconds==null?'—':'Uptime: '+number(d.uptimeSeconds/3600,1)+' h';$('loadValue').textContent='Load 1 / 5 / 15 min: '+(t.loadavg||'—').split(' ').slice(0,3).join(' / ');$('temperature').textContent=t.soctemp_c==null?'Temperature unavailable':'Temperature: '+number(t.soctemp_c)+' °C';$('zramLogical').textContent=memory(d.zram&&d.zram.logicalBytes);$('zramPhysical').textContent=memory(d.zram&&d.zram.physicalBytes);$('swapFree').textContent=memory(m.swapFreeBytes)+' / '+memory(m.swapTotalBytes);$('topProcesses').className=d.scope==='summary'?'':'table-wrap';$('topProcesses').tabIndex=d.scope==='summary'?-1:0;$('topProcesses').innerHTML=d.scope==='summary'?'<p class="muted">Open Apps and processes to sample processes.</p>':'<table><thead><tr><th>Process</th><th class="numeric">CPU</th><th class="numeric">RSS</th></tr></thead><tbody>'+(d.processes||[]).slice().sort(function(a,b){return (b.cpuPercent||0)-(a.cpuPercent||0)||b.rssBytes-a.rssBytes}).slice(0,5).map(function(p){return '<tr><td>'+esc(p.name)+'</td><td class="numeric">'+number(p.cpuPercent)+'%</td><td class="numeric">'+memory(p.rssBytes)+'</td></tr>'}).join('')+'</tbody></table>';if(d.processes){if(currentPanel==='processes')renderProcesses();if(currentPanel==='apps')render();}if(Array.isArray(d.processes)&&selected&&$('componentUsage')&&!$('detail').hidden){updateComponentRuntime(usage([selected]));}liveStatus();}
+function drawMonitor(d){if(liveData&&liveData.ts&&d.ts&&d.ts<liveData.ts)return;liveData=d;if(Array.isArray(d.processes))setProcessSample(d);setConnection(true);if(inventoryNeedsRefresh){inventoryNeedsRefresh=false;loadApps(true);}var tel=d.telemetry||{},m=d.memory||{},cpu=d.cpu||{};histCpu.push(cpu.percent);histRam.push(m.availableBytes==null?null:m.availableBytes/1048576);if(histCpu.length>100){histCpu.shift();histRam.shift();}$('cpuValue').textContent=number(cpu.percent,0)+(cpu.percent==null?'':'%');$('cpuMeta').textContent=t('{n} cores',{n:(cpu.cores||[]).length})+' · '+(tel.cpu_freq_khz?number(tel.cpu_freq_khz/1000,0)+' MHz':t('frequency unavailable'));$('ramValue').textContent=memory(m.availableBytes);$('ramMeta').textContent='Total '+memory(m.totalBytes);$('diskValue').textContent=memory(d.storage&&d.storage.availableBytes);$('diskMeta').textContent=d.storage?t('{n}% used',{n:number(d.storage.usedPercent,0)})+' · '+d.storage.mount:t('Unavailable');var rx=null,tx=null;(d.network||[]).forEach(function(n){if(n.rxPerSecond!=null){rx=(rx||0)+n.rxPerSecond;tx=(tx||0)+n.txPerSecond;}});$('networkValue').textContent=rate(rx)+' / '+rate(tx);$('networkMeta').textContent=(d.network||[]).map(function(n){return n.name}).join(' · ');$('cpuChart').innerHTML=spark(histCpu,100);$('ramChart').innerHTML=spark(histRam,m.totalBytes/1048576);$('cores').innerHTML=(cpu.cores||[]).map(function(c){return '<div class="core"><span>'+esc(c.name.toUpperCase())+'</span><div class="bar"><i style="width:'+(c.percent||0)+'%"></i></div><span class="numeric">'+number(c.percent,0)+(c.percent==null?'':'%')+'</span></div>'}).join('');$('uptime').textContent=d.uptimeSeconds==null?'—':t('Uptime: {n} h',{n:number(d.uptimeSeconds/3600,1)});$('loadValue').textContent=t('Load 1 / 5 / 15 min:')+' '+(tel.loadavg||'—').split(' ').slice(0,3).join(' / ');$('temperature').textContent=tel.soctemp_c==null?t('Temperature unavailable'):t('Temperature: {n} °C',{n:number(tel.soctemp_c)});$('zramLogical').textContent=memory(d.zram&&d.zram.logicalBytes);$('zramPhysical').textContent=memory(d.zram&&d.zram.physicalBytes);$('swapFree').textContent=memory(m.swapFreeBytes)+' / '+memory(m.swapTotalBytes);$('topProcesses').className=d.scope==='summary'?'':'table-wrap';$('topProcesses').tabIndex=d.scope==='summary'?-1:0;$('topProcesses').innerHTML=d.scope==='summary'?'<p class="muted">Open Apps and processes to sample processes.</p>':'<table><thead><tr><th>Process</th><th class="numeric">CPU</th><th class="numeric">RSS</th></tr></thead><tbody>'+(d.processes||[]).slice().sort(function(a,b){return (b.cpuPercent||0)-(a.cpuPercent||0)||b.rssBytes-a.rssBytes}).slice(0,5).map(function(p){return '<tr><td>'+esc(p.name)+'</td><td class="numeric">'+number(p.cpuPercent)+'%</td><td class="numeric">'+memory(p.rssBytes)+'</td></tr>'}).join('')+'</tbody></table>';if(d.processes){if(currentPanel==='processes')renderProcesses();if(currentPanel==='apps')render();}if(Array.isArray(d.processes)&&selected&&$('componentUsage')&&!$('detail').hidden){updateComponentRuntime(usage([selected]));}liveStatus();}
 var states={R:'Running',S:'Waiting',D:'I/O wait',T:'Stopped',t:'Traced',Z:'Zombie',I:'Idle'};
-function renderProcesses(){if(!processData)return;var q=$('processSearch').value.toLowerCase(),kind=$('processKind').value||'all',sort=$('processSort').value||'cpu';var rows=processData.processes.filter(function(p){return (p.name+' '+p.pid).toLowerCase().indexOf(q)>=0&&(kind==='all'||kind==='kernel'&&p.kernel||kind==='user'&&!p.kernel)});rows.sort(function(a,b){return sort==='memory'?b.rssBytes-a.rssBytes:sort==='pid'?a.pid-b.pid:sort==='name'?a.name.localeCompare(b.name):(b.cpuPercent||0)-(a.cpuPercent||0)||b.rssBytes-a.rssBytes});replaceControls($('processRows'),rows.map(function(p){return '<tr><td><button class="process-name" data-process="'+p.pid+'">'+esc(p.name)+'</button>'+(p.appId?'<small class="small-mono muted app-id">'+esc(p.appId)+'</small>':'')+'</td><td class="numeric muted">'+p.pid+'</td><td class="numeric">'+number(p.cpuPercent)+(p.cpuPercent==null?'':'%')+'</td><td class="numeric">'+memory(p.rssBytes)+'</td><td class="state">'+esc(states[p.state]||p.state)+(p.kernel?' · kernel':'')+'</td><td class="numeric muted">'+p.threads+'</td></tr>'}).join('')||'<tr><td colspan="6" class="empty">No matching processes.</td></tr>',['data-process']);$('processCount').textContent=rows.length+' / '+processData.processCount+' processes';}
+function renderProcesses(){if(!processData)return;var q=$('processSearch').value.toLowerCase(),kind=$('processKind').value||'all',sort=$('processSort').value||'cpu';var rows=processData.processes.filter(function(p){return (p.name+' '+p.pid).toLowerCase().indexOf(q)>=0&&(kind==='all'||kind==='kernel'&&p.kernel||kind==='user'&&!p.kernel)});rows.sort(function(a,b){return sort==='memory'?b.rssBytes-a.rssBytes:sort==='pid'?a.pid-b.pid:sort==='name'?a.name.localeCompare(b.name):(b.cpuPercent||0)-(a.cpuPercent||0)||b.rssBytes-a.rssBytes});replaceControls($('processRows'),rows.map(function(p){return '<tr><td><button class="process-name" data-process="'+p.pid+'">'+esc(p.name)+'</button>'+(p.appId?'<small class="small-mono muted app-id">'+esc(p.appId)+'</small>':'')+'</td><td class="numeric muted">'+p.pid+'</td><td class="numeric">'+number(p.cpuPercent)+(p.cpuPercent==null?'':'%')+'</td><td class="numeric">'+memory(p.rssBytes)+'</td><td class="state">'+esc(states[p.state]||p.state)+(p.kernel?' · kernel':'')+'</td><td class="numeric muted">'+p.threads+'</td></tr>'}).join('')||'<tr><td colspan="6" class="empty">No matching processes.</td></tr>',['data-process']);$('processCount').textContent=t('{shown} / {total} processes',{shown:rows.length,total:processData.processCount});}
 $('processSearch').oninput=renderProcesses;$('processKind').onchange=renderProcesses;$('processSort').onchange=renderProcesses;
 $('processRows').onclick=function(e){var b=e.target.closest('[data-process]');if(!b||!processData)return;var p=processData.processes.find(function(x){return x.pid===+b.dataset.process});if(!p)return;closeFocus=document.activeElement;$('detail').innerHTML='<button id="closeDetail">Close ×</button><h2>'+esc(p.name)+'</h2><p class="muted">'+(p.kernel?'Kernel thread':'User-space process')+'</p><dl><dt>PID / parent</dt><dd>'+p.pid+' / '+p.ppid+'</dd><dt>State</dt><dd>'+esc(states[p.state]||p.state)+'</dd><dt>Sampled CPU</dt><dd>'+number(p.cpuPercent)+(p.cpuPercent==null?'':'%')+'</dd><dt>RSS memory</dt><dd>'+memory(p.rssBytes)+'</dd><dt>Virtual memory</dt><dd>'+memory(p.virtualBytes)+'</dd><dt>Thread</dt><dd>'+p.threads+'</dd></dl><p class="notice">RSS includes shared RAM. Stopping this process may free less.</p>'+(p.appId?'<button id="manageProcessApp">Manage component</button>':'');$('overlay').hidden=false;$('detail').hidden=false;syncOverlayBackground();$('closeDetail').onclick=closeDetail;$('closeDetail').focus();if(p.appId)$('manageProcessApp').onclick=function(){detail(p.appId)};};
 var monitorLastAt={};function pollMonitor(){var scope=currentPanel==='dashboard'?'summary':'full';if(Date.now()>=liveUntil||monitorBusy||sampleFetching||document.hidden||['dashboard','processes','apps'].indexOf(currentPanel)<0||Date.now()-(monitorLastAt[scope]||0)<(scope==='summary'?5000:10000))return;monitorBusy=true;monitorLastAt[scope]=Date.now();api(scope==='summary'?'/monitor?scope=summary':'/monitor').then(drawMonitor).catch(function(e){$('sampleStatus').textContent='Data unavailable';$('cpuMeta').textContent=e.message}).finally(function(){monitorBusy=false});}
 // Live sampling is off by default: each sample runs commands on the TV. A
 // session lasts LIVE_MS and stops by itself; one-off refreshes stay available.
 var LIVE_MS=120000;
-function liveStatus(){var left=Math.max(0,Math.ceil((liveUntil-Date.now())/1000)),last=liveData?' · last sample '+new Date(liveData.ts).toLocaleTimeString('en-GB'):'';if(left>0)$('sampleStatus').innerHTML='<i class="live-dot"></i>Live · '+Math.floor(left/60)+':'+('0'+left%60).slice(-2)+' left'+esc(last);else $('sampleStatus').textContent='Live updates off'+last;$('liveToggle').textContent=left>0?'Stop live':'Start live · 2 min';}
+function liveStatus(){var left=Math.max(0,Math.ceil((liveUntil-Date.now())/1000)),last=liveData?' · '+t('last sample {time}',{time:new Date(liveData.ts).toLocaleTimeString('en-GB')}):'';if(left>0)$('sampleStatus').innerHTML='<i class="live-dot"></i>'+t('Live · {time} left',{time:Math.floor(left/60)+':'+('0'+left%60).slice(-2)})+esc(last);else $('sampleStatus').textContent=t('Live updates off')+last;$('liveToggle').textContent=left>0?t('Stop live'):t('Start live · 2 min');}
 function setLive(on){liveUntil=on?Date.now()+LIVE_MS:0;liveStatus();if(on){monitorLastAt={};pollMonitor();}}
 function sampleOnce(){if(monitorBusy)return;monitorBusy=true;api('/monitor').then(drawMonitor).catch(function(){}).finally(function(){monitorBusy=false});}
 $('liveToggle').onclick=function(){setLive(Date.now()>=liveUntil);};
-function renderStartup(){if(!bootData)return;var q=$('startupSearch').value.toLowerCase(),mode=$('startupFilter').value,flagged=mode!=='all';replaceControls($('startupRows'),groupApps(bootData.apps).filter(function(g){return g.members.some(function(a){return (g.name+' '+a.appId+' '+a.packageId+' '+(a.name||'')).toLowerCase().indexOf(q)>=0&&(mode==='all'||((a.onboot||a.autorestart)&&(mode==='flags'||a.disabled===false)))})}).map(function(g){return '<tr><td>'+groupName(g,expandedBoot[g.key])+'</td><td>'+stateTag(flagState(g.members,'onboot'),flagState(g.members,'onboot')==='On'?'good':flagState(g.members,'onboot')==='Mixed'?'mixed':'off')+mixedCount(g.members,'onboot')+'</td><td>'+stateTag(flagState(g.members,'autorestart'),flagState(g.members,'autorestart')==='On'?'good':flagState(g.members,'autorestart')==='Mixed'?'mixed':'off')+mixedCount(g.members,'autorestart')+'</td><td>'+tag(groupTag(g),g.members.every(function(a){return a.disabled===false}))+'</td></tr>'+(expandedBoot[g.key]&&g.members.length>1?g.members.map(function(a){return componentRow(a,true)}).join(''):'')}).join('')||'<tr><td colspan="4" class="empty">No apps.</td></tr>',['data-group','data-app']);$('serviceRows').innerHTML=bootData.services.filter(function(s){return (s.name+' '+s.description).toLowerCase().indexOf(q)>=0&&(!flagged||ENABLED_RE.test(s.bootState||''))}).map(function(s){return '<tr><td><span class="small-mono">'+esc(s.name)+'</span></td><td>'+tag(s.bootState||'Unknown',ENABLED_RE.test(s.bootState||''))+'</td><td>'+tag(s.active,s.active==='active')+'</td><td>'+esc(s.sub)+'</td></tr>'}).join('')||'<tr><td colspan="4" class="empty">No matching services.</td></tr>';$('serviceNote').textContent=bootData.serviceError?'Services unavailable: '+bootData.serviceError:'System services are read-only. Static ones may start through dependencies.';}
+function renderStartup(){if(!bootData)return;var q=$('startupSearch').value.toLowerCase(),mode=$('startupFilter').value,flagged=mode!=='all';replaceControls($('startupRows'),groupApps(bootData.apps).filter(function(g){return g.members.some(function(a){return (g.name+' '+a.appId+' '+a.packageId+' '+(a.name||'')).toLowerCase().indexOf(q)>=0&&(mode==='all'||((a.onboot||a.autorestart)&&(mode==='flags'||a.disabled===false)))})}).map(function(g){return '<tr><td>'+groupName(g,expandedBoot[g.key])+'</td><td>'+stateTag(flagState(g.members,'onboot'),flagState(g.members,'onboot')==='On'?'good':flagState(g.members,'onboot')==='Mixed'?'mixed':'off')+mixedCount(g.members,'onboot')+'</td><td>'+stateTag(flagState(g.members,'autorestart'),flagState(g.members,'autorestart')==='On'?'good':flagState(g.members,'autorestart')==='Mixed'?'mixed':'off')+mixedCount(g.members,'autorestart')+'</td><td>'+tag(groupTag(g),g.members.every(function(a){return a.disabled===false}))+'</td></tr>'+(expandedBoot[g.key]&&g.members.length>1?g.members.map(function(a){return componentRow(a,true)}).join(''):'')}).join('')||'<tr><td colspan="4" class="empty">No apps.</td></tr>',['data-group','data-app']);$('serviceRows').innerHTML=bootData.services.filter(function(s){return (s.name+' '+s.description).toLowerCase().indexOf(q)>=0&&(!flagged||ENABLED_RE.test(s.bootState||''))}).map(function(s){return '<tr><td><span class="small-mono">'+esc(s.name)+'</span></td><td>'+tag(s.bootState||'Unknown',ENABLED_RE.test(s.bootState||''))+'</td><td>'+tag(s.active,s.active==='active')+'</td><td>'+esc(s.sub)+'</td></tr>'}).join('')||'<tr><td colspan="4" class="empty">No matching services.</td></tr>';$('serviceNote').textContent=bootData.serviceError?t('Services unavailable: {error}',{error:bootData.serviceError}):'System services are read-only. Static ones may start through dependencies.';}
 function loadStartup(){return api('/startup').then(function(d){bootData=d;renderStartup()}).catch(function(e){say(e.message)})}
 $('startupSearch').oninput=renderStartup;$('startupFilter').onchange=renderStartup;$('refreshStartup').onclick=loadStartup;$('startupRows').onclick=function(e){var g=e.target.closest('[data-group]'),a=e.target.closest('[data-app]');if(g){expandedBoot[g.dataset.group]=!expandedBoot[g.dataset.group];renderStartup()}else if(a)detail(a.dataset.app)};
 document.querySelectorAll('[data-startup]').forEach(function(b){b.onclick=function(){bootMode=b.dataset.startup;document.querySelectorAll('[data-startup]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});$('startupApps').hidden=bootMode!=='apps';$('startupServices').hidden=bootMode!=='services';}});
@@ -1697,7 +2568,7 @@ var componentBusy=false,operationEntries=[],operationSeq=0;
 function operationUpdate(entry,state,message){
  entry.state=state;entry.message=message;if(state!=='pending'&&entry.toasted!==state){entry.toasted=state;actionToast(entry);}
  $('operationLog').hidden=false;$('operationEmpty').hidden=true;$('actionsCount').hidden=false;$('actionsCount').textContent=operationEntries.length;
- $('operationSummary').textContent='History · '+(operationEntries.some(function(x){return x.state==='pending'})?'in progress':'this session');
+ $('operationSummary').textContent=operationEntries.some(function(x){return x.state==='pending'})?t('History · in progress'):t('History · this session');
  $('operationItems').innerHTML=operationEntries.map(function(x){return '<div class="operation-item" data-state="'+x.state+'"><small>'+esc(x.time)+' · '+esc(x.target)+'</small><br><strong>'+esc(x.label)+' · '+esc(x.state==='pending'?'In progress':x.state==='warning'?'Check result':x.resultLabel||'Confirmed')+'</strong><p>'+esc(x.message)+'</p></div>'}).join('');
  if(selected&&selected.appId===entry.appId&&!$('detail').hidden){var progress=$('componentProgress');if(progress)progress.textContent=message;}
 }
@@ -1712,7 +2583,7 @@ function runUiOperation(key,label,target,button,work){
  operationUpdate(entry,'pending','Waiting for the service to confirm the change…');
  function mark(message,resultLabel){confirmed=message;entry.resultLabel=resultLabel||'Confirmed';operationUpdate(entry,'pending',message+' Refreshing the view…')}
  return Promise.resolve().then(function(){return work(mark)}).then(function(result){entry.resultLabel=result.resultLabel||entry.resultLabel;operationUpdate(entry,result.state||'success',result.message);return result.state!=='warning'}).catch(function(e){
-  operationUpdate(entry,'warning',confirmed?confirmed+' View refresh failed: '+e.message+'. Refresh the view; do not repeat the command.':'Result not confirmed: '+e.message+'. Read the state before trying again.');return false;
+  operationUpdate(entry,'warning',confirmed?confirmed+' '+t('View refresh failed: {error}. Refresh the view; do not repeat the command.',{error:e.message}):t('Result not confirmed: {error}. Read the state before trying again.',{error:e.message}));return false;
  }).finally(function(){delete uiOperationBusy[key];if(button){button.disabled=oldDisabled;button.textContent=oldText}});
 }
 function ruleShape(list){return list.map(function(r){return {id:r.id,enabled:r.enabled!==false,trigger:{type:r.trigger.type,value:r.trigger.type==='physical'?String(+r.trigger.value):r.trigger.value,payload:r.trigger.payload==null?null:r.trigger.payload},actions:r.actions.map(function(a){return [a.type,a.appId||null,a.key||null,a.topic||null,a.type==='mqtt'?String(a.payload==null?'':a.payload):null]})}})}
@@ -1742,7 +2613,7 @@ function componentOutcome(p,r){
  if(p.action==='stop')return 'No linked processes found after the stop command. The app may start again if requested or if auto restart is on.';
  return already+(p.flag==='onboot'?'Start at boot':'Auto restart')+': '+(p.enabled?'on':'off')+' in the registry. Running processes are unchanged; other components may still start the app.';
 }
-function factoryOutcome(f){if(!f)return '';if(f.error)return ' The factory test setting could not be checked: '+f.error+'. If the colour test comes back after a restart, use Turn off the factory test in Quick settings.';return ' '+f.message}
+function factoryOutcome(f){if(!f)return '';if(f.error)return ' '+t('The factory test setting could not be checked: {error}. If the colour test comes back after a restart, use Turn off the factory test in Quick settings.',{error:f.error});return ' '+f.message}
 function runComponentAction(a,p){
  if(componentBusy)return Promise.resolve(false);
  componentBusy=true;
@@ -1756,9 +2627,9 @@ function runComponentAction(a,p){
   operationUpdate(entry,'pending',outcome+' Refreshing views…');
   /* Force a post-action sample; inventory and processes can now refresh together. */
   return Promise.all([loadApps(true,true),api('/monitor?refresh=1')]).then(function(r){return drawMonitor(r[1])});
- }).then(function(){operationUpdate(entry,'success',outcome+' App list and processes refreshed.');return true}).catch(function(e){
+ }).then(function(){operationUpdate(entry,'success',outcome+' '+t('App list and processes refreshed.'));return true}).catch(function(e){
   inventoryNeedsRefresh=true;if(p.action==='stop'&&String(a.appId).slice(-8)==='AgingApp')loadFactoryTest();
-  operationUpdate(entry,'warning',verified?outcome+' State confirmed, but the view could not refresh: '+e.message+'. Refresh the view; do not repeat the command.':'Result not confirmed: '+e.message+'. The command may have taken effect. Refresh the state before trying again.');
+  operationUpdate(entry,'warning',verified?outcome+' '+t('State confirmed, but the view could not refresh: {error}. Refresh the view; do not repeat the command.',{error:e.message}):t('Result not confirmed: {error}. The command may have taken effect. Refresh the state before trying again.',{error:e.message}));
   return false;
  }).finally(function(){componentBusy=false;unlock();if(p.action==='uninstall'){delete quickReadAt.keep;delete quickReadAt.uninstall;}   // Quick settings reads its Keep removed count and Uninstall list again
   if(selected&&!$('detail').hidden){var fresh=inventory.find(function(r){return r.appId===a.appId});if(fresh)detail(fresh.appId);}operationUpdate(entry,entry.state,entry.message)});
@@ -1776,23 +2647,23 @@ function launchComponent(a,confirmed,button){return runUiOperation('component-la
 function confirmLaunch(a,trigger){
  if(componentBusy)return;
  var panel=$('componentConfirmation');panel.hidden=false;
- panel.innerHTML='<h3>Open a hotel, shop or factory app?</h3><p>'+esc(a.name||a.appId)+' may leave the TV in hotel, shop or factory mode after a restart or factory reset. Vetro may be unable to turn it off. Open it only if you know what it does.</p><div class="drawer-actions"><button id="cancelComponentAction">Cancel</button><button id="confirmComponentAction">Open anyway</button></div>';
+ panel.innerHTML='<h3>'+t('Open a hotel, shop or factory app?')+'</h3><p>'+t('{name} may leave the TV in hotel, shop or factory mode after a restart or factory reset. Vetro may be unable to turn it off. Open it only if you know what it does.',{name:esc(a.name||a.appId)})+'</p><div class="drawer-actions"><button id="cancelComponentAction">Cancel</button><button id="confirmComponentAction">Open anyway</button></div>';
  $('cancelComponentAction').onclick=function(){panel.hidden=true;panel.innerHTML='';if(trigger)trigger.focus()};
  $('confirmComponentAction').onclick=function(){if(this.disabled)return;this.disabled=true;panel.hidden=true;panel.innerHTML='';return launchComponent(a,true,$('launchApp'))};
  $('cancelComponentAction').focus();if(panel.scrollIntoView)panel.scrollIntoView({block:'nearest'});
 }
 function bindComponentControls(a){
  function act(p){return runComponentAction(a,p)}
- $('toggleApp').onclick=function(){if(this.disabled)return;var p={action:a.disabled?'enable':'disable',appId:a.appId};if(a.disabled)return act(p);return confirmComponentAction(a,p,'Confirm disable','Disable '+(a.name||a.appId)+'? Existing processes may keep running. '+(a.dependents&&a.dependents.length?'Declared dependents: '+a.dependents.length+'.':''),this)};
+ $('toggleApp').onclick=function(){if(this.disabled)return;var p={action:a.disabled?'enable':'disable',appId:a.appId};if(a.disabled)return act(p);return confirmComponentAction(a,p,t('Confirm disable'),t('Disable {name}? Existing processes may keep running.',{name:a.name||a.appId})+(a.dependents&&a.dependents.length?' '+t('Declared dependents: {n}.',{n:a.dependents.length}):''),this)};
  $('bootFlag').onchange=function(){return act({action:'flags',appId:a.appId,flag:'onboot',enabled:this.checked})};
  $('restartFlag').onchange=function(){return act({action:'flags',appId:a.appId,flag:'autorestart',enabled:this.checked})};
- $('stopComponent').onclick=function(){if(this.disabled)return;return confirmComponentAction(a,{action:'stop',appId:a.appId},'Confirm stop','Stop '+(a.name||a.appId)+'? Auto restart may start it again.',this)};
- $('uninstallComponent').onclick=function(){if(this.disabled)return;var siblings=inventory.filter(function(r){return r.packageId===a.packageId});return confirmComponentAction(a,{action:'uninstall',appId:a.appId},'Confirm uninstall','Uninstall package '+a.packageId+' and all '+siblings.length+' of its components? This removes '+siblings.map(function(r){return r.name||r.appId}).join(', ')+'. Reinstall the package to restore it.',this)};
+ $('stopComponent').onclick=function(){if(this.disabled)return;return confirmComponentAction(a,{action:'stop',appId:a.appId},t('Confirm stop'),t('Stop {name}? Auto restart may start it again.',{name:a.name||a.appId}),this)};
+ $('uninstallComponent').onclick=function(){if(this.disabled)return;var siblings=inventory.filter(function(r){return r.packageId===a.packageId});return confirmComponentAction(a,{action:'uninstall',appId:a.appId},t('Confirm uninstall'),t('Uninstall package {package} and all {n} of its components? This removes {names}. Reinstall the package to restore it.',{package:a.packageId,n:siblings.length,names:siblings.map(function(r){return r.name||r.appId}).join(', ')}),this)};
  $('launchApp').onclick=function(){if(this.disabled)return;if(a.launchRisk==='confirm')return confirmLaunch(a,this);return launchComponent(a,false,this)};
- $('refreshDetail').onclick=function(){var button=this;button.disabled=true;return refreshAppsAndMonitor().then(function(){var row=inventory.find(function(r){return r.appId===a.appId});if(row)detail(a.appId);else{closeDetail();say('Component is no longer installed.')}}).catch(function(e){var progress=$('componentProgress');if(progress)progress.textContent='Refresh failed: '+e.message}).finally(function(){button.disabled=false})};
+ $('refreshDetail').onclick=function(){var button=this;button.disabled=true;return refreshAppsAndMonitor().then(function(){var row=inventory.find(function(r){return r.appId===a.appId});if(row)detail(a.appId);else{closeDetail();say('Component is no longer installed.')}}).catch(function(e){var progress=$('componentProgress');if(progress)progress.textContent=t('Refresh failed: {error}',{error:e.message})}).finally(function(){button.disabled=false})};
 }
 var dnsDirty=false;
-function dnsState(d){quickData.dns=d;quickReadAt.dns=Date.now();renderQuick();$('dnsEnabled').checked=d.enabled;$('dnsEnabled').disabled=!d.enabled&&!d.domains.length;if(!dnsDirty)$('dnsDomains').value=d.domains.join('\\n');$('dnsStatus').textContent=d.applied?'Filter applied on TV · '+d.domains.length+' domains'+(d.namespaceWarnings&&d.namespaceWarnings.length?' · '+d.namespaceWarnings.length+' inaccessible namespaces':''):d.enabled?'Filter configured, but not applied':'Filter off';$('dnsResolvers').textContent='Current DNS servers (read-only): '+d.resolvers.join(' · ');}
+function dnsState(d){quickData.dns=d;quickReadAt.dns=Date.now();renderQuick();$('dnsEnabled').checked=d.enabled;$('dnsEnabled').disabled=!d.enabled&&!d.domains.length;if(!dnsDirty)$('dnsDomains').value=d.domains.join('\\n');$('dnsStatus').textContent=d.applied?t('Filter applied on TV · {n} domains',{n:d.domains.length})+(d.namespaceWarnings&&d.namespaceWarnings.length?' · '+t('{n} inaccessible namespaces',{n:d.namespaceWarnings.length}):''):d.enabled?t('Filter configured, but not applied'):t('Filter off');$('dnsResolvers').textContent=t('Current DNS servers (read-only): {servers}',{servers:d.resolvers.join(' · ')});}
 function loadDns(){api('/dns').then(dnsState).catch(function(e){$('dnsStatus').textContent=e.message})}
 function domainButtons(domains){return domains.map(function(d){return '<button data-domain="'+esc(d)+'">+ '+esc(d)+'</button>'}).join(' ');}
 $('dnsCandidates').innerHTML=${JSON.stringify(require('./blocklist.js').publicGroups())}.map(function(g){return '<div class="dns-group"><h4>'+esc(g.label)+'</h4><p class="section-note">'+esc(g.note)+'</p>'+domainButtons(g.hosts)+'</div>'}).join('');
@@ -1805,14 +2676,14 @@ return runUiOperation('dns','DNS blocking','TV hosts',this,function(mark){return
  var expected=p.domains.map(function(x){return x.toLowerCase().trim()}).filter(function(x,i,a){return a.indexOf(x)===i}).sort();
  if(d.enabled!==p.enabled||!Array.isArray(d.domains)||JSON.stringify(d.domains.slice().sort())!==JSON.stringify(expected))throw Error('Filter configuration not confirmed');
  dnsDirty=false;dnsState(d);
- var message=p.enabled?'Configuration saved. System hosts: '+(d.applied?'filter detected':'filter not detected')+'.':'Filter disabled. System hosts: '+(d.applied?'filter still detected':'filter not detected')+'.';
+ var message=p.enabled?(d.applied?t('Configuration saved. System hosts: filter detected.'):t('Configuration saved. System hosts: filter not detected.')):(d.applied?t('Filter disabled. System hosts: filter still detected.'):t('Filter disabled. System hosts: filter not detected.'));
  var warnings=(d.namespaceWarnings||[]).length,partial=p.enabled!==d.applied||warnings>0;
- return {state:partial?'warning':'success',resultLabel:'Checked on the TV',message:message+(warnings?' '+warnings+' inaccessible namespaces.':'')+' Some apps bypass DNS blocking with cached addresses or their own DNS.'};
+ return {state:partial?'warning':'success',resultLabel:'Checked on the TV',message:message+(warnings?' '+t('{n} inaccessible namespaces.',{n:warnings}):'')+' '+t('Some apps bypass DNS blocking with cached addresses or their own DNS.')};
 })});};
 $('observeDns').onclick=function(){var b=this;b.disabled=true;$('dnsObserved').textContent='Observing requests…';api('/dns',{action:'observe'}).then(function(d){$('dnsObserved').innerHTML=d.domains.length?domainButtons(d.domains):'No UDP DNS requests observed during this capture.'}).catch(function(e){$('dnsObserved').textContent=e.message}).finally(function(){b.disabled=false})};
 document.querySelectorAll('[data-mode]').forEach(function(b){b.onclick=function(){switchPanel(b.dataset.mode)}});
 var mqttLoaded=false,mqttPolling=false,mqttPending=null;
-function loadMqtt(strict){if(mqttPolling){if(strict)return mqttPending.then(function(){return loadMqtt(true)});return mqttPending}mqttPolling=true;return mqttPending=api('/mqtt').then(function(d){var c=d.config||{},x=d.status||{};if(!mqttLoaded){$('mqttEnabled').checked=!!c.enabled;$('mqttHost').value=c.host||'';$('mqttPort').value=c.port||(c.tls?8883:1883);$('mqttUser').value=c.username||'';$('mqttPrefix').value=c.topicPrefix||'vetro';$('mqttDevice').value=c.deviceName||'Vetro';$('mqttTls').checked=!!c.tls;$('mqttCaField').hidden=!c.tls;$('mqttCa').value=c.ca||'';var ke=c.keyEvents||{mode:'off',keys:[]};$('mqttKeyMode').value=ke.mode;$('mqttKeys').value=(ke.keys||[]).join(', ');$('mqttKeysField').hidden=ke.mode!=='selected';mqttLoaded=true;}$('mqttCredential').textContent=c.hasPassword?'Password saved; it is not sent back to this page':'No password saved';var names={disabled:'Off',connecting:'Connecting',connected:'Connected to broker',reconnecting:'Reconnecting'};$('mqttState').textContent=(names[x.state]||'State unavailable')+(x.lastError?' · '+x.lastError:'');$('mqttStats').textContent=(x.identity?'Device '+x.identity+' · '+(x.identityPersistent?'saved identity':'temporary identity')+' · ':'')+(x.availabilityTopic?'Availability: '+x.availabilityTopic+' · ':'')+(x.sent||0)+' sent · '+(x.received||0)+' messages received'+(x.connectedAt?' · connected since '+new Date(x.connectedAt).toLocaleTimeString('en-GB'):'');$('mqttSubscriptions').innerHTML=(x.subscriptions||[]).map(function(s){return '<p><code>'+esc(s.topic)+'</code> · '+esc({active:'Subscribed',pending:'Awaiting confirmation',refused:'Refused'}[s.status])+'</p>'}).join('');$('mqttLog').innerHTML=(x.events||[]).slice().reverse().slice(0,12).map(function(e){return '<div>'+new Date(e.ts).toLocaleTimeString('en-GB')+' · '+esc(e.message)+'</div>'}).join('')||'No connection events yet.';return d;}).catch(function(e){$('mqttState').textContent=e.message;if(strict)throw e}).finally(function(){mqttPolling=false;mqttPending=null})}
+function loadMqtt(strict){if(mqttPolling){if(strict)return mqttPending.then(function(){return loadMqtt(true)});return mqttPending}mqttPolling=true;return mqttPending=api('/mqtt').then(function(d){var c=d.config||{},x=d.status||{};if(!mqttLoaded){$('mqttEnabled').checked=!!c.enabled;$('mqttHost').value=c.host||'';$('mqttPort').value=c.port||(c.tls?8883:1883);$('mqttUser').value=c.username||'';$('mqttPrefix').value=c.topicPrefix||'vetro';$('mqttDevice').value=c.deviceName||'Vetro';$('mqttTls').checked=!!c.tls;$('mqttCaField').hidden=!c.tls;$('mqttCa').value=c.ca||'';var ke=c.keyEvents||{mode:'off',keys:[]};$('mqttKeyMode').value=ke.mode;$('mqttKeys').value=(ke.keys||[]).join(', ');$('mqttKeysField').hidden=ke.mode!=='selected';mqttLoaded=true;}$('mqttCredential').textContent=c.hasPassword?'Password saved; it is not sent back to this page':'No password saved';var names={disabled:'Off',connecting:'Connecting',connected:'Connected to broker',reconnecting:'Reconnecting'};$('mqttState').textContent=(names[x.state]||'State unavailable')+(x.lastError?' · '+x.lastError:'');$('mqttStats').textContent=(x.identity?t('Device {id}',{id:x.identity})+' · '+(x.identityPersistent?t('saved identity'):t('temporary identity'))+' · ':'')+(x.availabilityTopic?t('Availability: {topic}',{topic:x.availabilityTopic})+' · ':'')+t('{sent} sent · {received} messages received',{sent:x.sent||0,received:x.received||0})+(x.connectedAt?' · '+t('connected since {time}',{time:new Date(x.connectedAt).toLocaleTimeString('en-GB')}):'');$('mqttSubscriptions').innerHTML=(x.subscriptions||[]).map(function(s){return '<p><code>'+esc(s.topic)+'</code> · '+esc({active:'Subscribed',pending:'Awaiting confirmation',refused:'Refused'}[s.status])+'</p>'}).join('');$('mqttLog').innerHTML=(x.events||[]).slice().reverse().slice(0,12).map(function(e){return '<div>'+new Date(e.ts).toLocaleTimeString('en-GB')+' · '+esc(e.message)+'</div>'}).join('')||'No connection events yet.';return d;}).catch(function(e){$('mqttState').textContent=e.message;if(strict)throw e}).finally(function(){mqttPolling=false;mqttPending=null})}
 $('mqttKeyMode').onchange=function(){$('mqttKeysField').hidden=this.value!=='selected'};
 $('saveMqtt').onclick=function(){var p={enabled:$('mqttEnabled').checked,host:$('mqttHost').value.trim(),port:Number($('mqttPort').value),username:$('mqttUser').value,topicPrefix:$('mqttPrefix').value,deviceName:$('mqttDevice').value,tls:$('mqttTls').checked,ca:$('mqttCa').value,keyEvents:{mode:$('mqttKeyMode').value,keys:$('mqttKeys').value.split(/[\s,]+/).filter(Boolean).map(Number)}};if($('mqttClearPassword').checked)p.password='';else if($('mqttPassword').value)p.password=$('mqttPassword').value;
 return runUiOperation('mqtt','Home Assistant configuration','Home Assistant',this,function(mark){return api('/mqtt',p).then(function(d){
@@ -1822,7 +2693,7 @@ return runUiOperation('mqtt','Home Assistant configuration','Home Assistant',thi
  mark(message,'Saved');return loadMqtt(true).then(function(){return {resultLabel:'Saved',message:message+' Saving does not confirm message delivery to Home Assistant.'}});
 })});};
 $('mqttActionType').onchange=function(){$('mqttAppField').hidden=this.value!=='launch';$('mqttKeyField').hidden=this.value!=='key';$('mqttPublishFields').hidden=$('mqttPayloadField').hidden=this.value!=='mqtt'};
-function renderMqttRules(){$('mqttRules').innerHTML=rules.map(function(r){return '<div class="rule"><span><code>'+esc(r.trigger.type+' / '+r.trigger.value)+'</code>'+(r.trigger.payload!=null?' · required payload':'')+' → '+r.actions.filter(function(a){return a.type!=='when'}).map(function(a){return esc(a.type==='mqtt'?'MQTT '+a.topic:a.type==='launch'?a.appId:a.type==='screenoff'?'Turn off screen':a.type==='none'?'Nothing (key off)':a.key)}).join(', ')+whenTag(r)+' · '+(r.enabled?'On':'Off')+'</span><button data-mqtt-toggle="'+esc(r.id)+'">'+(r.enabled?'Turn off':'Turn on')+'</button><button class="danger" data-mqtt-delete="'+esc(r.id)+'">Delete rule</button></div>';}).join('')||'No rules yet. Choose a trigger and an action above, then select Add rule.';}
+function renderMqttRules(){$('mqttRules').innerHTML=rules.map(function(r){return '<div class="rule"><span><code>'+esc(r.trigger.type+' / '+r.trigger.value)+'</code>'+(r.trigger.payload!=null?' · '+t('required payload'):'')+' → '+r.actions.filter(function(a){return a.type!=='when'}).map(function(a){return esc(a.type==='mqtt'?'MQTT '+a.topic:a.type==='launch'?a.appId:a.type==='screenoff'?t('Turn off screen'):a.type==='none'?t('Nothing (key off)'):a.key)}).join(', ')+whenTag(r)+' · '+(r.enabled?'On':'Off')+'</span><button data-mqtt-toggle="'+esc(r.id)+'">'+(r.enabled?'Turn off':'Turn on')+'</button><button class="danger" data-mqtt-delete="'+esc(r.id)+'">Delete rule</button></div>';}).join('')||'No rules yet. Choose a trigger and an action above, then select Add rule.';}
 $('mqttRules').onclick=function(e){var id=e.target.dataset.mqttDelete||e.target.dataset.mqttToggle;if(!id)return;var next=rules.filter(function(r){return !e.target.dataset.mqttDelete||r.id!==id}).map(function(r){return r.id===id&&e.target.dataset.mqttToggle?Object.assign({},r,{enabled:!r.enabled}):r});return saveRuleSet(next,e.target.dataset.mqttDelete?'Delete rule':'Rule state',e.target)};
 $('saveMqttRule').onclick=function(){var type=$('mqttTriggerType').value,trigger={type:type,value:$('mqttTrigger').value.trim()},kind=$('mqttActionType').value;if(type==='mqtt'&&$('mqttMatch').value)trigger.payload=$('mqttMatch').value;var action=kind==='launch'?{type:kind,appId:$('mqttTarget').value}:kind==='key'?{type:kind,key:$('mqttKey').value}:{type:kind,topic:$('mqttOutput').value.trim(),payload:$('mqttPayload').value};var next=rules.concat([{id:'rule_'+Date.now(),enabled:true,trigger:trigger,actions:[action].concat($('mqttWhen').value?[{type:'when',screen:$('mqttWhen').value}]:[])}]);return saveRuleSet(next,'Add rule',this)};
 setInterval(function(){if(currentPanel==='mqtt'&&!document.hidden)loadMqtt()},3000);
@@ -1837,7 +2708,7 @@ var pairs=[['Connection',type[a.type]||a.type],['State',state[a.state]||a.state]
 if(q&&!pairs.some(function(p){return (p[0]+' '+(p[1]==null?'':p[1])).toLowerCase().indexOf(q)>=0})&&!(n.interfaces||[]).some(function(i){return (i.name+' '+i.mac+' '+i.addresses.map(function(x){return x.address}).join(' ')).toLowerCase().indexOf(q)>=0}))return '';
 var cards='<div class="panel"><h2>Active connection</h2>'+settingsList(pairs,q)+(n.configurationError?'<p class="notice">'+esc(n.configurationError)+'</p>':'')+'<p class="notice">Network settings are read-only here.</p><div class="row"><button id="settingsToDns">Open DNS blocking</button></div></div>';
 var interfaces=(n.interfaces||[]).filter(function(i){return !q||(i.name+' '+i.mac+' '+i.state+' '+i.addresses.map(function(x){return x.address}).join(' ')).toLowerCase().indexOf(q)>=0;});
-if(interfaces.length)cards+='<div class="panel"><h2>Available interfaces</h2><div class="table-wrap settings-table"><table><thead><tr><th>Interface</th><th>Connection</th><th>MAC</th><th>Addresses</th></tr></thead><tbody>'+interfaces.map(function(i){return '<tr><td>'+esc(i.name)+(i.name===a.interface?' · active':'')+'</td><td>'+esc({UP:'On',DOWN:'Disconnected',DORMANT:'Waiting',UNKNOWN:'Unknown'}[i.state]||i.state)+'</td><td>'+esc(i.mac)+'</td><td>'+i.addresses.map(function(x){return esc(x.address)+' <span class="muted">'+esc(x.scope)+'</span>';}).join('<br>')+'</td></tr>';}).join('')+'</tbody></table></div><p class="notice">Network passwords are not read.</p></div>';
+if(interfaces.length)cards+='<div class="panel"><h2>Available interfaces</h2><div class="table-wrap settings-table"><table><thead><tr><th>Interface</th><th>Connection</th><th>MAC</th><th>Addresses</th></tr></thead><tbody>'+interfaces.map(function(i){return '<tr><td>'+esc(i.name)+(i.name===a.interface?' · '+t('active'):'')+'</td><td>'+esc({UP:'On',DOWN:'Disconnected',DORMANT:'Waiting',UNKNOWN:'Unknown'}[i.state]||i.state)+'</td><td>'+esc(i.mac)+'</td><td>'+i.addresses.map(function(x){return esc(x.address)+' <span class="muted">'+esc(x.scope)+'</span>';}).join('<br>')+'</td></tr>';}).join('')+'</tbody></table></div><p class="notice">Network passwords are not read.</p></div>';
 return cards;}
 function renderTVSettings(){if(settingsSection==='privacy'){renderPrivacy();return;}if(settingsSection==='catalog'){renderCatalog();return;}if(!tvSettingsData)return;var d=tvSettingsData,q=$('settingSearch').value.toLowerCase().trim(),names={picture:'Picture',audio:'Audio',advanced:'Advanced picture'},html='';
 Object.keys(names).forEach(function(g){if(!q&&settingsSection!==g)return;var rows=d.items.filter(function(x){return x.group===g&&(!q||(x.label+' '+names[g]).toLowerCase().indexOf(q)>=0);});if(!rows.length)return;html+='<div class="panel"><h2>'+names[g]+'</h2><div class="table-wrap settings-table"><table><thead><tr><th>Setting</th><th>Value</th><th>Edit</th></tr></thead><tbody>'+rows.map(function(x){return '<tr><td>'+esc(x.label)+'</td><td>'+esc(settingDisplay(x))+'</td><td>'+settingEdit(x)+'</td></tr>';}).join('')+'</tbody></table></div></div>';});
@@ -1846,7 +2717,7 @@ if(settingsSection==='network'&&!q||q){html+=renderNetworkSettings(d.network||{}
 if(!q&&settingsSection==='sources'||q&&SOURCES_QUERY_RE.test(q))html+=renderInputChoices();
 if(!q&&settingsSection==='device'||q&&DEVICE_QUERY_RE.test(q)){var labels={model:'Series',realModel:'Model',firmware:'Firmware',modelCode:'Model code',localSet:'Region',smartHubServer:'Smart Hub server',platformVersion:'Tizen version'};html+='<div class="panel"><h2>TV information</h2>'+settingsList(Object.keys(d.device||{}).map(function(k){return [labels[k]||k,d.device[k]];}),q)+'</div>';}
 $('settingGroups').innerHTML=html||'<p class="empty">No matching settings.</p>';if($('settingsToDns'))$('settingsToDns').onclick=function(){switchPanel('dns')};
-$('settingStatus').textContent=d.error||('Read at '+new Date(d.ts).toLocaleTimeString('en-GB')+' · '+d.items.length+' values · '+d.items.filter(function(x){return x.writable}).length+' editable. '+d.scope);}
+$('settingStatus').textContent=d.error||(t('Read at {time} · {n} values · {w} editable.',{time:new Date(d.ts).toLocaleTimeString('en-GB'),n:d.items.length,w:d.items.filter(function(x){return x.writable}).length})+' '+t(d.scope));}
 document.querySelectorAll('[data-settings-mode]').forEach(function(b){b.onclick=function(){settingsSection=b.dataset.settingsMode;$('settingSearch').value='';document.querySelectorAll('[data-settings-mode]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});if(settingsSection==='catalog')loadCatalog();else if(settingsSection==='privacy')loadPrivacy();else renderTVSettings();};});
 // Settings and controls has two levels: the groups (tabs) and, inside the ones that have several, the sections.
 var settingsGroupModes={sound:['picture','audio'],network:['network','sources'],privacy:['privacy'],device:['device','advanced','catalog'],keys:[]};
@@ -1866,10 +2737,10 @@ $('settingSearch').oninput=renderTVSettings;$('refreshSettings').onclick=functio
 function loadPrivacy(strict){privacyError=null;return Promise.all([api('/privacy'),api('/hbbtv')]).then(function(d){privacyData=d[0];hbbtvData=d[1];renderPrivacy();renderQuick();}).catch(function(e){privacyError=e.message;renderPrivacy();if(strict)throw e;});}
 function renderPrivacy(){if(settingsSection!=='privacy')return;function word(v,yesText,noText){return v==null?'Unknown':v?yesText:noText;}$('settingStatus').textContent=privacyError||'Privacy state from the TV. Consents are read-only.';if(!privacyData){$('settingGroups').textContent=privacyError||'Reading privacy state…';return;}var d=privacyData,h=hbbtvData||{},pairs=[['HbbTV app',word(d.hbbtv.appRunning,'Running','Not running')],['HbbTV stored value',h.value],['Saved previous value',h.restoreValue],['Do Not Track value',d.doNotTrack],['ACR recognition',d.acr.recognitionStatus],['Advertising ID',word(d.adId.psidPresent,'Present','Not present')],['TV Plus consent',word(d.tvPlusConsent,'Given','Not given')]];$('settingGroups').innerHTML='<div class="panel"><h2>Privacy and HbbTV</h2>'+(h.value!=null?hbbtvSwitch(h):'')+settingsList(pairs,'')+'<p class="notice">Applies your HbbTV choice and reloads HbbTV. Check the red button on the TV afterwards.</p></div><div class="panel"><h2>Reported consents</h2>'+(d.agreementsAvailable===true?settingsList((d.agreements||[]).map(function(x){return [x.id,word(x.agreed,'Given','Not given')];}),''):'<p>Consent state unavailable.</p>')+'<p class="notice">'+esc(d.scope)+'</p></div>';}
 function loadCatalog(){catalogError=null;return api('/tv-menu').then(function(d){catalogData=d;renderCatalog();}).catch(function(e){catalogError=e.message;renderCatalog();});}
-function renderCatalog(){if(settingsSection!=='catalog')return;var q=$('settingSearch').value.toLowerCase().trim();$('settingStatus').textContent=catalogError||'';if(!catalogData){$('settingGroups').textContent=catalogError||'Reading catalog…';return;}var rows=catalogData.items.filter(function(x){return !q||(x.id+' '+x.group+' '+x.vconfKey+' '+x.provider).toLowerCase().indexOf(q)>=0;});$('settingGroups').innerHTML='<div class="panel"><h2>TV catalog · '+rows.length+' entries</h2><p class="notice">Some entries open TV panels or need a provider. Values are read one at a time.</p><div class="table-wrap settings-table"><table><thead><tr><th>Entry / group</th><th>Value / state</th><th>Source / access</th></tr></thead><tbody>'+rows.map(function(x){var v=catalogValues[x.id],status=v&&v.status||x.readStatus,readable=x.readable!==false&&status!=='storage-missing',label=v&&v.error?'Read failed: '+v.error:status==='provider-required'?(x.capability==='tv-panel'?'TV panel':'Requires a TV provider'):status==='storage-missing'?'Not available in storage':v&&v.value!=null?v.value:'Not read',access=x.capability==='tv-panel'?'TV panel · open on the TV':status==='provider-required'?'Provider access unavailable':status==='storage-missing'?'Storage key missing':(status==='storage-readable'?'Storage readable':'Not read')+' ';return '<tr><td>'+esc(x.id)+'<br><span class="muted">'+esc(x.group||'Group not declared')+'</span></td><td>'+esc(label)+(readable?' <button data-catalog-id="'+esc(x.id)+'">Read value</button>':'')+'</td><td>'+esc(x.vconfKey)+'<br><span class="muted">'+esc(x.provider||'Provider not declared')+' · '+access+(x.danger?' · Protected setting':'')+'</span></td></tr>';}).join('')+'</tbody></table></div></div>';}
+function renderCatalog(){if(settingsSection!=='catalog')return;var q=$('settingSearch').value.toLowerCase().trim();$('settingStatus').textContent=catalogError||'';if(!catalogData){$('settingGroups').textContent=catalogError||'Reading catalog…';return;}var rows=catalogData.items.filter(function(x){return !q||(x.id+' '+x.group+' '+x.vconfKey+' '+x.provider).toLowerCase().indexOf(q)>=0;});$('settingGroups').innerHTML='<div class="panel"><h2>'+t('TV catalog · {n} entries',{n:rows.length})+'</h2><p class="notice">Some entries open TV panels or need a provider. Values are read one at a time.</p><div class="table-wrap settings-table"><table><thead><tr><th>Entry / group</th><th>Value / state</th><th>Source / access</th></tr></thead><tbody>'+rows.map(function(x){var v=catalogValues[x.id],status=v&&v.status||x.readStatus,readable=x.readable!==false&&status!=='storage-missing',label=v&&v.error?t('Read failed: {error}',{error:v.error}):status==='provider-required'?(x.capability==='tv-panel'?'TV panel':'Requires a TV provider'):status==='storage-missing'?'Not available in storage':v&&v.value!=null?v.value:'Not read',access=x.capability==='tv-panel'?'TV panel · open on the TV':status==='provider-required'?'Provider access unavailable':status==='storage-missing'?'Storage key missing':(status==='storage-readable'?'Storage readable':'Not read')+' ';return '<tr><td>'+esc(x.id)+'<br><span class="muted">'+esc(x.group||'Group not declared')+'</span></td><td>'+esc(label)+(readable?' <button data-catalog-id="'+esc(x.id)+'">Read value</button>':'')+'</td><td>'+esc(x.vconfKey)+'<br><span class="muted">'+esc(x.provider||'Provider not declared')+' · '+access+(x.danger?' · '+t('Protected setting'):'')+'</span></td></tr>';}).join('')+'</tbody></table></div></div>';}
 
 $('settingGroups').onchange=function(e){if(e.target.dataset&&e.target.dataset.hbbtvSwitch!=null)return setHbbtv(e.target.checked);};
-$('settingGroups').onclick=function(e){var input=e.target.closest('[data-input-source]');if(input)return selectInputChoice(Number(input.dataset.inputSource),input);if(e.target.closest('[data-refresh-inputs]'))return loadInputChoices();var c=e.target.closest('[data-catalog-id]');if(c){c.disabled=true;var id=c.dataset.catalogId;api('/tv-menu?id='+encodeURIComponent(id)).then(function(d){catalogValues[id]=d;}).catch(function(e){catalogValues[id]={error:e.message};}).finally(renderCatalog);return;}var audio=e.target.closest('[data-audio-key]');if(audio){k(audio.dataset.audioKey);return;}var b=e.target.closest('[data-setting]');if(!b||settingBusy)return;var x=tvSettingsData.items.find(function(x){return x.id===b.dataset.setting}),v=Number($('setting-'+x.id).value);if(!$('setting-'+x.id).value.trim()||!Number.isInteger(v)||v<x.min||v>x.max){say('Allowed value: '+x.min+'–'+x.max);return}settingBusy=true;return runUiOperation('settings','Change setting',x.label,b,function(mark){return api('/tv-settings',{id:x.id,value:v,expected:x.value}).then(function(d){if(d.verified!==true||d.id!==x.id||d.value!==v)throw Error('Requested value not confirmed');var message=x.label+': '+d.previous+' → '+d.value+' read from the TV. Applies to the current source. Apps and HDR can change the context.';mark(message,'Checked on the TV');return loadTVSettings(true).then(function(){return {resultLabel:'Checked on the TV',message:message}})}).catch(function(e){return loadTVSettings().catch(function(){}).then(function(){throw e})});}).finally(function(){settingBusy=false;renderTVSettings()});};
+$('settingGroups').onclick=function(e){var input=e.target.closest('[data-input-source]');if(input)return selectInputChoice(Number(input.dataset.inputSource),input);if(e.target.closest('[data-refresh-inputs]'))return loadInputChoices();var c=e.target.closest('[data-catalog-id]');if(c){c.disabled=true;var id=c.dataset.catalogId;api('/tv-menu?id='+encodeURIComponent(id)).then(function(d){catalogValues[id]=d;}).catch(function(e){catalogValues[id]={error:e.message};}).finally(renderCatalog);return;}var audio=e.target.closest('[data-audio-key]');if(audio){k(audio.dataset.audioKey);return;}var b=e.target.closest('[data-setting]');if(!b||settingBusy)return;var x=tvSettingsData.items.find(function(x){return x.id===b.dataset.setting}),v=Number($('setting-'+x.id).value);if(!$('setting-'+x.id).value.trim()||!Number.isInteger(v)||v<x.min||v>x.max){say(t('Allowed value: {min}–{max}',{min:x.min,max:x.max}));return}settingBusy=true;return runUiOperation('settings','Change setting',x.label,b,function(mark){return api('/tv-settings',{id:x.id,value:v,expected:x.value}).then(function(d){if(d.verified!==true||d.id!==x.id||d.value!==v)throw Error('Requested value not confirmed');var message=t('{setting}: {from} → {to} read from the TV. Applies to the current source. Apps and HDR can change the context.',{setting:t(x.label),from:d.previous,to:d.value});mark(message,'Checked on the TV');return loadTVSettings(true).then(function(){return {resultLabel:'Checked on the TV',message:message}})}).catch(function(e){return loadTVSettings().catch(function(){}).then(function(){throw e})});}).finally(function(){settingBusy=false;renderTVSettings()});};
 // --- Quick settings: shared state with the Debloater, DNS blocking and TV settings ---
 var quickGroups=${JSON.stringify(quickGroups)},quickState=${quickStateFn.toString()};
 var restoreView={plan:null,error:null,result:null,confirm:false,eraseConfirm:false,erased:null,loading:false};
@@ -1913,10 +2784,10 @@ function hbbtvSwitch(h){var on=!h.off,blocked=h.off&&!h.canRestore;return switch
 // What a group in the partial state still lacks: members enabled, startup flags, and Samsung's own "do not start" files for its
 // background services (missing while the members are off, or left behind while they are on).
 function partialText(s){var parts=[],open=s.markersOpen||[],left=s.markersBlocked||[],allOn=s.enabled.length&&!s.disabled.length;
- if(s.enabled.length&&!(allOn&&left.length))parts.push(s.enabled.length+' of '+s.installed.length+' components still enabled');
- if(s.flagged&&s.flagged.length)parts.push(s.flagged.length+' still start'+(s.flagged.length===1?'s':'')+' at boot or restart');
- if(!s.enabled.length&&open.length)parts.push(open.length+' background service'+(open.length===1?'':'s')+' can still start');
- if(allOn&&left.length)parts.push(left.length+' background service'+(left.length===1?' is':'s are')+' still kept from starting');
+ if(s.enabled.length&&!(allOn&&left.length))parts.push(t('{n} of {total} components still enabled',{n:s.enabled.length,total:s.installed.length}));
+ if(s.flagged&&s.flagged.length)parts.push(s.flagged.length===1?t('1 still starts at boot or restart'):t('{n} still start at boot or restart',{n:s.flagged.length}));
+ if(!s.enabled.length&&open.length)parts.push(open.length===1?t('1 background service can still start'):t('{n} background services can still start',{n:open.length}));
+ if(allOn&&left.length)parts.push(left.length===1?t('1 background service is still kept from starting'):t('{n} background services are still kept from starting',{n:left.length}));
  return ['Partly done'].concat(parts).join(' · ');}
 // s: the group's state, when the caller already has it.
 function groupItem(g,compact,s){
@@ -1928,7 +2799,7 @@ function groupItem(g,compact,s){
  var disabled=quickBusy||winsBusy||homeLocked||['on','off','partial'].indexOf(s.status)<0;
  if(homeLocked)state+=chip(launcherEnabled?'Locked while the Vetro launcher is on':'Reading launcher state…');
  var list=rows.length>(compact?1:0)?'<details><summary>'+t(rows.length===1?'{n} component':'{n} components',{n:rows.length})+'</summary><ul class="member-list">'+rows.map(function(a){return '<li><button data-quick-app="'+esc(a.appId)+'">'+esc(a.appId)+'</button>'+chip(t(a.disabled?'Disabled':'Enabled'),a.disabled?'on':'')+(a.disabled&&(a.onboot||a.autorestart)?chip(t('Startup setting saved'),'partial'):'')+'</li>'}).join('')+'</ul></details>':'';
- var confirmText=g.confirmText?t(g.confirmText):g.confirm?'Samsung’s Home stops now and the Home key no longer opens it. While it is off the TV may not finish starting: turn it back on before you restart or switch off the TV. Map the Home key to your other launcher in the Remapper first. Another app in Vetro UI → Launcher → Home and sources does the same without this risk.':g.everything?t('The microphone button on the remote and voice control stop working, and so do Voice Guide (read-aloud) and voice suggestions in search until you turn this off again. Running components stop now.'):t('The microphone button on the remote and voice control stop working until you turn this off again. Running components stop now.');
+ var confirmText=g.confirmText?t(g.confirmText):g.confirm?t('Samsung’s Home stops now and the Home key no longer opens it. While it is off the TV may not finish starting: turn it back on before you restart or switch off the TV. Map the Home key to your other launcher in the Remapper first. Another app in Vetro UI → Launcher → Home and sources does the same without this risk.'):g.everything?t('The microphone button on the remote and voice control stop working, and so do Voice Guide (read-aloud) and voice suggestions in search until you turn this off again. Running components stop now.'):t('The microphone button on the remote and voice control stop working until you turn this off again. Running components stop now.');
  var confirm=quickConfirm===g.id&&!homeLocked?'<div class="inline-confirm" role="group" aria-label="Confirm '+esc(title)+'"><p><strong>'+esc(title)+'?</strong> '+esc(confirmText)+'</p><div class="row"><button data-quick-cancel>'+t('Cancel')+'</button><button class="primary" data-quick-confirm="'+esc(g.id)+'">'+esc(title)+'</button></div></div>':'';
  return quickItem(g.id,title,compact?'':t(g.description),state,switchMarkup('data-quick-toggle="'+esc(g.id)+'"',done,disabled,title),list,confirm);
 }
@@ -1937,11 +2808,11 @@ function winPartial(id,w){
  if(id==='keyguides')return t('a guide can still show');
  if(id==='tvstoreboot')return t(w.installed===false?'TV-Store is not installed':'it was turned off again; Vetro tries again soon');
  if(id==='quickboot')return t('the early boot step is not installed');
- if(id==='telemetry')return w.running+' service'+(w.running===1?'':'s')+' started again';
- if(id==='remotesupport'||id==='delivery'||id==='wifipresence')return w.running?t('a service is running again'):w.masked<w.units?w.masked+' of '+w.units+' services blocked':w.appsOff<w.apps?(w.apps-w.appsOff)+' app'+(w.apps-w.appsOff===1?' is':'s are')+' still on':t('not every service is blocked');
+ if(id==='telemetry')return w.running===1?t('1 service started again'):t('{n} services started again',{n:w.running});
+ if(id==='remotesupport'||id==='delivery'||id==='wifipresence')return w.running?t('a service is running again'):w.masked<w.units?t('{n} of {total} services blocked',{n:w.masked,total:w.units}):w.appsOff<w.apps?(w.apps-w.appsOff===1?t('1 app is still on'):t('{n} apps are still on',{n:w.apps-w.appsOff})):t('not every service is blocked');
  if(id!=='firmware')return t('Samsung started it again');
  var n=w.masked,m=w.units;
- if(m>0&&n>0&&n<m)return n+' of '+m+' update services blocked';
+ if(m>0&&n>0&&n<m)return t('{n} of {total} update services blocked',{n:n,total:m});
  if(m>0&&!n)return t('no update service blocked')+(w.value===0?t(', Auto update is off'):'');
  return w.value?t('Auto update is on'):t('some update services are still reachable');
 }
@@ -1977,11 +2848,11 @@ function perfItem(){
  if(!d)return quickItem('performance',title,desc,chip(t('Reading…')),'');
  if(d.error)return quickItem('performance',title,desc,chip(d.error,'partial'),'');
  var state=d.on?chip(t('On'),'on'):chip(t('Off'));
- if(d.on&&d.closed)state+=chip('Closed '+d.closed+(d.closed===1?' app':' apps')+' since Vetro started');
+ if(d.on&&d.closed)state+=chip(d.closed===1?t('Closed 1 app since Vetro started'):t('Closed {n} apps since Vetro started',{n:d.closed}));
  var legacy=(d.legacy||[]).map(function(k){return t(PERF_LEGACY[k]||k)});
  var detail='<details><summary>'+t('What this changes')+'</summary><p>'+t('Background apps are closed after {idle} minutes off screen, or the one idle longest after {low} minutes when the TV has less than {mem} MiB available. A closed app starts from the beginning when you open it again, a few seconds slower.',{idle:d.idleMinutes,low:d.lowIdleMinutes||2,mem:d.lowMemoryMiB})+'</p>'+
   '<p>'+t('Reduce motion, Close idle Samsung Home and the background services keep their own switches: this mode does not touch them.')+'</p>'+
-  (legacy.length?'<p>Turning it off also turns off '+esc(legacy.join(', '))+', which an earlier test build of this mode turned on, unless you changed them since.</p>':'')+'</details>';
+  (legacy.length?'<p>'+t('Turning it off also turns off {names}, which an earlier test build of this mode turned on, unless you changed them since.',{names:esc(legacy.map(function(x){return t(x)}).join(', '))})+'</p>':'')+'</details>';
  var apps=keepOpenChoices(d);
  var keep='<details><summary>'+t('Apps never closed ({n} chosen)',{n:d.keepOpen.length})+'</summary><p>'+t('Never closed in any case: the app on screen, apps that report playing sound, Vetro, the TV’s own apps and Samsung Home (it has its own switch). Tick the others to keep open.')+'</p>'+
   (apps.length?'<div class="perf-keep">'+apps.map(function(a){return '<label><input type="checkbox" data-perf-keep="'+esc(a.appId)+'"'+(d.keepOpen.indexOf(a.appId)>=0?' checked':'')+(perfBusy?' disabled':'')+'> '+esc(a.name)+'</label>'}).join('')+'</div>':'<p class="section-note">'+t('The list comes from the launcher’s All apps page: it appears once the launcher has been on.')+'</p>')+'</details>';
@@ -1991,7 +2862,7 @@ function setPerf(on){
  if(perfBusy||quickBusy||winsBusy)return;perfBusy=true;renderQuick();
  return runUiOperation('performance',t(on?'Extra performance mode':'Undo · Extra performance mode'),t('Quick settings'),null,function(mark){return api('/performance',{on:on}).then(function(d){
   perfData=d;quickReadAt.perf=Date.now();
-  var msg='Extra performance mode '+(d.on?'on':'off')+'.'+(d.errors&&d.errors.length?' Not done: '+d.errors.join(' · ')+'.':'');
+  var msg=(d.on?t('Extra performance mode on.'):t('Extra performance mode off.'))+(d.errors&&d.errors.length?' '+t('Not done: {list}.',{list:d.errors.join(' · ')}):'');
   mark(msg,t('Checked on the TV'));
   return {state:d.errors&&d.errors.length?'warning':'success',resultLabel:d.errors&&d.errors.length?'Partly done':t('Checked on the TV'),message:msg};
  })}).finally(function(){perfBusy=false;delete quickReadAt.wins;loadWins();renderQuick();});
@@ -2011,7 +2882,7 @@ function winItem(id){
  if(id==='telemetry'&&st==='on'&&w.dnsBlocked===false)state+=chip(t('Uploads can resume · turn on Enable DNS blocking'),'partial');
  if(id==='firmware'&&st==='on'&&w.standalone===true)state+=chip(t('Samsung asked for its update mode · removed again'),'partial');
  else if(id==='firmware'&&st==='on'&&w.dnsBlocked===false)state+=chip(t('Update servers reachable · turn on Enable DNS blocking'),'partial');
- if(st==='partial')state=chip('Partly done · '+winPartial(id,w),'partial');
+ if(st==='partial')state=chip(t('Partly done')+' · '+winPartial(id,w),'partial');
  if(st==='off'&&w.running)state=chip(t('Running now'),'');
  var control=quickData.wins&&st&&st!=='unknown'?switchMarkup('data-win-switch="'+id+'"',st==='on',busy,t(c.title)):'';
  return quickItem(id,t(c.title),t(c.desc),state,control,'<details><summary>'+t('What this changes')+'</summary><p>'+esc(t(c.detail))+'</p></details>');
@@ -2022,7 +2893,7 @@ function hbbtvItem(){
  else{
   var blocked=h.off&&!h.canRestore;
   if(h.off)state=chip(t('Done · HbbTV and its service are stopped'),'on');
-  else if(h.valueOff)state=chip('Partly done · the menu says Off, but '+(h.running?'the app is still running':h.serviceRunning?'its service can start it again':!h.flag?'the relaunch brake is missing':h.appDisabled===false?'the app is not disabled yet':'its service is not disabled yet'),'partial');
+  else if(h.valueOff)state=chip(t('Partly done · the menu says Off, but {why}',{why:h.running?t('the app is still running'):h.serviceRunning?t('its service can start it again'):!h.flag?t('the relaunch brake is missing'):h.appDisabled===false?t('the app is not disabled yet'):t('its service is not disabled yet')}),'partial');
   control=switchMarkup('data-hbbtv-disable',!!h.off,settingBusy||blocked||!!(uninstallView&&uninstallView.busy),t(c.title))+(blocked?'<p class="section-note">'+t('Vetro does not have the previous value. Turn HbbTV on from the TV menu.')+'</p>':'');
  }
  return quickItem('hbbtv',t(c.title),t(c.desc),state,control,'<details><summary>'+t('What this changes')+'</summary><p>'+esc(t(c.detail))+'</p></details>');
@@ -2045,10 +2916,10 @@ function keepItem(){
  else{
   var src=k.last&&k.last.source&&k.last.source.error;
   state=k.enabled?chip(t(n===1?'On · {n} app on the list':'On · {n} apps on the list',{n:n}),'on'):chip(n?t(n===1?'Off · {n} app saved, not kept off':'Off · {n} apps saved, not kept off',{n:n}):t('Off'));
-  if(k.enabled&&src)state+=chip('Samsung’s list could not be updated · '+src,'partial');
+  if(k.enabled&&src)state+=chip(t('Samsung’s list could not be updated')+' · '+src,'partial');
   if(k.history&&k.history.length)state+=chip('Samsung installed an app again · Vetro removed it again','partial');
   control=switchMarkup('data-keep-switch',k.enabled,quickBusy||winsBusy||keepBusy,title);
-  extra=n?'<details><summary>'+n+' app'+(n===1?'':'s')+' on the list</summary><ul class="member-list">'+k.packages.map(function(id){return '<li><span class="small-mono">'+esc(id)+'</span><button data-keep-allow="'+esc(id)+'"'+(keepBusy?' disabled':'')+'>'+t('Allow again')+'</button></li>'}).join('')+'</ul></details>':'';
+  extra=n?'<details><summary>'+(n===1?t('1 app on the list'):t('{n} apps on the list',{n:n}))+'</summary><ul class="member-list">'+k.packages.map(function(id){return '<li><span class="small-mono">'+esc(id)+'</span><button data-keep-allow="'+esc(id)+'"'+(keepBusy?' disabled':'')+'>'+t('Allow again')+'</button></li>'}).join('')+'</ul></details>':'';
  }
  return quickItem('keep-removed',title,t('Apps you uninstall here or in Apps and processes stay off the TV. Select Allow again before installing one again.'),state,control,
   extra+'<details><summary>'+t('What this changes')+'</summary><p>'+esc(t('Vetro adds listed apps to Samsung’s removal list and removes any it finds reinstalled every 10 minutes. Select Allow again before reinstalling. Only apps removed after you turn the switch on are added. Turning it off removes Vetro’s entries from Samsung’s list.'))+'</p></details>');
@@ -2060,8 +2931,8 @@ function setKeep(action,packages){
  // The service answers {ok:false, enabled, packages} when the switch was saved but Samsung's list was not updated: api() throws on it, the state is in e.data.
  return runUiOperation('keep',label,t('Quick settings'),null,function(mark){return api('/keep-removed',{action:action,packages:packages}).then(null,function(e){var d=e&&e.data;if(!d||typeof d.enabled!=='boolean')throw e;if(!Array.isArray(d.packages))d.packages=quickData.keep&&quickData.keep.packages||[];d.ok=false;return d}).then(function(d){
   quickData.keep=d;quickReadAt.keep=Date.now();
-  var message=action==='enable'?t('On: apps you remove from now on stay off the TV.'):action==='disable'?t('Off: the ids Vetro added are taken out of Samsung’s list; the saved list of apps is kept.'):'Allowed again: Samsung may install '+String((packages||[])[0]||'this app')+' again.';
-  if(d.ok===false){var why=d.last&&d.last.source&&d.last.source.error||d.error||'Samsung’s list could not be updated';return {state:'warning',resultLabel:t('Saved, not applied'),message:message+' But '+why+'.'};}
+  var message=action==='enable'?t('On: apps you remove from now on stay off the TV.'):action==='disable'?t('Off: the ids Vetro added are taken out of Samsung’s list; the saved list of apps is kept.'):t('Allowed again: Samsung may install {name} again.',{name:String((packages||[])[0]||t('this app'))});
+  if(d.ok===false){var why=d.last&&d.last.source&&d.last.source.error||d.error||t('Samsung’s list could not be updated');return {state:'warning',resultLabel:t('Saved, not applied'),message:message+' '+t('But {why}.',{why:why})};}
   mark(message,t('Checked on the TV'));
   return {resultLabel:t('Checked on the TV'),message:message};
  })}).finally(function(){keepBusy=false;renderQuick();});
@@ -2096,7 +2967,7 @@ function renderQuick(){
  var groups=[];if(files.length)groups.push({label:t('Install packages'),count:files.length,bytes:l.packageBytes,names:files.map(function(f){return {n:f.name,s:f.size}})});
  Object.keys(kinds).forEach(function(k){groups.push({label:kinds[k].label,count:kinds[k].count,bytes:kinds[k].bytes,names:extras.filter(function(f){return f.kind===k}).map(function(f){return {n:f.path.split('/').slice(-3).join('/'),s:f.size}})})});
  var total=groups.reduce(function(n,g){return n+g.bytes},0),items=groups.reduce(function(n,g){return n+g.count},0);
- var lstate=quickData.leftoversError?chip(quickData.leftoversError,'partial'):!l?chip(t('Reading…')):items?chip(items+' item'+(items===1?'':'s')+' · '+fileSize(total)+' can be cleared','partial'):chip(t('Nothing to clear'));
+ var lstate=quickData.leftoversError?chip(quickData.leftoversError,'partial'):!l?chip(t('Reading…')):items?chip(items===1?t('1 item · {size} can be cleared',{size:fileSize(total)}):t('{n} items · {size} can be cleared',{n:items,size:fileSize(total)}),'partial'):chip(t('Nothing to clear'));
  var free=l&&l.storageBefore?'<p>'+t('Free storage: {size}.',{size:memory(l.storageBefore.availableBytes)})+'</p>':'';
  var skipped=l&&l.appsUnreadable?'<p class="section-note">'+t('The list of running apps could not be read, so app caches and Prime Video pictures were left out.')+'</p>':'';
  var listing=groups.length?'<details><summary>'+t('Show what would go')+'</summary>'+groups.map(function(g){return '<h4>'+esc(g.label)+' · '+g.count+' · '+fileSize(g.bytes)+'</h4><ul class="member-list">'+g.names.slice(0,40).map(function(f){return '<li><span class="small-mono">'+esc(f.n)+'</span><span class="muted">'+fileSize(f.s)+'</span></li>'}).join('')+(g.names.length>40?'<li class="muted">and '+(g.names.length-40)+' more</li>':'')+'</ul>'}).join('')+'</details>':'';
@@ -2115,7 +2986,7 @@ var factoryTestView={state:null,busy:false,message:''};
 function renderFactoryTest(){var b=$('factoryTestBanner');if(!b)return;var v=factoryTestView,on=!!v.state&&v.state.active===true;
  if(!on&&!v.message){b.hidden=true;paint(b,'');return}
  b.hidden=false;
- paint(b,on?'<p><strong>The factory colour test is switched on.</strong> The TV starts Samsung’s AgingApp at every boot, and the volume bar may stay hidden. A factory reset may not clear it. Turn it off here, then restart the TV.</p>'+(v.message?'<p>'+esc(v.message)+'</p>':'')+'<div class="row"><button class="primary" data-factory-reset '+(v.busy?'disabled':'')+'>Turn off the factory test</button></div>':'<p>'+esc(v.message)+'</p>');
+ paint(b,on?'<p><strong>'+t('The factory colour test is switched on.')+'</strong> '+t('The TV starts Samsung’s AgingApp at every boot, and the volume bar may stay hidden. A factory reset may not clear it. Turn it off here, then restart the TV.')+'</p>'+(v.message?'<p>'+esc(v.message)+'</p>':'')+'<div class="row"><button class="primary" data-factory-reset '+(v.busy?'disabled':'')+'>Turn off the factory test</button></div>':'<p>'+esc(v.message)+'</p>');
 }
 function loadFactoryTest(){return api('/factory-test').then(function(d){factoryTestView.state=d;quickReadAt.factory=Date.now()}).catch(function(){factoryTestView.state=null}).finally(renderFactoryTest)}
 function resetFactoryTest(){
@@ -2144,7 +3015,7 @@ function setPairingMode(enabled){
 }
 function startPairingOn(){
  pairingMsg='Asking the TV…';renderPairingMode();
- return api('/auth/pair',{name:((typeof navigator!=='undefined'&&navigator.platform)||'Browser')+' dashboard'}).then(function(d){pairingStep={id:d.id};pairingMsg='Enter the 6-digit code shown on the TV. It expires in '+d.expiresIn+' seconds.';},function(e){if(/already on the TV/.test(e.message))pairingStep={id:null};pairingMsg=e.message;}).finally(function(){renderPairingMode();var c=$('pairingCode');if(c&&c.focus)c.focus();});
+ return api('/auth/pair',{name:((typeof navigator!=='undefined'&&navigator.platform)||'Browser')+' dashboard'}).then(function(d){pairingStep={id:d.id};pairingMsg=t('Enter the 6-digit code shown on the TV. It expires in {n} seconds.',{n:d.expiresIn});},function(e){if(/already on the TV/.test(e.message))pairingStep={id:null};pairingMsg=e.message;}).finally(function(){renderPairingMode();var c=$('pairingCode');if(c&&c.focus)c.focus();});
 }
 function confirmPairingOn(code){
  return api('/auth/confirm',{id:pairingStep&&pairingStep.id,code:code}).then(function(){if(pairingData)pairingData.paired=true;pairingBusy=false;return setPairingMode(true);},function(e){pairingMsg=e.message;if(/start again/.test(e.message))pairingStep=null;renderPairingMode();});
@@ -2188,14 +3059,14 @@ function applyQuick(id,off){
  var read=false;   // a change that fails, or whose app list did not come back, reads the list again: the switch must show what the TV has
  return runUiOperation('quick',(off?'Disable ':'Enable ')+g.label,'Quick settings',null,function(mark){return api('/quick',{id:id,off:off}).then(function(d){
   var n=d.changed.length,parts=[g.label+(off?' disabled.':' enabled.'),n?n+' component'+(n===1?'':'s')+' '+(off?'disabled':'enabled')+'; the TV registry confirms it.':'Already in the requested state.'];
-  if(off&&d.flagsCleared&&d.flagsCleared.length)parts.push('Start at boot and restart cleared on '+d.flagsCleared.length+' component'+(d.flagsCleared.length===1?'':'s')+'.');
-  if(!off&&d.flagsRestored&&d.flagsRestored.length)parts.push('Start at boot and restart put back as they were on '+d.flagsRestored.length+' component'+(d.flagsRestored.length===1?'':'s')+'.');
-  if(!off&&d.flagsNotRestored&&d.flagsNotRestored.length)parts.push('Could not put back the startup flags of '+d.flagsNotRestored.join(', ')+'; check them in Apps and processes.');
-  if(d.stopped.length)parts.push(d.stopped.length+' running component'+(d.stopped.length===1?'':'s')+' stopped.');
-  if(d.stopFailed.length)parts.push('Could not stop: '+d.stopFailed.join(', ')+'.');
-  if(d.stillRunning&&d.stillRunning.length)parts.push('Still running after the stop: '+d.stillRunning.join(', ')+'.');
-  if(d.stopUnconfirmed)parts.push('Running components could not be checked.');
-  if(d.markers&&d.markers.units)parts.push(d.markers.ok?(off?'Samsung\u2019s own start-up block set for ':'Samsung\u2019s own start-up block removed for ')+d.markers.units+' background service'+(d.markers.units===1?'':'s')+'.':'Samsung\u2019s own start-up block could not be '+(off?'set':'removed')+' for every background service.');
+  if(off&&d.flagsCleared&&d.flagsCleared.length)parts.push(d.flagsCleared.length===1?t('Start at boot and restart cleared on 1 component.'):t('Start at boot and restart cleared on {n} components.',{n:d.flagsCleared.length}));
+  if(!off&&d.flagsRestored&&d.flagsRestored.length)parts.push(d.flagsRestored.length===1?t('Start at boot and restart put back as they were on 1 component.'):t('Start at boot and restart put back as they were on {n} components.',{n:d.flagsRestored.length}));
+  if(!off&&d.flagsNotRestored&&d.flagsNotRestored.length)parts.push(t('Could not put back the startup flags of {names}; check them in Apps and processes.',{names:d.flagsNotRestored.join(', ')}));
+  if(d.stopped.length)parts.push(d.stopped.length===1?t('1 running component stopped.'):t('{n} running components stopped.',{n:d.stopped.length}));
+  if(d.stopFailed.length)parts.push(t('Could not stop: {names}.',{names:d.stopFailed.join(', ')}));
+  if(d.stillRunning&&d.stillRunning.length)parts.push(t('Still running after the stop: {names}.',{names:d.stillRunning.join(', ')}));
+  if(d.stopUnconfirmed)parts.push(t('Running components could not be checked.'));
+  if(d.markers&&d.markers.units)parts.push(d.markers.ok?(off?t('Samsung’s own start-up block set for {n} background services.',{n:d.markers.units}):t('Samsung’s own start-up block removed for {n} background services.',{n:d.markers.units})):(off?t('Samsung’s own start-up block could not be set for every background service.'):t('Samsung’s own start-up block could not be removed for every background service.')));
   if(d.markerState)quickData.markers=Object.assign({},quickData.markers||{},d.markerState);
   if(d.settings)parts.push(d.settings.ok?(off?'The power-on setting is off.':'The power-on setting is back as it was.'):'The power-on setting could not be changed.');
   if(off&&g.microphone&&n)parts.push('Check Home and the remote before relying on this change.');
@@ -2206,36 +3077,36 @@ function applyQuick(id,off){
 }
 function setHbbtv(on){
  if(!hbbtvData||settingBusy)return;var off=!on,expected=hbbtvData.value;settingBusy=true;renderQuick();
- return runUiOperation('settings',off?'Disable HbbTV':'Enable HbbTV','HbbTV',null,function(mark){return api('/hbbtv',{off:off,expected:expected}).then(function(d){if(d.off!==off||!Number.isInteger(d.value))throw Error('HbbTV state not confirmed');hbbtvData=d;var message='HbbTV '+(off?'off':'on')+'. '+(d.changed===false?'Already in the requested state. ':'')+'Menu value '+expected+' → '+d.value+' read back'+(off?'; the app and its service are stopped':'; the service and the app were started')+'. Check the red button on the TV.';mark(message,'Checked on the TV');return {resultLabel:'Checked on the TV',message:message}}).catch(function(e){return api('/hbbtv').then(function(d){if(Number.isInteger(d.value))hbbtvData=d}).catch(function(){}).then(function(){throw e})})}).finally(function(){settingBusy=false;renderQuick();renderPrivacy();if(currentPanel==='tvsettings'&&privacyData)loadPrivacy();});
+ return runUiOperation('settings',off?'Disable HbbTV':'Enable HbbTV','HbbTV',null,function(mark){return api('/hbbtv',{off:off,expected:expected}).then(function(d){if(d.off!==off||!Number.isInteger(d.value))throw Error('HbbTV state not confirmed');hbbtvData=d;var message=(off?t('HbbTV off.'):t('HbbTV on.'))+' '+(d.changed===false?t('Already in the requested state.')+' ':'')+(off?t('Menu value {from} → {to} read back; the app and its service are stopped. Check the red button on the TV.',{from:expected,to:d.value}):t('Menu value {from} → {to} read back; the service and the app were started. Check the red button on the TV.',{from:expected,to:d.value}));mark(message,'Checked on the TV');return {resultLabel:'Checked on the TV',message:message}}).catch(function(e){return api('/hbbtv').then(function(d){if(Number.isInteger(d.value))hbbtvData=d}).catch(function(){}).then(function(){throw e})})}).finally(function(){settingBusy=false;renderQuick();renderPrivacy();if(currentPanel==='tvsettings'&&privacyData)loadPrivacy();});
 }
 var winsBusy=false;
 function winMessage(id,on,d){
- if(d.changed===false)return winCopy[id].title+': already in the requested state.';
- if(id==='firmware')return on?(d.guard===false?'Updates blocked: the update services are stopped and kept from starting, but the guard against Samsung’s update mode did not start; it is tried again at the next restart.':'Updates blocked: firmware, app and system updates are stopped, Samsung’s update mode is kept off, and they stay off after every restart.')+(d.dns==='saved'?' The update servers are in the DNS list; turn on Enable DNS blocking to block them.':d.dns==='failed'?' The update servers could not be added to the DNS list.':''):('Updates allowed again'+(d.value!=null?'; Auto update is '+(d.value?'on':'off')+' in the TV menu':'')+'.');
- if(id==='keyguides')return 'Remote key guides '+(on?'hidden: they count as seen now and after every restart.':'back: Samsung shows them again.');
- if(id==='tvstoreboot')return on?'TV-Store\u2019s service starts with the TV from the next restart'+(d.wrote?': the flag was off and is on now.':': the flag was on already.'):'Keep TV-Store running with the TV is off'+(d.wrote?': the flag is back the way the firmware had it.':'.');
- if(id==='airplay')return 'AirPlay '+(on?'disabled: the receiver stays off after a restart.':'back on: the receiver has restarted.');
- if(id==='multiscreen')return 'Multi View autostart '+(on?'disabled: Multi View is stopped':'back on')+' (read back). '+(on?'Multi View still opens on demand.':'It loads again at the next restart.');
- return 'Ambient autostart '+(on?'disabled: the app is stopped and will be stopped after each restart':'back on: Ambient has started')+'.';
+ if(d.changed===false)return t('{name}: already in the requested state.',{name:t(winCopy[id].title)});
+ if(id==='firmware')return on?(d.guard===false?t('Updates blocked: the update services are stopped and kept from starting, but the guard against Samsung’s update mode did not start; it is tried again at the next restart.'):t('Updates blocked: firmware, app and system updates are stopped, Samsung’s update mode is kept off, and they stay off after every restart.'))+(d.dns==='saved'?' '+t('The update servers are in the DNS list; turn on Enable DNS blocking to block them.'):d.dns==='failed'?' '+t('The update servers could not be added to the DNS list.'):''):(d.value!=null?(d.value?t('Updates allowed again; Auto update is on in the TV menu.'):t('Updates allowed again; Auto update is off in the TV menu.')):t('Updates allowed again.'));
+ if(id==='keyguides')return on?t('Remote key guides hidden: they count as seen now and after every restart.'):t('Remote key guides back: Samsung shows them again.');
+ if(id==='tvstoreboot')return on?(d.wrote?t('TV-Store’s service starts with the TV from the next restart: the flag was off and is on now.'):t('TV-Store’s service starts with the TV from the next restart: the flag was on already.')):(d.wrote?t('Keep TV-Store running with the TV is off: the flag is back the way the firmware had it.'):t('Keep TV-Store running with the TV is off.'));
+ if(id==='airplay')return on?t('AirPlay disabled: the receiver stays off after a restart.'):t('AirPlay back on: the receiver has restarted.');
+ if(id==='multiscreen')return on?t('Multi View autostart disabled: Multi View is stopped (read back). Multi View still opens on demand.'):t('Multi View autostart back on (read back). It loads again at the next restart.');
+ return on?t('Ambient autostart disabled: the app is stopped and will be stopped after each restart.'):t('Ambient autostart back on: Ambient has started.');
 }
 function setWin(id,on){
  if(quickBusy||winsBusy||!winCopy[id])return;winsBusy=true;renderQuick();
  // Success is said only when the TV reports the state asked for; a partial or unknown state is a warning. A change that fails reads the switches again.
  // The viewing-data switch also adds or removes a host in the saved DNS list: that list is read again too.
  var want=on?'on':'off',read=false;
- return runUiOperation('wins',(on?'':'Undo · ')+winCopy[id].title,'Quick settings',null,function(mark){return api('/wins',{id:id,on:on}).then(function(d){
+ return runUiOperation('wins',(on?'':t('Undo')+' · ')+t(winCopy[id].title),'Quick settings',null,function(mark){return api('/wins',{id:id,on:on}).then(function(d){
   if(!d.status||d.status===want)mark(winMessage(id,on,d),'Checked on the TV');
   return api('/wins').then(function(w){winsSeq++;quickData.wins=w;quickData.markers=w.markers||null;quickReadAt.wins=Date.now();read=true;
    var now=w.wins&&w.wins[id]||{},st=d.status||now.status;
    if(!st||st===want)return {resultLabel:'Checked on the TV',message:winMessage(id,on,d)};
-   return {state:'warning',resultLabel:st==='partial'?'Partly done':'Not confirmed',message:winCopy[id].title+': '+(st==='partial'?'partly done · '+winPartial(id,now.status?now:d):st==='unknown'?'the state could not be read back':'the TV did not keep the change')+'.'};
+   return {state:'warning',resultLabel:st==='partial'?'Partly done':'Not confirmed',message:t(winCopy[id].title)+': '+(st==='partial'?t('partly done')+' · '+winPartial(id,now.status?now:d):st==='unknown'?t('the state could not be read back'):t('the TV did not keep the change'))+'.'};
   });
  })}).finally(function(){winsBusy=false;renderQuick();if(!read)loadWins();if(id==='telemetry'){delete quickReadAt.dns;loadQuickDns();}});
 }
 function setDns(on){
  if(!quickData.dns||uiOperationBusy.dns)return;
  // The saved list can change behind the page (the viewing-data switch adds a host to it): send the list the TV holds now.
- return runUiOperation('dns',on?'Turn on DNS blocking':'Turn off DNS blocking','TV hosts',null,function(mark){return api('/dns').then(function(now){if(!Array.isArray(now.domains)||!Array.isArray(now.resolvers))throw Error('Filter state unreadable');quickData.dns=now;quickReadAt.dns=Date.now();return api('/dns',{action:'apply',enabled:on,domains:now.domains})}).then(function(r){if(r.enabled!==on||on&&!r.applied){if(Array.isArray(r.domains)&&Array.isArray(r.resolvers))dnsState(r);throw Error('Filter state not confirmed');}dnsState(r);var message='DNS blocking '+(on?'on · '+r.domains.length+' domains applied on the TV.':'off.');mark(message,'Checked on the TV');return {resultLabel:'Checked on the TV',message:message}})}).finally(function(){if(quickData.dns)dnsState(quickData.dns);else renderQuick();});
+ return runUiOperation('dns',on?'Turn on DNS blocking':'Turn off DNS blocking','TV hosts',null,function(mark){return api('/dns').then(function(now){if(!Array.isArray(now.domains)||!Array.isArray(now.resolvers))throw Error('Filter state unreadable');quickData.dns=now;quickReadAt.dns=Date.now();return api('/dns',{action:'apply',enabled:on,domains:now.domains})}).then(function(r){if(r.enabled!==on||on&&!r.applied){if(Array.isArray(r.domains)&&Array.isArray(r.resolvers))dnsState(r);throw Error('Filter state not confirmed');}dnsState(r);var message=on?t('DNS blocking on · {n} domains applied on the TV.',{n:r.domains.length}):t('DNS blocking off.');mark(message,'Checked on the TV');return {resultLabel:'Checked on the TV',message:message}})}).finally(function(){if(quickData.dns)dnsState(quickData.dns);else renderQuick();});
 }
 function clearLeftovers(){
  if(quickBusy||winsBusy)return;
@@ -2243,7 +3114,7 @@ function clearLeftovers(){
  return runUiOperation('leftovers','Clear leftovers','TV storage',null,function(mark){return api('/leftovers',{action:'clear'}).then(function(d){
   var n=d.deleted.length+d.extrasDeleted.length,bad=d.failed.length+d.extrasFailed.length;
   var message=n?n+' item'+(n===1?'':'s')+' deleted, '+fileSize(d.freedBytes)+' freed.':'Nothing to delete.';
-  if(bad)message+=' '+bad+' could not be deleted.';
+  if(bad)message+=' '+t('{n} could not be deleted.',{n:bad});
   if(d.appsUnreadable)message+=' Skipped app caches and Prime Video pictures. Could not read running apps.';
   if(d.storageBefore&&d.storageAfter)message+=t(' Free storage: {before} → {after}.',{before:memory(d.storageBefore.availableBytes),after:memory(d.storageAfter.availableBytes)});
   mark(message,'Checked on the TV');quickData.leftovers=d;
@@ -2320,7 +3191,7 @@ function renderUninstall(){
    var size=uninstallSize(it.size),busy=v.busy===it.id,lock=!!v.busy||quickBusy||winsBusy||keepBusy||!!uiOperationBusy.restore;
    var err=r&&!r.ok&&r.id===it.id?'<p class="row-error" role="status">'+esc(r.error)+(r.part?' '+esc(r.part):'')+'</p>':'';
    var control=busy?'<span class="uninstall-busy" role="status">'+t('Uninstalling…')+'</span>':'<button type="button" data-uninstall-ask="'+esc(it.id)+'"'+(lock?' disabled':'')+'>'+t('Uninstall')+'</button>';
-   var confirm=v.confirm===it.id&&!busy?'<div class="inline-confirm" role="group" aria-label="Confirm uninstalling '+esc(it.label)+'"><p><strong>Uninstall '+esc(it.label)+'?</strong> It is deleted from the TV'+(size?', freeing '+size:'')+'. To have it again, install it from Samsung’s Apps.</p><div class="row"><button type="button" data-uninstall-cancel>'+t('Cancel')+'</button><button type="button" class="primary" data-uninstall-confirm="'+esc(it.id)+'">Uninstall '+esc(it.label)+'</button></div></div>':'';
+   var confirm=v.confirm===it.id&&!busy?'<div class="inline-confirm" role="group" aria-label="'+t('Confirm uninstalling {name}',{name:esc(it.label)})+'"><p><strong>'+t('Uninstall {name}?',{name:esc(it.label)})+'</strong> '+(size?t('It is deleted from the TV, freeing {size}. To have it again, install it from Samsung’s Apps.',{size:size}):t('It is deleted from the TV. To have it again, install it from Samsung’s Apps.'))+'</p><div class="row"><button type="button" data-uninstall-cancel>'+t('Cancel')+'</button><button type="button" class="primary" data-uninstall-confirm="'+esc(it.id)+'">'+t('Uninstall {name}',{name:esc(it.label)})+'</button></div></div>':'';
    return '<div class="quick-item" data-quick-item="uninstall-'+esc(it.id)+'"><div class="uninstall-app">'+icon({name:it.label,appId:it.appId,iconPath:!!it.appId,show:true})+'<div><h3>'+esc(it.label)+(size?' <small>'+size+'</small>':'')+'</h3>'+(it.disabled?'<div class="quick-state"><span class="chip">'+t('Disabled')+'</span></div>':'')+(it.note?'<p>'+esc(it.note)+'</p>':'')+err+'</div></div>'+control+confirm+'</div>';
   }).join('')+'</div>';
  }
@@ -2337,7 +3208,7 @@ function uninstallApp(id){
   return fetch('/quick/uninstall',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:id}),signal:ac?ac.signal:undefined}).then(function(res){return res.json().then(function(d){return {ok:res.ok,d:d||{}}})}).then(function(x){
    var d=x.d;if(Array.isArray(d.items)){answered=true;uninstallView.items=d.items;}
    if(x.ok&&d.ok){var m=label+' uninstalled.';uninstallView.result={id:id,label:label,ok:true};mark(m,t('Uninstalled'));return {resultLabel:t('Uninstalled'),message:m}}
-   var n=Array.isArray(d.removed)?d.removed.length:0,part=n?'Part of it was removed ('+n+' of '+total+').':'',error=d.error||t('The uninstall failed.');
+   var n=Array.isArray(d.removed)?d.removed.length:0,part=n?t('Part of it was removed ({n} of {total}).',{n:n,total:total}):'',error=d.error||t('The uninstall failed.');
    uninstallView.result={id:id,label:label,ok:false,error:error,part:part};
    return {state:'warning',resultLabel:t(n?'Partly uninstalled':'Not uninstalled'),message:error+(part?' '+part:'')};
   },function(e){
@@ -2361,13 +3232,13 @@ function renderRestore(){
   var open=p.items.filter(function(i){return i.state!=='clean'}),clean=p.items.filter(function(i){return i.state==='clean'});
   if(open.length)html+='<ul class="member-list">'+open.map(function(i){return '<li><span><strong>'+esc(i.label)+(i.count?' · '+i.count:'')+'</strong><br><span class="muted">'+esc(i.state==='unknown'?(i.error||'Unavailable'):i.detail)+'</span></span>'+restoreChip(i.state)+'</li>'}).join('')+'</ul>';
   else html+='<p class="section-note">'+t('No recorded changes are left to put back.')+'</p>';
-  if(clean.length)html+='<details><summary>'+clean.length+' item'+(clean.length===1?'':'s')+' already as before</summary><ul class="member-list">'+clean.map(function(i){return '<li><span>'+esc(i.label)+'</span>'+restoreChip('clean')+'</li>'}).join('')+'</ul></details>';
+  if(clean.length)html+='<details><summary>'+(clean.length===1?t('1 item already as before'):t('{n} items already as before',{n:clean.length}))+'</summary><ul class="member-list">'+clean.map(function(i){return '<li><span>'+esc(i.label)+'</span>'+restoreChip('clean')+'</li>'}).join('')+'</ul></details>';
   html+='<details><summary>'+t('What Vetro cannot put back')+'</summary><ul class="member-list">'+p.notes.map(function(n){return '<li><span>'+esc(n)+'</span></li>'}).join('')+'</ul></details>';
  }
  var r=v.result;
  if(r)html+='<h4>'+t('Last restore')+'</h4><ul class="member-list">'+r.steps.filter(function(s){return s.status!=='skipped'}).map(function(s){return '<li><span><strong>'+esc(s.label)+'</strong><br><span class="muted">'+esc(s.message)+'</span></span>'+chip(t(s.status==='done'?'Done':s.status==='manual'?'Do this yourself':'Failed'),s.status==='done'?'on':'partial')+'</li>'}).join('')+'</ul>'+(r.complete?'':'<p class="section-note">'+t('Some steps failed. Review what remains before retrying.')+'</p>');
  var pending=p?p.pending:0;
- if(v.confirm&&pending)html+='<div class="inline-confirm" role="group" aria-label="'+t('Confirm restore')+'"><p><strong>Restore '+pending+' item'+(pending===1?'':'s')+'?</strong> Restores Samsung Home, restarts services Vetro stopped and ends DNS blocking. Vetro keeps running and keeps your settings. It checks each step and continues if one fails.</p><div class="row"><button class="primary" data-restore-confirm>'+t('Restore everything')+'</button><button data-restore-cancel>'+t('Cancel')+'</button></div></div>';
+ if(v.confirm&&pending)html+='<div class="inline-confirm" role="group" aria-label="'+t('Confirm restore')+'"><p><strong>'+(pending===1?t('Restore 1 item?'):t('Restore {n} items?',{n:pending}))+'</strong> '+t('Restores Samsung Home, restarts services Vetro stopped and ends DNS blocking. Vetro keeps running and keeps your settings. It checks each step and continues if one fails.')+'</p><div class="row"><button class="primary" data-restore-confirm>'+t('Restore everything')+'</button><button data-restore-cancel>'+t('Cancel')+'</button></div></div>';
  else html+='<div class="quick-actions"><button data-restore-review '+(busy?'disabled':'')+'>'+t(p?'Review again':'Review what will change')+'</button>'+(pending?'<button class="primary" data-restore-ask '+(busy?'disabled':'')+'>'+t('Restore everything…')+'</button>':'')+'</div>';
  paint($('quickRestore'),html);
  renderRemove();
@@ -2383,8 +3254,8 @@ function renderRemove(){
   +t('<li><strong>Or with Apps2Samsung.</strong> If the TV menu lacks Delete, use Apps2Samsung on desktop or Android.</li>')
   +t('<li><strong>Developer Mode.</strong> If you turned it on only for Vetro, switch it off, or change <em>Host PC IP</em> back, in the same Apps screen.</li>')
   +t('<li><strong>Home Assistant.</strong> If you used Home Assistant, delete the TV device there to remove its sensors and controls.</li>')+'</ol></details>';
- if(v.erased)html+='<p class="section-note">Vetro’s saved data was removed'+(v.erased.left?' (a few items could not be deleted)':'')+'. Vetro keeps running until you remove the app; browsers stay paired until it restarts.</p>';
- else if(v.eraseConfirm&&ready)html+='<div class="inline-confirm" role="group" aria-label="'+t('Confirm removing the data')+'"><p><strong>Delete Vetro’s saved data on the TV?</strong> Deletes restore values, settings, rules, Shards and pairings for good. The launcher is off and recorded changes are restored.'+(unread.length?' <strong>Could not be checked: '+esc(unread.join(', '))+'.</strong> If Vetro changed them, the values needed to restore them will be lost.':'')+'</p><div class="row"><button class="primary" data-erase-confirm>'+t('Delete the data')+'</button><button data-erase-cancel>'+t('Cancel')+'</button></div></div>';
+ if(v.erased)html+='<p class="section-note">'+(v.erased.left?t('Vetro’s saved data was removed (a few items could not be deleted). Vetro keeps running until you remove the app; browsers stay paired until it restarts.'):t('Vetro’s saved data was removed. Vetro keeps running until you remove the app; browsers stay paired until it restarts.'))+'</p>';
+ else if(v.eraseConfirm&&ready)html+='<div class="inline-confirm" role="group" aria-label="'+t('Confirm removing the data')+'"><p><strong>'+t('Delete Vetro’s saved data on the TV?')+'</strong> '+t('Deletes restore values, settings, rules, Shards and pairings for good. The launcher is off and recorded changes are restored.')+(unread.length?' <strong>'+t('Could not be checked: {names}.',{names:esc(unread.join(', '))})+'</strong> '+t('If Vetro changed them, the values needed to restore them will be lost.'):'')+'</p><div class="row"><button class="primary" data-erase-confirm>'+t('Delete the data')+'</button><button data-erase-cancel>'+t('Cancel')+'</button></div></div>';
  else html+='<div class="quick-actions"><button data-erase-ask '+(ready&&!busy?'':'disabled')+'>'+t('Remove Vetro’s saved data…')+'</button></div>'+(ready?'':'<p class="section-note">'+t('Available after restore. You can delete the app from the TV at any time.')+'</p>');
  replaceControls($('quickRemove'),html,['id','data-erase-ask','data-erase-cancel','data-erase-confirm']);
 }
@@ -2425,13 +3296,13 @@ function renderBackup(){
  if(p){
   html+='<h4>'+esc(v.name||t('Settings file'))+(p.appVersion?' · Vetro '+esc(p.appVersion):'')+(p.savedAt?' · '+esc(p.savedAt.slice(0,10)):'')+'</h4>';
   if(n)html+='<ul class="member-list">'+p.steps.map(function(s){return '<li><span><strong>'+esc(s.label)+'</strong><br><span class="muted">'+esc(t(BACKUP_LABELS[s.section]||s.section))+'</span></span>'+chip(t(s.confirm?'Switches apps off':'Will change'),'partial')+'</li>'}).join('')+'</ul>';
-  else html+='<p class="section-note">Nothing to change: this TV already has these settings'+(p.blocked.length||p.skipped.length?', apart from what is listed below':'')+'.</p>';
+  else html+='<p class="section-note">'+(p.blocked.length||p.skipped.length?t('Nothing to change: this TV already has these settings, apart from what is listed below.'):t('Nothing to change: this TV already has these settings.'))+'</p>';
   var other=p.blocked.map(function(b){return [b,t('Needs root')]}).concat(p.skipped.map(function(b){return [b,t('Not loaded')]}));
-  if(other.length)html+='<details'+(n?'':' open')+'><summary>'+other.length+' item'+(other.length===1?'':'s')+' not loaded</summary><ul class="member-list">'+other.map(function(o){return '<li><span><strong>'+esc(o[0].label)+'</strong><br><span class="muted">'+esc(o[0].reason)+'</span></span>'+chip(o[1],'partial')+'</li>'}).join('')+'</ul></details>';
-  if(p.dropped.length)html+='<p class="section-note">Not readable in the file: '+esc(backupNames(p.dropped))+'.</p>';
-  if(p.notRead.length)html+='<p class="section-note">Not in the file (the TV it came from could not read them): '+esc(backupNames(p.notRead))+'.</p>';
+  if(other.length)html+='<details'+(n?'':' open')+'><summary>'+(other.length===1?t('1 item not loaded'):t('{n} items not loaded',{n:other.length}))+'</summary><ul class="member-list">'+other.map(function(o){return '<li><span><strong>'+esc(o[0].label)+'</strong><br><span class="muted">'+esc(o[0].reason)+'</span></span>'+chip(o[1],'partial')+'</li>'}).join('')+'</ul></details>';
+  if(p.dropped.length)html+='<p class="section-note">'+t('Not readable in the file: {names}.',{names:esc(backupNames(p.dropped))})+'</p>';
+  if(p.notRead.length)html+='<p class="section-note">'+t('Not in the file (the TV it came from could not read them): {names}.',{names:esc(backupNames(p.notRead))})+'</p>';
   var off=p.steps.filter(function(s){return s.confirm}).length;
-  if(v.confirm&&n)html+='<div class="inline-confirm" role="group" aria-label="'+t('Confirm loading the settings')+'"><p><strong>Apply '+n+' change'+(n===1?'':'s')+'?</strong> Vetro makes them one at a time and continues if one fails.'+(off?' <strong>This switches off '+off+' Quick settings group'+(off===1?'':'s')+' on this TV.</strong>':'')+'</p><div class="row"><button class="primary" data-backup-confirm>'+t('Apply')+'</button><button data-backup-cancel>'+t('Cancel')+'</button></div></div>';
+  if(v.confirm&&n)html+='<div class="inline-confirm" role="group" aria-label="'+t('Confirm loading the settings')+'"><p><strong>'+(n===1?t('Apply 1 change?'):t('Apply {n} changes?',{n:n}))+'</strong> '+t('Vetro makes them one at a time and continues if one fails.')+(off?' <strong>'+(off===1?t('This switches off 1 Quick settings group on this TV.'):t('This switches off {n} Quick settings groups on this TV.',{n:off}))+'</strong>':'')+'</p><div class="row"><button class="primary" data-backup-confirm>'+t('Apply')+'</button><button data-backup-cancel>'+t('Cancel')+'</button></div></div>';
   else if(n)html+='<div class="quick-actions"><button class="primary" data-backup-ask '+(busy?'disabled':'')+'>Apply '+n+' change'+(n===1?'':'s')+'…</button></div>';
  }
  var r=v.result;
@@ -2445,15 +3316,15 @@ function saveBackup(){
   var url=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)+'\\n'],{type:'application/json'})),a=document.createElement('a');
   a.href=url;a.download='vetro-settings-'+String(d.savedAt||'').slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},60000);
   var missing=Object.keys(d.notRead||{}),root=missing.filter(function(k){return d.notRead[k]==='needs-root'});
-  backupView.note='Settings saved.'+(missing.length?' Not in the file: '+backupNames(missing)+(root.length===missing.length?' (they need Root access).':'.'):'')+' Nothing was uploaded.';
- }).catch(function(e){backupView.note='';backupView.error='Not saved: '+e.message}).finally(function(){backupView.busy=false;renderBackup()});
+  backupView.note=t('Settings saved.')+(missing.length?' '+(root.length===missing.length?t('Not in the file: {names} (they need Root access).',{names:backupNames(missing)}):t('Not in the file: {names}.',{names:backupNames(missing)})):'')+' '+t('Nothing was uploaded.');
+ }).catch(function(e){backupView.note='';backupView.error=t('Not saved: {error}',{error:e.message})}).finally(function(){backupView.busy=false;renderBackup()});
 }
 function loadBackupFile(f){
  if(backupView.busy)return;backupView.plan=null;backupView.result=null;backupView.confirm=false;backupView.note='';backupView.error=null;backupView.name=f.name||'';
- if(f.size>262144){backupView.error=f.name+' is larger than 256 KB, so it is not a Vetro settings file.';return renderBackup()}
+ if(f.size>262144){backupView.error=t('{file} is larger than 256 KB, so it is not a Vetro settings file.',{file:f.name});return renderBackup()}
  var rd=new FileReader();
- rd.onerror=function(){backupView.error='Could not read '+f.name+'.';renderBackup()};
- rd.onload=function(){var file;try{file=JSON.parse(String(rd.result))}catch(x){backupView.error=f.name+' is not a Vetro settings file.';return renderBackup()}
+ rd.onerror=function(){backupView.error=t('Could not read {file}.',{file:f.name});renderBackup()};
+ rd.onload=function(){var file;try{file=JSON.parse(String(rd.result))}catch(x){backupView.error=t('{file} is not a Vetro settings file.',{file:f.name});return renderBackup()}
   backupView.busy=true;backupView.note=t('Comparing the file with this TV…');renderBackup();
   api('/settings-file/plan',{file:file}).then(function(p){if(!p||!Array.isArray(p.steps))throw Error(t('Unexpected answer from the TV.'));backupView.plan=p;backupView.note=''})
    .catch(function(e){backupView.note='';backupView.error=e.message}).finally(function(){backupView.busy=false;renderBackup()});
@@ -2466,7 +3337,7 @@ function runBackup(){
  backupView.confirm=false;backupView.busy=true;backupView.result=[];renderBackup();
  return runUiOperation('backup','Import settings file','TV',null,function(mark){
   return p.steps.reduce(function(chain,s){return chain.then(function(){
-   return api(s.path,s.body).then(function(d){if(d&&d.plugin&&d.plugin.state==='failed')throw Error('It could not start: '+d.plugin.lastError);backupView.result.push({label:s.label,ok:true,message:'Done.'})},function(e){backupView.result.push({label:s.label,ok:false,message:e.message})}).then(renderBackup);
+   return api(s.path,s.body).then(function(d){if(d&&d.plugin&&d.plugin.state==='failed')throw Error(t('It could not start: {error}',{error:d.plugin.lastError}));backupView.result.push({label:s.label,ok:true,message:t('Done.')})},function(e){backupView.result.push({label:s.label,ok:false,message:e.message})}).then(renderBackup);
   })},Promise.resolve()).then(function(){
    var bad=backupView.result.filter(function(s){return !s.ok}).length,done=backupView.result.length-bad;
    var message=done+' change'+(done===1?'':'s')+' made'+(bad?', '+bad+' failed':'')+'.';
@@ -3040,7 +3911,7 @@ function showreel(id,slides,label){
  var st=showState[id]||(showState[id]={i:0,paused:false,at:Date.now()});if(st.i>=slides.length)st.i=0;
  return '<div class="tshow" data-show="'+id+'" data-count="'+slides.length+'" role="group" aria-roledescription="slideshow" aria-label="'+esc(label)+'"><div class="tshow-stage">'+slides.map(function(sl,i){
   return '<figure class="tuner-shot tshow-slide'+(i===st.i?' is-on':'')+'" data-ms="'+(sl.ms||6000)+'"'+(i===st.i?'':' aria-hidden="true"')+'>'+sl.svg+'<figcaption><strong>'+esc(sl.title)+'</strong>'+(sl.keys?'<span class="tuner-opens">'+sl.keys+'</span>':'')+(sl.text?'<span>'+esc(sl.text)+'</span>':'')+'</figcaption></figure>'}).join('')+
-  '</div><div class="tshow-bar"><button type="button" class="tshow-pause" data-show-pause aria-pressed="'+(st.paused?'true':'false')+'" aria-label="'+(st.paused?'Play':'Pause')+' the slideshow">'+(st.paused?'<svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg>':'<svg viewBox="0 0 16 16"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/></svg>')+'</button>'+
+  '</div><div class="tshow-bar"><button type="button" class="tshow-pause" data-show-pause aria-pressed="'+(st.paused?'true':'false')+'" aria-label="'+(st.paused?t('Play the slideshow'):t('Pause the slideshow'))+'">'+(st.paused?'<svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg>':'<svg viewBox="0 0 16 16"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/></svg>')+'</button>'+
   slides.map(function(sl,i){return '<button type="button" class="tshow-dot" data-show-go="'+i+'" aria-label="'+esc(sl.title)+'" aria-current="'+(i===st.i?'true':'false')+'"></button>'}).join('')+'</div></div>';
 }
 function showGo(box,i){
@@ -3241,7 +4112,7 @@ function showPluginTab(id,quiet){
  $('pluginFrame').src='about:blank';
  // The page gets its own session in its URL: a sandboxed frame cannot send the dashboard's sign-in cookie.
  var id2=pluginView;
- api('/plugins/'+encodeURIComponent(id2)+'/session',{}).then(function(d){if(pluginView===id2)$('pluginFrame').src=d.path}).catch(function(e){if(pluginView===id2)$('pageSubtitle').textContent=p.name+' · could not open: '+e.message});
+ api('/plugins/'+encodeURIComponent(id2)+'/session',{}).then(function(d){if(pluginView===id2)$('pluginFrame').src=d.path}).catch(function(e){if(pluginView===id2)$('pageSubtitle').textContent=t('{name} · could not open: {error}',{name:p.name,error:e.message})});
  if(!quiet)renderPluginTabs();
 }
 // Arrow keys, Home and End move between tabs of any tablist (activation follows focus).
@@ -3256,26 +4127,26 @@ function pluginUpdate(p){var e=((registryData||{}).plugins||[]).filter(function(
 function permName(x){return x==='exec'?'run commands as root':x}
 function interceptList(list){return Array.isArray(list)?list.filter(function(a){return a&&typeof a.appId==='string'&&typeof a.label==='string'}):[]}
 function interceptKey(list){return JSON.stringify(interceptList(list).map(function(a){return [a.appId,a.label]}))}
-function interceptChips(list,conflicts){return interceptList(list).map(function(a){return (conflicts||[]).indexOf(a.appId)>=0?chip('Conflict · '+a.label+' tile','warn'):chip('Intercepts the '+a.label+' app')}).join('')}
-function interceptNote(list,conflicts){var l=interceptList(list);if(!l.length)return '';var names=l.map(function(a){return a.label+' ('+a.appId+')'}).join(', ');return '<p class="section-note">'+((conflicts||[]).length?'Two Shards claim this app. Its tile opens the app as usual. Turn one Shard off.':'While it is on, the launcher tile of '+esc(names)+' opens this Shard. If the Shard fails, the tile opens the app.')+'</p>'}
-function cardWords(cc){return cc&&typeof cc.label==='string'?' It adds a card to the Control center (“'+cc.label+'”).':''}
+function interceptChips(list,conflicts){return interceptList(list).map(function(a){return (conflicts||[]).indexOf(a.appId)>=0?chip(t('Conflict · {app} tile',{app:a.label}),'warn'):chip(t('Intercepts the {app} app',{app:a.label}))}).join('')}
+function interceptNote(list,conflicts){var l=interceptList(list);if(!l.length)return '';var names=l.map(function(a){return a.label+' ('+a.appId+')'}).join(', ');return '<p class="section-note">'+((conflicts||[]).length?'Two Shards claim this app. Its tile opens the app as usual. Turn one Shard off.':t('While it is on, the launcher tile of {apps} opens this Shard. If the Shard fails, the tile opens the app.',{apps:esc(names)}))+'</p>'}
+function cardWords(cc){return cc&&typeof cc.label==='string'?' '+t('It adds a card to the Control center (“{card}”).',{card:cc.label}):''}
 function cardKey(cc){return cc&&typeof cc.label==='string'?cc.label:''}
-function cardNote(cc){if(!cc||typeof cc.label!=='string')return '';return '<p class="section-note">Adds a Control center card (“'+esc(cc.label)+'”). Enable it in Vetro UI → Launcher → Control center.</p>'+(cc.error?'<p class="row-error">Control center card: '+esc(cc.error)+'</p>':'')}
-function interceptWords(list){var l=interceptList(list);return l.length?' It intercepts the launcher tile of '+l.map(function(a){return a.label+' ('+a.appId+')'}).join(', ')+' while it is on.':''}
+function cardNote(cc){if(!cc||typeof cc.label!=='string')return '';return '<p class="section-note">'+t('Adds a Control center card (“{card}”). Enable it in Vetro UI → Launcher → Control center.',{card:esc(cc.label)})+'</p>'+(cc.error?'<p class="row-error">'+t('Control center card: {error}',{error:esc(cc.error)})+'</p>':'')}
+function interceptWords(list){var l=interceptList(list);return l.length?' '+t('It intercepts the launcher tile of {apps} while it is on.',{apps:l.map(function(a){return a.label+' ('+a.appId+')'}).join(', ')}):''}
 function trustName(t){return t==='registry'?'From the catalog, signed':t==='file'?'From a file, not signed':'Copied in by hand, not signed'}
 function pluginChip(p){return chip(p.state==='invalid'?'Invalid':p.state==='failed'?'Failed':p.state==='suspended'?'Paused':p.state==='running'?'Running':'Off',p.state==='running'?'on':p.state==='failed'||p.state==='invalid'?'warn':'')}
 // One muted line under a Shard: who wrote it, what it says it needs, and anything else short.
-function shardMeta(author,perms,more){var m=[];if(author)m.push('By '+author);m.push(perms&&perms.length?'Needs: '+perms.map(permName).join(', '):'No special permission');return '<p>'+esc(m.concat(more||[]).join(' · '))+'</p>'}
+function shardMeta(author,perms,more){var m=[];if(author)m.push(t('By {author}',{author:author}));m.push(perms&&perms.length?t('Needs: {permissions}',{permissions:perms.map(permName).join(', ')}):t('No special permission'));return '<p>'+esc(m.concat(more||[]).join(' · '))+'</p>'}
 // The result of an install or a refused file, next to the control that started it: muted when it went well, amber when it needs a look.
 function pluginNoteMarkup(at){if(!pluginNote||pluginNoteAt!==at)return '';return pluginNote===pluginNoteOk?'<p class="section-note" role="status">'+esc(pluginNote)+'</p>':'<div class="alert-row" role="status"><p>'+esc(pluginNote)+'</p></div>'}
 function renderPlugins(){
  var box=$('pluginsBody');if(!box)return;var d=pluginData;
- if(!d){box.innerHTML=pluginError?'<div class="alert-row" role="alert"><p>Could not read the Shards: '+esc(pluginError)+'</p><button type="button" data-plugin-retry>Try again</button></div>':'<p class="notice">Reading…</p>';return}
- var stale=pluginError?'<div class="alert-row" role="status"><p>Could not refresh the Shards: '+esc(pluginError)+'. What you see may be out of date.</p><button type="button" data-plugin-retry>Try again</button></div>':'';
+ if(!d){box.innerHTML=pluginError?'<div class="alert-row" role="alert"><p>'+t('Could not read the Shards: {error}',{error:esc(pluginError)})+'</p><button type="button" data-plugin-retry>Try again</button></div>':'<p class="notice">Reading…</p>';return}
+ var stale=pluginError?'<div class="alert-row" role="status"><p>'+t('Could not refresh the Shards: {error}. What you see may be out of date.',{error:esc(pluginError)})+'</p><button type="button" data-plugin-retry>Try again</button></div>':'';
  var safe=d.safeMode?'<div class="alert-row" role="status"><p>Shards paused after Vetro stopped within a minute of starting twice in a row.</p><button type="button" class="primary" data-plugin-resume '+(pluginBusy?'disabled':'')+'>Resume Shards</button></div>':'';
  var rows=d.plugins.map(function(p){
   var sw=p.state==='invalid'?'':switchMarkup('data-plugin-switch="'+esc(p.id)+'"',p.enabled&&p.state!=='suspended'&&p.state!=='failed',pluginBusy||d.safeMode,p.name);
-  var err=p.state==='failed'&&p.lastError?'<p class="row-error">Switched off after repeated errors: '+esc(p.lastError)+'</p>':p.state==='invalid'?'<p class="row-error">Not loaded: '+esc(p.lastError)+'</p>':'';
+  var err=p.state==='failed'&&p.lastError?'<p class="row-error">'+t('Switched off after repeated errors: {error}',{error:esc(p.lastError)})+'</p>':p.state==='invalid'?'<p class="row-error">'+t('Not loaded: {error}',{error:esc(p.lastError)})+'</p>':'';
   var upd=pluginUpdate(p),acts=(upd?'<button type="button" class="text-button" data-registry-install="'+esc(p.id)+'" '+(pluginBusy?'disabled':'')+'>Update to '+esc(upd.version)+'</button>':'')+(p.state==='running'?'':'<button type="button" class="text-button" data-plugin-remove="'+esc(p.id)+'" '+(pluginBusy?'disabled':'')+'>Remove</button>');
   var conflict=(p.interceptConflicts||[]).length?interceptChips(p.intercepts,p.interceptConflicts):'';
   return '<div class="quick-item" data-quick-item="plugin-'+esc(p.id)+'"><div><h3>'+esc(p.name)+' <small>'+esc(p.version||'—')+'</small></h3>'+(p.description?'<p>'+esc(p.description)+'</p>':'')+'<div class="quick-state">'+pluginChip(p)+'<span class="chip">'+esc(trustName(p.trust))+'</span>'+conflict+'</div>'+shardMeta(p.author,p.permissions)+interceptNote(p.intercepts,p.interceptConflicts)+cardNote(p.controlCenter)+err+(acts?'<div class="shard-row-actions">'+acts+'</div>':'')+'</div>'+sw+'</div>';
@@ -3289,7 +4160,7 @@ function registryUrl(){return (pluginData||{}).registry||null}
 function loadRegistry(){
  var url=registryUrl();if(!url){registryError='No catalog is configured.';return renderPlugins()}
  registryLoading=true;renderPlugins();
- return fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw Error(r.status===404?'The catalog is not published yet.':'The catalog answered '+r.status);return r.json()}).then(function(d){
+ return fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw Error(r.status===404?t('The catalog is not published yet.'):t('The catalog answered {status}',{status:r.status}));return r.json()}).then(function(d){
   if(!d||d.format!=='vetro-plugin-index'||!Array.isArray(d.plugins))throw Error('The catalog has an unexpected format.');
   d.plugins=d.plugins.filter(function(e){return e&&typeof e.id==='string'&&typeof e.name==='string'&&typeof e.url==='string'});
   registryData=d;registryError=null;
@@ -3301,10 +4172,10 @@ function pluginAddPanel(d){
  if(registryLoading)body='<p class="notice">Loading the catalog…</p>';
  else if(registryError)body='<div class="alert-row" role="alert"><p>'+esc(registryError)+'</p><button type="button" data-registry-refresh>Try again</button></div>';
  else if(!registryData)body='<div class="quick-actions"><button type="button" data-registry-refresh>Load the catalog</button></div>';
- else body='<p class="section-note">Downloads are checked against the catalog’s '+(d.signed?'signature':'checksum')+'.</p>'+pluginNoteMarkup('catalog')+(registryData.plugins.length?'<div class="shard-list">'+registryData.plugins.map(function(e){
+ else body='<p class="section-note">'+(d.signed?t('Downloads are checked against the catalog’s signature.'):t('Downloads are checked against the catalog’s checksum.'))+'</p>'+pluginNoteMarkup('catalog')+(registryData.plugins.length?'<div class="shard-list">'+registryData.plugins.map(function(e){
    var have=installed[e.id],same=have&&!verNewer(e.version,have.version),verified=checksumOk(e),unsigned=!d.developer&&(!d.signed||!e.signature);
    var ctrl=same?chip('Installed'):!verified?chip('No checksum'):unsigned?chip('Not signed'):'<button type="button" data-registry-install="'+esc(e.id)+'"'+(pluginBusy?' disabled':'')+'>'+(have?'Update':'Install')+'</button>';
-   var more=(have&&!same?['You have '+have.version]:[]).concat(interceptList(e.intercepts).map(function(a){return 'Intercepts the '+a.label+' app'})).concat(e.controlCenter&&e.controlCenter.label?['Adds a card to the Control center']:[]);
+   var more=(have&&!same?[t('You have {version}',{version:have.version})]:[]).concat(interceptList(e.intercepts).map(function(a){return t('Intercepts the {app} app',{app:a.label})})).concat(e.controlCenter&&e.controlCenter.label?['Adds a card to the Control center']:[]);
    return '<div class="quick-item"><div><h3>'+esc(e.name)+' <small>'+esc(e.version)+'</small></h3>'+(e.description?'<p>'+esc(e.description)+'</p>':'')+shardMeta(e.author,e.permissions,more)+'</div><div class="shard-control">'+ctrl+'</div></div>';
   }).join('')+'</div>':'<p class="section-note">The catalog has no Shards yet.</p>');
  var catalog='<section class="panel" aria-labelledby="pluginCatalogTitle"><div class="shard-card-head"><h2 id="pluginCatalogTitle">Catalog</h2>'+(ready?'<button type="button" class="text-button" data-registry-refresh>Refresh</button>':'')+'</div>'+body+'</section>';
@@ -3317,12 +4188,12 @@ function installBundle(text,sha,label,opts){
  var enableUrl=opts.rerun?'/plugins/'+encodeURIComponent(opts.rerun)+'/enable':null;
  return runUiOperation('plugin-install',label,'Vetro Shards',null,function(mark){
   return (opts.rerun?api('/plugins/'+encodeURIComponent(opts.rerun)+'/disable',{}):Promise.resolve()).then(function(){
-   return fetch('/plugins/install',{method:'POST',credentials:'same-origin',headers:sigHeader,body:text}).then(function(r){return r.json().then(function(d){if(!r.ok||d.ok===false)throw Error(d.error||'Install failed');if(d.plugin&&d.plugin.state==='invalid')throw Error('Installed, but not valid: '+d.plugin.lastError);return d})});
+   return fetch('/plugins/install',{method:'POST',credentials:'same-origin',headers:sigHeader,body:text}).then(function(r){return r.json().then(function(d){if(!r.ok||d.ok===false)throw Error(d.error||t('Install failed'));if(d.plugin&&d.plugin.state==='invalid')throw Error(t('Installed, but not valid: {error}',{error:d.plugin.lastError}));return d})});
   }).then(function(d){
    var same=function(a,b){return JSON.stringify((a||[]).slice().sort())===JSON.stringify((b||[]).slice().sort())};
-   var msg=label+' done. SHA-256 '+d.sha256.slice(0,16)+'…';
+   var msg=t('{action} done. SHA-256 {hash}…',{action:label,hash:d.sha256.slice(0,16)});
    if(opts.rerun&&d.plugin&&same(d.plugin.permissions,opts.perms)&&d.plugin.state==='stopped')return api(enableUrl,{}).then(function(r){
-    if(r&&r.plugin&&r.plugin.state==='failed')msg+=' The new version could not start ('+r.plugin.lastError+'), so it is switched off.';
+    if(r&&r.plugin&&r.plugin.state==='failed')msg+=' '+t('The new version could not start ({error}), so it is switched off.',{error:r.plugin.lastError});
     else msg+=' It is running again.';
     pluginNote=msg;if(!/could not start/.test(msg))pluginNoteOk=msg;mark(msg,'Installed');return {resultLabel:'Installed',message:msg}});
    msg+=opts.rerun?' The update needs different permissions or failed to load. Review the Shard before turning it on.':' It is switched off.';
@@ -3336,21 +4207,21 @@ function installBundle(text,sha,label,opts){
 }
 function installFromRegistry(id){
  var e=((registryData||{}).plugins||[]).filter(function(x){return x.id===id})[0];if(!e||pluginBusy)return;
- if(!checksumOk(e)){pluginNote='The catalog gives no SHA-256 for '+e.name+', so it is not installed.';return renderPlugins()}
+ if(!checksumOk(e)){pluginNote=t('The catalog gives no SHA-256 for {name}, so it is not installed.',{name:e.name});return renderPlugins()}
  var url;try{var u=new URL(e.url,registryUrl());if(u.protocol!=='https:')throw Error('scheme');url=u.href}catch(x){pluginNote='The catalog entry has no valid https address.';return renderPlugins()}
  var have=((pluginData||{}).plugins||[]).filter(function(q){return q.id===id})[0],upd=!!have;
- var perms=(e.permissions&&e.permissions.length?' It asks for: '+e.permissions.join(', ')+'.':'')+interceptWords(e.intercepts)+cardWords(e.controlCenter);
- if(!confirmPlugin((upd?'Update ':'Install ')+e.name+' '+e.version+(e.author?' by '+e.author:'')+'.'+perms))return;
+ var perms=(e.permissions&&e.permissions.length?' '+t('It asks for: {permissions}.',{permissions:e.permissions.join(', ')}):'')+interceptWords(e.intercepts)+cardWords(e.controlCenter);
+ if(!confirmPlugin((upd?t('Update {name}',{name:e.name}):t('Install {name}',{name:e.name}))+' '+e.version+(e.author?' by '+e.author:'')+'.'+perms))return;
  pluginBusy=true;renderPlugins();
- return fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('Download answered '+r.status);return r.text()}).then(function(text){pluginBusy=false;var m;try{m=JSON.parse(text).manifest||{}}catch(x){m={}}if(m.id!==e.id||m.version!==e.version){pluginNote='The downloaded file is '+(m.id||'?')+' '+(m.version||'?')+', not '+e.id+' '+e.version+' as the catalog says. Not installed.';return renderPlugins()}if(interceptKey(m.intercepts)!==interceptKey(e.intercepts)){pluginNote='The downloaded file intercepts different apps than the catalog says. Not installed.';return renderPlugins()}if(cardKey(m.controlCenter)!==cardKey(e.controlCenter)){pluginNote='The downloaded file differs from the catalog on the Control center card. Not installed.';return renderPlugins()}return installBundle(text,e.sha256,(upd?'Update ':'Install ')+e.name,{rerun:have&&have.state==='running'?id:null,perms:have&&have.permissions,signature:e.signature||null})}).catch(function(err){pluginBusy=false;pluginNote='Download failed: '+err.message;renderPlugins()});
+ return fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw Error(t('Download answered {status}',{status:r.status}));return r.text()}).then(function(text){pluginBusy=false;var m;try{m=JSON.parse(text).manifest||{}}catch(x){m={}}if(m.id!==e.id||m.version!==e.version){pluginNote=t('The downloaded file is {got}, not {want} as the catalog says. Not installed.',{got:(m.id||'?')+' '+(m.version||'?'),want:e.id+' '+e.version});return renderPlugins()}if(interceptKey(m.intercepts)!==interceptKey(e.intercepts)){pluginNote=t('The downloaded file intercepts different apps than the catalog says. Not installed.');return renderPlugins()}if(cardKey(m.controlCenter)!==cardKey(e.controlCenter)){pluginNote=t('The downloaded file differs from the catalog on the Control center card. Not installed.');return renderPlugins()}return installBundle(text,e.sha256,(upd?t('Update {name}',{name:e.name}):t('Install {name}',{name:e.name})),{rerun:have&&have.state==='running'?id:null,perms:have&&have.permissions,signature:e.signature||null})}).catch(function(err){pluginBusy=false;pluginNote=t('Download failed: {error}',{error:err.message});renderPlugins()});
 }
 function setPlugin(id,on,label){
  if(pluginBusy)return;pluginBusy=true;renderPlugins();
  return runUiOperation('plugin-'+id,label,'Vetro Shards',null,function(mark){return api('/plugins/'+encodeURIComponent(id)+'/'+(on?'enable':'disable'),{}).then(function(d){if(on&&d&&d.plugin&&d.plugin.state==='failed')throw Error('It could not start: '+d.plugin.lastError);mark(label+' done.','Done');return {resultLabel:'Done',message:label+' done.'}})}).finally(function(){pluginBusy=false;loadPlugins(true)});
 }
 $('plugins').onchange=function(e){var x=e.target;
- if(x.dataset&&x.dataset.pluginDeveloper!=null){if(pluginBusy)return;pluginNoteAt='file';if(x.checked&&!confirm('Developer mode lets you install Shards the catalog has not signed. Their code can do anything Vetro can, including running commands as root. Turn it on?')){x.checked=false;return}pluginBusy=true;renderPlugins();api('/plugins/developer',{on:x.checked}).then(function(){pluginBusy=false;return loadPlugins(true)}).catch(function(err){pluginBusy=false;pluginNote=err.message;loadPlugins(true)});return}
- if(x.dataset&&x.dataset.pluginFile!=null){var f=x.files&&x.files[0];if(!f)return;x.value='';pluginNoteAt='file';if(!/\\.(vplugin|json)$/i.test(f.name||'')){pluginNote=f.name+' is not a Shard file: choose a .vplugin file.';return renderPlugins()}if(f.size>528384){pluginNote=f.name+' is larger than 512 KB, so it is not a Shard file.';return renderPlugins()}var rd=new FileReader();rd.onload=function(){var fm={};try{fm=JSON.parse(String(rd.result)).manifest||{}}catch(x){}if(confirmPlugin('Install '+f.name+' from an unsigned file. The author’s identity is unverified.'+interceptWords(fm.intercepts)+cardWords(fm.controlCenter)))installBundle(String(rd.result),'','Install '+f.name)};rd.onerror=function(){pluginNote='Could not read '+f.name+'.';renderPlugins()};rd.readAsText(f);return}
+ if(x.dataset&&x.dataset.pluginDeveloper!=null){if(pluginBusy)return;pluginNoteAt='file';if(x.checked&&!confirm(t('Developer mode lets you install Shards the catalog has not signed. Their code can do anything Vetro can, including running commands as root. Turn it on?'))){x.checked=false;return}pluginBusy=true;renderPlugins();api('/plugins/developer',{on:x.checked}).then(function(){pluginBusy=false;return loadPlugins(true)}).catch(function(err){pluginBusy=false;pluginNote=err.message;loadPlugins(true)});return}
+ if(x.dataset&&x.dataset.pluginFile!=null){var f=x.files&&x.files[0];if(!f)return;x.value='';pluginNoteAt='file';if(!/\\.(vplugin|json)$/i.test(f.name||'')){pluginNote=t('{file} is not a Shard file: choose a .vplugin file.',{file:f.name});return renderPlugins()}if(f.size>528384){pluginNote=t('{file} is larger than 512 KB, so it is not a Shard file.',{file:f.name});return renderPlugins()}var rd=new FileReader();rd.onload=function(){var fm={};try{fm=JSON.parse(String(rd.result)).manifest||{}}catch(x){}if(confirmPlugin(t('Install {file} from an unsigned file. The author’s identity is unverified.',{file:f.name})+interceptWords(fm.intercepts)+cardWords(fm.controlCenter)))installBundle(String(rd.result),'',t('Install {name}',{name:f.name}))};rd.onerror=function(){pluginNote=t('Could not read {file}.',{file:f.name});renderPlugins()};rd.readAsText(f);return}
  if(!x.dataset||x.dataset.pluginSwitch==null)return;var p=(pluginData.plugins||[]).filter(function(q){return q.id===x.dataset.pluginSwitch})[0];setPlugin(x.dataset.pluginSwitch,x.checked,(x.checked?'Turn on ':'Turn off ')+(p?p.name:x.dataset.pluginSwitch));};
 $('pluginTabs').onclick=function(e){var b=e.target.closest&&e.target.closest('[data-plugin-tab]');if(b)showPluginTab(b.dataset.pluginTab)};
 $('plugins').onclick=function(e){var t=e.target,ds=t.dataset||{};
@@ -3358,7 +4229,7 @@ $('plugins').onclick=function(e){var t=e.target,ds=t.dataset||{};
  if(ds.pluginRetry!=null)return loadPlugins(true);
  if(ds.shardMore!=null){var dt=t.closest&&t.closest('details');if(dt)shardMoreOpen=!dt.open;return}
  if(ds.registryInstall){pluginNoteAt=t.closest&&t.closest('[data-quick-item^="plugin-"]')?'installed':'catalog';return installFromRegistry(ds.registryInstall)}
- if(ds.pluginRemove){var rid=ds.pluginRemove;if(pluginBusy)return;if(!confirm('Remove '+rid+'? Its saved settings are deleted too.'))return;pluginBusy=true;pluginNote=null;renderPlugins();return runUiOperation('plugin-remove-'+rid,'Remove '+rid,'Vetro Shards',null,function(mark){return api('/plugins/'+encodeURIComponent(rid)+'/remove',{}).then(function(){mark('Removed '+rid+'.','Removed');return {resultLabel:'Removed',message:'Removed '+rid+'.'}})}).finally(function(){pluginBusy=false;loadPlugins(true)})}
+ if(ds.pluginRemove){var rid=ds.pluginRemove;if(pluginBusy)return;if(!confirm(t('Remove {name}? Its saved settings are deleted too.',{name:rid})))return;pluginBusy=true;pluginNote=null;renderPlugins();return runUiOperation('plugin-remove-'+rid,t('Remove {name}',{name:rid}),'Vetro Shards',null,function(mark){return api('/plugins/'+encodeURIComponent(rid)+'/remove',{}).then(function(){mark(t('Removed {name}.',{name:rid}),t('Removed'));return {resultLabel:t('Removed'),message:t('Removed {name}.',{name:rid})}})}).finally(function(){pluginBusy=false;loadPlugins(true)})}
  if(e.target.dataset&&e.target.dataset.pluginResume!=null){if(pluginBusy)return;pluginBusy=true;renderPlugins();api('/plugins/resume',{}).then(function(){pluginBusy=false;return loadPlugins(true)}).catch(function(err){pluginBusy=false;pluginError=err.message;renderPlugins()})}};
 setInterval(function(){var a=document.activeElement;if(currentPanel==='plugins'&&!document.hidden&&!pluginBusy&&!(a&&a.dataset&&a.dataset.pluginFile!=null))loadPlugins()},5000);
 $('dock').onchange=function(e){var x=e.target;if(!x.dataset)return;
@@ -3370,9 +4241,9 @@ $('dock').onchange=function(e){var x=e.target;if(!x.dataset)return;
  if(x.dataset.quickToggle!=null)return $('quick').onchange(e);
  if(x.dataset.customApp!=null){customChoice=x.value;customConfirm=false;launcherSwitchAsk=null;renderSettings();return}
  if(x.dataset.appVisible!=null){var vk=x.dataset.appVisible,hk=(Array.isArray((dockData||{}).allAppsHidden)?dockData.allAppsHidden:[]).map(function(e){return e.key}).filter(function(k){return k&&k!==vk});if(!x.checked)hk.push(vk);
-  var vn=rowName(vk,rowTileInfo(dockData));return setDock('allAppsHidden',(x.checked?'Show ':'Hide ')+vn+(x.checked?' in All apps':' from All apps'),{keys:hk})}
+  var vn=rowName(vk,rowTileInfo(dockData));return setDock('allAppsHidden',(x.checked?t('Show {name} in All apps',{name:vn}):t('Hide {name} from All apps',{name:vn})),{keys:hk})}
  if(x.dataset.dockFix!=null)return setDock('fixTizenTube',x.checked?'Turn on Fix TizenTube':'Turn off Fix TizenTube',{on:!!x.checked});
- if(x.dataset.dockCard!=null){var card=x.dataset.dockCard,name=cardInfo(card).name;return setDock('cards',(x.checked?'Turn on the ':'Turn off the ')+name+' card',{cards:cardsWith(dockData||{},card,!!x.checked)})}
+ if(x.dataset.dockCard!=null){var card=x.dataset.dockCard,name=cardInfo(card).name;return setDock('cards',(x.checked?t('Turn on the {name} card',{name:name}):t('Turn off the {name} card',{name:name})),{cards:cardsWith(dockData||{},card,!!x.checked)})}
  if(x.dataset.dockStore!=null)return setDock('appStore',x.checked?'Use TV-Store in All apps':'Use Samsung’s store in All apps',{store:x.checked?'tvstore':'samsung'});
  if(x.dataset.dockClockOn!=null)return setDock('clock',x.checked?'Turn on the clock':'Turn off the clock',{clock:x.checked?clockDefault():'off'});
  if(x.dataset.dockCardsHint!=null)return setDock('controlCenterHint',x.checked?'Show the Control center name':'Hide the Control center name',{on:!!x.checked});
@@ -3403,7 +4274,7 @@ function moveTile(key,to,focus){
  var keys=rowNow(dockData);
  if(!rowCanMove()||keys.indexOf(key)<0||!keys[to]||keys[to]===key)return;
  rowSel=key;rowAdd=null;
- setRowDraft(rowReorder(keys,key,to),rowName(key,rowTileInfo(dockData))+' moved to position '+(to+1)+'.',focus);
+ setRowDraft(rowReorder(keys,key,to),t('{name} moved to position {n}.',{name:rowName(key,rowTileInfo(dockData)),n:to+1}),focus);
 }
 // The row's strip: drag a tile to another place. A mouse or a pen drags after a few pixels; a finger holds the tile first (0.28 s),
 // so a swipe still scrolls the strip on a phone.
@@ -3459,8 +4330,8 @@ $('dock').onclick=function(e){var b=e.target.closest?e.target.closest('button'):
  if(ds.rowStep!=null)return moveTile(rowSel,rowNow(dockData).indexOf(rowSel)+Number(ds.rowStep),'[data-row-step="'+ds.rowStep+'"]');
  if(ds.rowOut!=null||ds.rowAdd!=null){
   var rk=rowNow(dockData).slice(),ri=rk.indexOf(rowSel),rn=rowName(ds.rowAdd||rowSel,rowTileInfo(dockData));
-  if(ds.rowOut!=null&&ri>=0&&rk.length>1){rk.splice(ri,1);rowSel=rk[Math.min(ri,rk.length-1)];return setRowDraft(rk,rn+' removed from the row.')}
-  if(ds.rowAdd!=null&&rk.indexOf(ds.rowAdd)<0&&rk.length<MAX_ROW_TILES){rk.push(ds.rowAdd);rowSel=ds.rowAdd;return setRowDraft(rk,rn+' added at the end of the row.','[data-row-add-kind="'+(rowAdd||'apps')+'"]')}
+  if(ds.rowOut!=null&&ri>=0&&rk.length>1){rk.splice(ri,1);rowSel=rk[Math.min(ri,rk.length-1)];return setRowDraft(rk,t('{name} removed from the row.',{name:rn}))}
+  if(ds.rowAdd!=null&&rk.indexOf(ds.rowAdd)<0&&rk.length<MAX_ROW_TILES){rk.push(ds.rowAdd);rowSel=ds.rowAdd;return setRowDraft(rk,t('{name} added at the end of the row.',{name:rn}),'[data-row-add-kind="'+(rowAdd||'apps')+'"]')}
   return}
  if(ds.rowCancel!=null)return setRowDraft(rowSaved(dockData),'Row changes canceled.');
  if(ds.rowSave!=null){if(!rowDraft||dockBusy)return;focusRow();return setDock('row','Save the launcher row',{row:rowDraft})}
@@ -3484,7 +4355,7 @@ $('dock').onclick=function(e){var b=e.target.closest?e.target.closest('button'):
  if(ds.packCancel!=null){packPlan=null;packNote=null;return renderTiles()}
  if(ds.packApply!=null)return packPlanRun();
  if(ds.packCheck!=null){if(!iconLib&&!iconLibLoading)return loadIconLib();return renderTiles()}
- if(ds.packUpdate!=null){var ups=packUpdates();return picturesRun(ups,'Update '+ups.length+(ups.length===1?' icon':' icons')+' from the icon library',function(){})}
+ if(ds.packUpdate!=null){var ups=packUpdates();return picturesRun(ups,(ups.length===1?t('Update 1 icon from the icon library'):t('Update {n} icons from the icon library',{n:ups.length})),function(){})}
  if(ds.packReset!=null)return packReset();
  if(ds.lookNameSave!=null){var lv=document.querySelector('[data-look-name]'),nv=lv?lv.value.trim():'';if(!nv){tileNote='Give the tile a name, or use the original one.';return renderTiles()}return tileCall('Rename '+nv,{key:ds.lookNameSave,name:nv},'/plugins/launcher/api/name')}
  if(ds.lookNameReset!=null)return tileCall('Use the original name',{key:ds.lookNameReset,name:null},'/plugins/launcher/api/name');
@@ -3641,7 +4512,7 @@ function uiClick(e){var b=e.target.closest?e.target.closest('button'):null;if(!b
 }
 function uiChange(e){var x=e.target;if(!x.dataset)return;
  if(x.dataset.osd!=null){var name=x.dataset.osd,on=!!x.checked;if(on)x.checked=false;return osdToggle(name,on)}
- if(x.dataset.osdEdge!=null)return Promise.resolve(setDock('volumeEdge',x.value==='hidden'?'Hide the Volume bar':'Move the Volume bar to the '+x.value,{edge:x.value}));
+ if(x.dataset.osdEdge!=null)return Promise.resolve(setDock('volumeEdge',x.value==='hidden'?t('Hide the Volume bar'):({left:t('Move the Volume bar to the left'),right:t('Move the Volume bar to the right'),top:t('Move the Volume bar to the top'),bottom:t('Move the Volume bar to the bottom')})[x.value],{edge:x.value}));
  if(x.dataset.uiOsd!=null){var n=x.dataset.uiOsd,o=!!x.checked;if(o)x.checked=false;return osdToggle(n,o)}
  if(x.dataset.uiTasks!=null)return setDock('cards',x.checked?'Turn on the Control center':'Turn off the Control center',{cards:x.checked?rememberedCards():[]});
  if(x.dataset.uiTuner!=null){if(x.checked){x.checked=false;tunerConfirm=true;showUiTab('tuner');renderTuner();var c=document.querySelector('[data-tuner-confirm]');if(c)c.focus();return}return setTuner('disable','Turn off Vetro TV Tuner')}
@@ -3657,20 +4528,20 @@ if(typeof window!=='undefined'&&window.addEventListener)window.addEventListener(
 var updateState=null,updateIndex=null,updateBusy=false,updateArmed=false;
 function updateText(m){var el=$('updateStatus');if(el)el.textContent=m}
 function updateButtons(){var s=updateState||{};$('checkUpdate').disabled=updateBusy||!s.configured;$('rollbackUpdate').hidden=!s.canRollBack;$('rollbackUpdate').disabled=updateBusy;$('applyUpdate').disabled=updateBusy}
-function loadUpdate(){return api('/update').then(function(s){updateState=s;$('updateVersion').textContent=t('Installed: Vetro {version}',{version:s.version})+(s.configured?'':t(' · updates are installed with Apps2Samsung'));if(s.last&&s.last.state==='rolled-back')updateText('The last update did not start, so Vetro went back to '+s.last.to+'.');updateButtons()}).catch(function(e){$('updateVersion').textContent=t('Update information unavailable.');updateText(e.message+'. Reload this page to try again.')})}
-function updateFetch(url,kind){return fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw Error(r.status===404&&kind==='update list'?'No update has been published yet.':'GitHub answered '+r.status+' for the '+kind);return kind==='update list'?r.json():r.text()})}
+function loadUpdate(){return api('/update').then(function(s){updateState=s;$('updateVersion').textContent=t('Installed: Vetro {version}',{version:s.version})+(s.configured?'':t(' · updates are installed with Apps2Samsung'));if(s.last&&s.last.state==='rolled-back')updateText(t('The last update did not start, so Vetro went back to {version}.',{version:s.last.to}));updateButtons()}).catch(function(e){$('updateVersion').textContent=t('Update information unavailable.');updateText(t('{error}. Reload this page to try again.',{error:e.message}))})}
+function updateFetch(url,kind){return fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw Error(r.status===404&&kind==='update list'?t('No update has been published yet.'):(kind==='update list'?t('GitHub answered {status} for the update list',{status:r.status}):t('GitHub answered {status} for the update',{status:r.status})));return kind==='update list'?r.json():r.text()})}
 var updateAvail=null,AUTO_KEY='vetro.autoUpdateCheck',AUTO_EVERY=6*3600000;
-function showUpdateIndex(ix,quiet){if(!ix||!SHA256_RE.test(ix.sha256||'')||!UPDATE_FILE_RE.test(ix.file||''))throw Error(t('Unexpected update list'));updateIndex=ix;updateAvail=null;updateArmed=false;$('applyUpdate').hidden=true;if(!verNewer(ix.version,updateState.version)){if(!quiet)updateText('Vetro '+updateState.version+' is the latest version.');return}if(ix.shell>updateState.shell){updateAvail='reinstall';updateText('Vetro '+ix.version+' changes the package itself. Install it again with Apps2Samsung.');return}updateAvail='apply';updateText('Vetro '+ix.version+' is available.');$('applyUpdate').textContent='Update to '+ix.version;$('applyUpdate').hidden=false}
+function showUpdateIndex(ix,quiet){if(!ix||!SHA256_RE.test(ix.sha256||'')||!UPDATE_FILE_RE.test(ix.file||''))throw Error(t('Unexpected update list'));updateIndex=ix;updateAvail=null;updateArmed=false;$('applyUpdate').hidden=true;if(!verNewer(ix.version,updateState.version)){if(!quiet)updateText(t('Vetro {version} is the latest version.',{version:updateState.version}));return}if(ix.shell>updateState.shell){updateAvail='reinstall';updateText(t('Vetro {version} changes the package itself. Install it again with Apps2Samsung.',{version:ix.version}));return}updateAvail='apply';updateText(t('Vetro {version} is available.',{version:ix.version}));$('applyUpdate').textContent=t('Update to {version}',{version:ix.version});$('applyUpdate').hidden=false}
 function setNoticeDot(tab,text){var b=document.querySelector('[data-tab="'+tab+'"]');if(!b)return;var d=b.querySelector('.notice-dot');if(!text){if(d)d.remove();return}if(!d){d=document.createElement('span');d.className='notice-dot';d.setAttribute('role','img');b.appendChild(d)}d.title=text;d.setAttribute('aria-label',text)}
 function noticeDots(){var n=((pluginData||{}).plugins||[]).filter(function(p){return pluginUpdate(p)}).length;setNoticeDot('quick',updateAvail?(updateAvail==='apply'?'A Vetro update is available':'A new Vetro version needs a reinstall'):'');setNoticeDot('plugins',n?(n===1?'A Shard update is available':n+' Shard updates are available'):'')}
 function autoCheckOn(){try{return localStorage.getItem(AUTO_KEY)==='1'}catch(e){return false}}
 function autoNotices(){if(!autoCheckOn())return;if(updateState&&updateState.configured&&!updateBusy&&!updateArmed)updateFetch(updateState.source+'update-index.json','update list').then(function(ix){if(!updateBusy&&!updateArmed){showUpdateIndex(ix,true);noticeDots()}}).catch(function(){});if(registryUrl()&&!registryLoading){registryChecked=true;loadRegistry().then(function(){if(registryError)registryChecked=false})}}
 $('autoUpdateCheck').checked=autoCheckOn();
 $('autoUpdateCheck').onchange=function(){var on=this.checked,note=$('autoUpdateNote');try{localStorage.setItem(AUTO_KEY,on?'1':'0')}catch(e){this.checked=false;note.textContent=t('This browser does not allow saving the setting.');return}note.textContent=t(on?'On for this browser. Looking now…':'Off. Check for update contacts GitHub.');if(on)autoNotices()};
-$('checkUpdate').onclick=function(){updateBusy=true;updateArmed=false;$('applyUpdate').hidden=true;updateButtons();updateText(t('Asking GitHub…'));updateFetch(updateState.source+'update-index.json','update list').then(function(ix){showUpdateIndex(ix,false);noticeDots()}).catch(function(e){updateText('Could not check: '+e.message)}).finally(function(){updateBusy=false;updateButtons()})};
-function waitForVersion(v,tries){fetch('/status',{cache:'no-store',credentials:'same-origin'}).then(function(r){return r.json()}).then(function(d){if(d&&d.app&&d.app.version===v){updateText('Updated to Vetro '+v+'.');setTimeout(function(){location.reload()},1500);return}throw Error('old')}).catch(function(){if(tries>100){updateBusy=false;updateButtons();updateText(t('Vetro did not come back with the new version yet. If it does not, it puts the old one back by itself: reload this page in a minute.'));return}setTimeout(function(){waitForVersion(v,(tries||0)+1)},3000)})}
-$('applyUpdate').onclick=function(){var ix=updateIndex;if(!ix||updateAvail!=='apply')return;if(!updateArmed){updateArmed=true;this.textContent='Confirm: update to '+ix.version+' and restart Vetro';return}updateArmed=false;updateBusy=true;$('applyUpdate').hidden=true;updateButtons();updateText(t('Downloading the update…'));updateFetch(updateState.source+ix.file,'update').then(function(text){updateText(t('Sending it to the TV…'));return fetch('/update/apply',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'text/plain','x-vetro-sha256':ix.sha256},body:text})}).then(function(r){return r.json().then(function(d){if(!r.ok||!d.ok)throw Error(d.error||t('The TV refused the update'));return d})}).then(function(){updateText(t('Updating… Vetro restarts in a few seconds.'));waitForVersion(ix.version,0)}).catch(function(e){updateBusy=false;updateButtons();updateText('Update failed: '+e.message)})};
-$('rollbackUpdate').onclick=function(){updateBusy=true;updateButtons();updateText(t('Putting the previous version back…'));api('/update/rollback',{}).then(function(d){updateText('Restarting with Vetro '+d.to+'…');setTimeout(function(){location.reload()},15000)}).catch(function(e){updateBusy=false;updateButtons();updateText(e.message)})};
+$('checkUpdate').onclick=function(){updateBusy=true;updateArmed=false;$('applyUpdate').hidden=true;updateButtons();updateText(t('Asking GitHub…'));updateFetch(updateState.source+'update-index.json','update list').then(function(ix){showUpdateIndex(ix,false);noticeDots()}).catch(function(e){updateText(t('Could not check: {error}',{error:e.message}))}).finally(function(){updateBusy=false;updateButtons()})};
+function waitForVersion(v,tries){fetch('/status',{cache:'no-store',credentials:'same-origin'}).then(function(r){return r.json()}).then(function(d){if(d&&d.app&&d.app.version===v){updateText(t('Updated to Vetro {version}.',{version:v}));setTimeout(function(){location.reload()},1500);return}throw Error('old')}).catch(function(){if(tries>100){updateBusy=false;updateButtons();updateText(t('Vetro did not come back with the new version yet. If it does not, it puts the old one back by itself: reload this page in a minute.'));return}setTimeout(function(){waitForVersion(v,(tries||0)+1)},3000)})}
+$('applyUpdate').onclick=function(){var ix=updateIndex;if(!ix||updateAvail!=='apply')return;if(!updateArmed){updateArmed=true;this.textContent=t('Confirm: update to {version} and restart Vetro',{version:ix.version});return}updateArmed=false;updateBusy=true;$('applyUpdate').hidden=true;updateButtons();updateText(t('Downloading the update…'));updateFetch(updateState.source+ix.file,'update').then(function(text){updateText(t('Sending it to the TV…'));return fetch('/update/apply',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'text/plain','x-vetro-sha256':ix.sha256},body:text})}).then(function(r){return r.json().then(function(d){if(!r.ok||!d.ok)throw Error(d.error||t('The TV refused the update'));return d})}).then(function(){updateText(t('Updating… Vetro restarts in a few seconds.'));waitForVersion(ix.version,0)}).catch(function(e){updateBusy=false;updateButtons();updateText(t('Update failed: {error}',{error:e.message}))})};
+$('rollbackUpdate').onclick=function(){updateBusy=true;updateButtons();updateText(t('Putting the previous version back…'));api('/update/rollback',{}).then(function(d){updateText(t('Restarting with Vetro {version}…',{version:d.to}));setTimeout(function(){location.reload()},15000)}).catch(function(e){updateBusy=false;updateButtons();updateText(e.message)})};
 // The live countdown is not drawn while the page is hidden; it is right again as soon as the page shows.
 document.addEventListener('visibilitychange',function(){if(!document.hidden)liveStatus()});
 // The shortcut list is read when the Remapper or Home Assistant opens (both read it again there), not at start.
