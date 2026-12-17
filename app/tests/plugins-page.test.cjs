@@ -15,7 +15,7 @@ assert.match(html, /function installFromRegistry/);
 assert.match(html, /'\/plugins\/install'/);
 assert.match(html, /function renderPluginTabs/);
 assert.match(html, /ArrowRight/, 'tabs answer the arrow keys');
-assert.match(html, /confirm\('Remove '\+rid\+/, 'removing asks first');
+assert.match(html, /confirm\(t\('Remove \{name\}\? Its saved settings are deleted too\.',\{name:rid\}\)\)/, 'removing asks first');
 assert.match(html, /The catalog gives no SHA-256/, 'registry installs need a checksum');
 assert.match(html, /u\.protocol!=='https:'/, 'registry downloads are https only');
 assert.match(html, /data-plugin-warning/, 'third-party warning is always on the page');
@@ -31,7 +31,7 @@ assert.match(html, /The previous version is running again/, 'a refused update pu
 assert.match(html, /f\.size>528384/, 'the file picker uses the host limit');
 assert.match(html, /It could not start: /, 'a plugin that fails to start is not reported as done');
 assert.match(html, /Could not refresh the Shards/, 'a failed refresh does not leave stale data unannounced');
-assert.match(html, /not \x27\+e\.id|not '\+e\.id/, 'the downloaded bundle must be the one the list names');
+assert.match(html, /want:e\.id\+' '\+e\.version/, 'the downloaded bundle must be the one the list names');
 assert.match(html, /\/session',\{\}\)\.then\(function\(d\)\{if\(pluginView===id2\)\$\('pluginFrame'\)\.src=d\.path/, 'a plugin page is opened with its own session URL');
 assert.match(html, /id="pluginFrame"[^>]*sandbox="allow-scripts"/);
 console.log('plugins page: ok');
@@ -72,7 +72,7 @@ assert.match(html,/data-shard-memory>Each Shard that is on uses some of the TVâ€
     const grab = name => new RegExp('function ' + name + '\\([^)]*\\)\\{[^\\n]*\\}\\n').exec(html)[0];
     const special = /HTML_SPECIAL_RE\s*=\s*[^;]*;/.exec(html)[0].replace(/^[^H]*/, 'var ');
     const code = special + ['esc', 'chip', 'interceptList', 'interceptKey', 'interceptChips', 'interceptNote', 'interceptWords'].map(grab).join('');
-    const ctx = vm.createContext({});
+    const ctx = vm.createContext({t:(s,v)=>v?s.replace(/\{(\w+)\}/g,(m,k)=>String(v[k])):s});
     vm.runInContext(code, ctx);
     const yt = [{appId: 'com.samsung.tv.cobalt-yt', label: 'YouTube'}];
     assert.match(vm.runInContext('interceptChips', ctx)(yt), /Intercepts the YouTube app/, 'the card names the app');
@@ -98,7 +98,7 @@ assert.match(html,/data-shard-memory>Each Shard that is on uses some of the TVâ€
     const special = /HTML_SPECIAL_RE\s*=\s*[^;]*;/.exec(html)[0].replace(/^[^H]*/, 'var ');
     const infoVar = /var CARD_INFO=\{[^\n]*\};\n/.exec(html)[0];
     const code = special + ['esc', 'cardWords', 'cardKey', 'cardNote', 'cardInfo'].map(grab).join('') + infoVar + 'var dockData=null;';
-    const ctx = vm.createContext({});
+    const ctx = vm.createContext({t:(s,v)=>v?s.replace(/\{(\w+)\}/g,(m,k)=>String(v[k])):s});
     vm.runInContext(code, ctx);
     const run = (name, ...a) => vm.runInContext(name, ctx)(...a);
     assert.match(run('cardWords', { label: 'Home Assistant' }), /adds a card to the Control center \(â€œHome Assistantâ€\)/, 'the install question says it');
