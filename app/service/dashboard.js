@@ -1695,7 +1695,24 @@ var I18N={es:{
  'Sharpness':'Nitidez',
  'Color tone':'Tono de color',
  'Brightness':'Brillo',
- '{n} packages':'{n} paquetes'
+ '{n} packages':'{n} paquetes',
+ // Quick settings switch results
+ 'Viewing-data collection stopped: the collectors are stopped now and after every restart.':'Recogida de datos de visualización detenida: los recolectores están detenidos ahora y tras cada reinicio.',
+ 'Viewing-data collection back on: the collectors have started again.':'Recogida de datos de visualización activada de nuevo: los recolectores volvieron a arrancar.',
+ 'Its log host is in the DNS list; turn on Enable DNS blocking to block it.':'Su servidor de registros está en la lista DNS; activa el bloqueo DNS para bloquearlo.',
+ 'Its log host is blocked by the DNS filter.':'Su servidor de registros está bloqueado por el filtro DNS.',
+ 'Vetro took its log host out of the DNS list.':'Vetro quitó su servidor de registros de la lista DNS.',
+ 'Its log host could not be added to the DNS list.':'No se pudo añadir su servidor de registros a la lista DNS.',
+ 'Samsung remote support disabled: its services are stopped and kept off after every restart.':'Asistencia remota de Samsung desactivada: sus servicios están detenidos y siguen apagados tras cada reinicio.',
+ 'Samsung remote support back on: its services can start again when the TV needs them.':'Asistencia remota de Samsung activada de nuevo: sus servicios pueden volver a arrancar cuando la TV los necesite.',
+ 'Background app delivery disabled: Samsung’s service is stopped and kept off after every restart.':'Entrega automática de apps desactivada: el servicio de Samsung está detenido y sigue apagado tras cada reinicio.',
+ 'Background app delivery back on: Samsung’s service and the apps Vetro turned off are back.':'Entrega automática de apps activada de nuevo: el servicio de Samsung y las apps que Vetro apagó están de vuelta.',
+ 'Wi-Fi presence disabled: the service is stopped and kept off after every restart.':'Presencia por Wi-Fi desactivada: el servicio está detenido y sigue apagado tras cada reinicio.',
+ 'Wi-Fi presence back on: the service has started again.':'Presencia por Wi-Fi activada de nuevo: el servicio volvió a arrancar.',
+ 'Quick boot on: Vetro and the launcher start earlier from the next power-on.':'Arranque rápido activado: Vetro y el launcher arrancan antes desde el próximo encendido.',
+ 'Quick boot off: Vetro starts at its usual time from the next power-on.':'Arranque rápido desactivado: Vetro arranca a su hora habitual desde el próximo encendido.',
+ 'done.':'hecho.',
+ 'undone.':'deshecho.'
 }};
 var aboutPhoto=require('./about-photo.js');
 var tunerPage=require('./tuner-page.js');
@@ -3234,7 +3251,13 @@ function winMessage(id,on,d){
  if(id==='tvstoreboot')return on?(d.wrote?t('TV-Store’s service starts with the TV from the next restart: the flag was off and is on now.'):t('TV-Store’s service starts with the TV from the next restart: the flag was on already.')):(d.wrote?t('Keep TV-Store running with the TV is off: the flag is back the way the firmware had it.'):t('Keep TV-Store running with the TV is off.'));
  if(id==='airplay')return on?t('AirPlay disabled: the receiver stays off after a restart.'):t('AirPlay back on: the receiver has restarted.');
  if(id==='multiscreen')return on?t('Multi View autostart disabled: Multi View is stopped (read back). Multi View still opens on demand.'):t('Multi View autostart back on (read back). It loads again at the next restart.');
- return on?t('Ambient autostart disabled: the app is stopped and will be stopped after each restart.'):t('Ambient autostart back on: Ambient has started.');
+ if(id==='telemetry')return (on?t('Viewing-data collection stopped: the collectors are stopped now and after every restart.'):t('Viewing-data collection back on: the collectors have started again.'))+(d.dns==='saved'?' '+t('Its log host is in the DNS list; turn on Enable DNS blocking to block it.'):d.dns==='blocked'?' '+t('Its log host is blocked by the DNS filter.'):d.dns==='removed'?' '+t('Vetro took its log host out of the DNS list.'):d.dns==='failed'?' '+t('Its log host could not be added to the DNS list.'):'');
+ if(id==='remotesupport')return on?t('Samsung remote support disabled: its services are stopped and kept off after every restart.'):t('Samsung remote support back on: its services can start again when the TV needs them.');
+ if(id==='delivery')return on?t('Background app delivery disabled: Samsung’s service is stopped and kept off after every restart.'):t('Background app delivery back on: Samsung’s service and the apps Vetro turned off are back.');
+ if(id==='wifipresence')return on?t('Wi-Fi presence disabled: the service is stopped and kept off after every restart.'):t('Wi-Fi presence back on: the service has started again.');
+ if(id==='quickboot')return on?t('Quick boot on: Vetro and the launcher start earlier from the next power-on.'):t('Quick boot off: Vetro starts at its usual time from the next power-on.');
+ if(id==='ambient')return on?t('Ambient autostart disabled: the app is stopped and will be stopped after each restart.'):t('Ambient autostart back on: Ambient has started.');
+ return t(winCopy[id].title)+(on?': '+t('done.'):': '+t('undone.'));
 }
 function setWin(id,on){
  if(quickBusy||winsBusy||!winCopy[id])return;winsBusy=true;renderQuick();
