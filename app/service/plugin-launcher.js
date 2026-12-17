@@ -13,6 +13,8 @@
 //   GET  api/icon     ?slug=<tile>  the PNG of a tile                       (was GET /dock/icon)
 //   GET  api/card        ?plugin=<id>  the Control center card of a Shard, as text lines (the launcher has no JSON parser): see dock.js shardCardText
 //   POST api/card-select ?plugin=<id>&row=<row id>  choose a row of that card; answers the card as it is after the choice
+//   GET  api/tv-card     ?card=picture  the TV's own Picture mode card, in the same text, for a custom launcher (dock.js tvCardRead)
+//   POST api/tv-card-select ?card=picture&row=<mode id>  set that picture mode; answers the card as it is after the choice
 //   POST api/open     ?slug=<tile>  start the app of a tile a plugin has taken over (the launcher calls this; answers 202 at once)
 //   POST api/row      {row: [key...]}  the launcher's row as the user left it (moved, taken out, added from All apps)
 //   POST api/relist   an app was installed or removed: the launcher asks for its lists again (answers 202 at once)
@@ -30,7 +32,7 @@
 var homeCleanup = require('./home-cleanup.js');
 
 var SLUG_QUERY_RE = /[?&]slug=([^&#]*)/;
-var PLUGIN_QUERY_RE = /[?&]plugin=([^&#]*)/, ROW_QUERY_RE = /[?&]row=([^&#]*)/, ID_QUERY_RE = /[?&]id=([^&#]*)/, KEY_QUERY_RE = /[?&]key=([^&#]*)/;
+var PLUGIN_QUERY_RE = /[?&]plugin=([^&#]*)/, ROW_QUERY_RE = /[?&]row=([^&#]*)/, ID_QUERY_RE = /[?&]id=([^&#]*)/, KEY_QUERY_RE = /[?&]key=([^&#]*)/, CARD_QUERY_RE = /[?&]card=([^&#]*)/;
 var auth = require('./auth.js');
 // A tile's picture is sent as base64 in JSON: 512 KB of PNG is about 683 KB of text.
 var PICTURE_BODY = 768 * 1024;
@@ -178,6 +180,16 @@ function definition(dock, options) {
                     if ((sub === 'card' && req.method === 'GET') || (sub === 'card-select' && req.method === 'POST')) {
                         var shard = queryOf(PLUGIN_QUERY_RE, req.url), work = sub === 'card' ? dock.shardCardRead(shard) : dock.shardCardSelect(shard, queryOf(ROW_QUERY_RE, req.url));
                         work.then(function (text) {
+                            res.writeHead(200, { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
+                            res.end(text);
+                        }).catch(function () { vetro.json(res, { error: 'card unavailable' }, 500); });
+                        return true;
+                    }
+                    // The TV's own cards for a custom launcher, which cannot reach Samsung's daemons itself (Picture mode for now). Same text and
+                    // same promise as a Shard's card: always 200, the card says when it is not available.
+                    if ((sub === 'tv-card' && req.method === 'GET') || (sub === 'tv-card-select' && req.method === 'POST')) {
+                        var kind = queryOf(CARD_QUERY_RE, req.url), tvWork = sub === 'tv-card' ? dock.tvCardRead(kind) : dock.tvCardSelect(kind, queryOf(ROW_QUERY_RE, req.url));
+                        tvWork.then(function (text) {
                             res.writeHead(200, { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
                             res.end(text);
                         }).catch(function () { vetro.json(res, { error: 'card unavailable' }, 500); });
