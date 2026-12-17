@@ -1454,6 +1454,104 @@ Dock.prototype.shardCardSelect = function (id, rowId) {
     });
 };
 
+// The TV's Picture mode card for a custom launcher. Vetro's own launcher does this itself, as root (dock/src/Core/TvSettingsCards.cs,
+// PictureModes: the same candidates, names and rules). A custom launcher is an ordinary app and cannot call Samsung's AV output daemon,
+// so the service asks for it and answers in the Shard cards' text (shardCardText): row ids are the mode ids.
+var PICTURE_CANDIDATES = [65536, 393224, 65541, 65537, 393216, 458753, 458756, 65552, 393227, 458775, 458776, 65542, 65538, 393217,
+    65539, 65540, 393218, 393219, 589824, 589825, 655360, 655361];
+var PICTURE_NEW_HOME = 327705;
+var PICTURE_NAMES = {65536: 'Dynamic', 393224: 'Dynamic', 65541: 'Entertain', 65537: 'Standard', 393216: 'Standard', 458753: 'Standard', 458756: 'Standard',
+    327705: 'Standard', 65552: 'Eco', 393227: 'Eco', 458775: 'Eco', 458776: 'Eco', 65542: 'Natural', 65538: 'Movie', 393217: 'Movie',
+    65539: 'Calibrated Night', 393218: 'Calibrated Night', 65540: 'Calibrated Day', 393219: 'Calibrated Day', 589824: 'Adaptive Picture', 589825: 'Adaptive Picture',
+    655360: 'Filmmaker Mode', 655361: 'Filmmaker Mode', 65547: 'Game', 393222: 'Game', 327687: 'See colours'};
+var AVOC = 'org.tizen.tv.avoc /org/tizen/tv/avoc org.tizen.tv.avoc.AvOutputControl';
+var PICTURE_GROUP_MARK = '__GROUP__';
+
+// One round trip: the current mode, then every candidate checked in one D-Bus call (reads give up after 3 s: avocd can be stuck).
+function pictureReadScript() {
+    return '{ busctl --timeout=3 call ' + AVOC + ' GetPictureMode i 1 || echo x; echo ' + PICTURE_GROUP_MARK + '; ' +
+        'dbus-send --system --reply-timeout=3000 --print-reply=literal --dest=org.tizen.tv.avoc /org/tizen/tv/avoc org.tizen.tv.avoc.AvOutputControl.CheckPictureModeByGroup array:int32:' +
+        PICTURE_CANDIDATES.join(',') + ' int32:' + PICTURE_CANDIDATES.length + ' || echo x; }';
+}
+
+// Older TVs refuse the group call (one id past its bounds fails them all): each candidate on its own line instead.
+function pictureCheckScript() {
+    return '{ ' + PICTURE_CANDIDATES.map(function (id) { return 'busctl --timeout=3 call ' + AVOC + ' CheckPictureModeByMode i ' + id + ' || echo x'; }).join('; ') + '; }';
+}
+
+function pictureSetScript(id) {
+    return PICTURE_CANDIDATES.indexOf(id) < 0 ? null : 'busctl call ' + AVOC + ' SetPictureMode ii ' + id + ' 1';
+}
+
+// The numbers of a busctl answer ("ii 65538 0" gives [65538, 0]); empty when the line is not one.
+function busctlNumbers(line) {
+    var f = String(line || '').trim().split(/\s+/);
+    if (f.length < 2 || !/^i+$/.test(f[0])) return [];
+    var out = [];
+    for (var i = 1; i < f.length; i++) { if (!/^-?\d+$/.test(f[i])) return []; out.push(parseInt(f[i], 10)); }
+    return out;
+}
+
+// The answers of the group call ("array [ int32 1 int32 2 ... ] int32 0"), one per candidate; null unless it ended with 0 and gave them all.
+function pictureGroupAnswers(text) {
+    var m = /array \[([^\]]*)\]\s*int32 (-?\d+)/.exec(String(text || ''));
+    if (!m || m[2] !== '0') return null;
+    var values = (m[1].match(/int32 -?\d+/g) || []).map(function (v) { return parseInt(v.slice(6), 10); });
+    return values.length === PICTURE_CANDIDATES.length ? values : null;
+}
+
+// The card from the current mode and each candidate's answer (1: offered): the offered modes, one row per name, the current one ticked.
+function pictureCard(currentLine, answers) {
+    var cur = busctlNumbers(currentLine), current = cur.length >= 2 && cur[1] === 0 ? cur[0] : -1;
+    if (current < 0 || !answers) return {ok: false, reason: 'Not available'};
+    var rows = [], seen = {};
+    PICTURE_CANDIDATES.forEach(function (id, i) {
+        var name = PICTURE_NAMES[id];
+        if (answers[i] !== 1) return;
+        if (seen[name]) { if (id === current) seen[name].ticked = true; return; }
+        seen[name] = {id: String(id), label: name, value: '', ticked: id === current};
+        rows.push(seen[name]);
+    });
+    if (!rows.length) return {ok: false, reason: 'Not available'};
+    var card = {ok: true, rows: rows, note: '', choosable: true};
+    // Samsung's Home picture: nothing ticked, any offered mode can be chosen (choosing one is how to leave it).
+    if (current === PICTURE_NEW_HOME || rows.some(function (r) { return r.ticked; })) return card;
+    // A mode with no name here (327719 under the TV viewer on a 2025 U8000F, Tizen 10): the offered modes stay choosable, nothing ticked.
+    if (!PICTURE_NAMES[current]) return card;
+    // Game, See colours, a mode this TV dims: Samsung's own menu shows only that mode and asks to turn it off first.
+    return {ok: true, rows: [{id: String(current), label: PICTURE_NAMES[current], value: '', ticked: true}], note: "Set in Samsung's menu", choosable: false};
+}
+
+Dock.prototype.pictureCardState = function () {
+    var self = this;
+    return this.execute(pictureReadScript(), 9000).then(function (r) {
+        var parts = String(r && r.stdout || '').split(PICTURE_GROUP_MARK), answers = pictureGroupAnswers(parts[1]);
+        if (answers) return pictureCard(parts[0], answers);
+        return self.execute(pictureCheckScript(), 30000).then(function (c) {
+            var lines = String(c && c.stdout || '').split('\n').filter(function (l) { return l.trim().length; });
+            if (lines.length !== PICTURE_CANDIDATES.length) return pictureCard(parts[0], null);
+            return pictureCard(parts[0], lines.map(function (l) { var n = busctlNumbers(l); return n.length === 1 ? n[0] : 0; }));
+        });
+    }).then(null, function () { return {ok: false, reason: 'Not available'}; });
+};
+
+// READ and SELECT of the TV's own cards for a custom launcher ("picture" for now), always answered, in the Shard cards' text.
+Dock.prototype.tvCardRead = function (kind) {
+    if (kind !== 'picture') return Promise.resolve(shardCardText({ok: false, reason: 'Unknown card'}));
+    return this.pictureCardState().then(function (card) { return shardCardText(card); });
+};
+
+Dock.prototype.tvCardSelect = function (kind, rowId) {
+    var self = this, id = /^\d{1,7}$/.test(String(rowId || '')) ? parseInt(rowId, 10) : -1, cmd = kind === 'picture' ? pictureSetScript(id) : null;
+    if (kind !== 'picture') return Promise.resolve(shardCardText({ok: false, reason: 'Unknown card'}, {result: 'fail'}));
+    if (!cmd) return this.pictureCardState().then(function (card) { return shardCardText(card, {result: 'fail', note: 'It did not work'}); });
+    // The TV's answer to the set is not judged (as in Vetro's launcher): the card is read again and says what the mode is now.
+    return this.execute(cmd, 30000).then(null, function () { return null; }).then(function () { return self.pictureCardState(); }).then(function (card) {
+        var done = card.ok && card.rows.some(function (r) { return r.ticked && PICTURE_NAMES[id] === r.label; });
+        return shardCardText(card, {result: done ? 'ok' : 'fail', note: done ? '' : 'It did not work'});
+    });
+};
+
 // The launcher sends the row as the user left it (moved, a tile taken out or added from All apps), always whole, and does not wait for
 // the answer. Only the newest row matters, so a row that arrives while another change is under way waits as "pending" and replaces any
 // older pending one; it is applied as soon as the launcher is free (a quick second hold on All apps is not lost). One read of the Home
@@ -2028,4 +2126,4 @@ Dock.prototype.checkCustomApp = function (appId) {
 };
 
 module.exports = {MAX_TILES: MAX_TILES, MAX_LOOKS: MAX_LOOKS, checkPicture: checkPicture, cleanTiles: cleanTiles, cleanLooks: cleanLooks, HOME_PICTURE_SCRIPT: HOME_PICTURE_SCRIPT, HOME_ON_SCREEN_AWK: HOME_ON_SCREEN_AWK, idleHomeScript: idleHomeScript, parseAudio: parseAudio, rowAfter: rowAfter, cleanRow: cleanRow, Dock: Dock, runningCheck: runningCheck, parseCheck: parseCheck, STATE_FILE: STATE_FILE, APPS_FILE: APPS_FILE, CUSTOM_APPS_FILE: CUSTOM_APPS_FILE,
-    customCandidate: customCandidate, customAppCheck: customAppCheck, apiAccessScript: apiAccessScript, hexLabel: hexLabel, LOG_FILE: LOG_FILE, shardCardText: shardCardText, cleanCards: cleanCards};
+    customCandidate: customCandidate, customAppCheck: customAppCheck, apiAccessScript: apiAccessScript, hexLabel: hexLabel, LOG_FILE: LOG_FILE, shardCardText: shardCardText, pictureCard: pictureCard, pictureGroupAnswers: pictureGroupAnswers, PICTURE_CANDIDATES: PICTURE_CANDIDATES, cleanCards: cleanCards};
