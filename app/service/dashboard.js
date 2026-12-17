@@ -43,7 +43,7 @@ var sendKeyLabels={};SEND_KEYS.forEach(function(g){g[1].forEach(function(k){send
 var I18N={es:{
  'Quick settings':'Ajustes rápidos','Remapper':'Remapeo','Apps and processes':'Apps y procesos','Resource monitor':'Monitor de recursos',
  'Settings and controls':'Ajustes y controles','DNS blocking':'Bloqueo DNS','Connections':'Conexiones','Session history':'Historial de la sesión',
- 'About Vetro':'Acerca de Vetro','Language':'Idioma','Close menu ×':'Cerrar menú ×','Preview':'Beta','Main':'Principal',
+ 'About Vetro':'Acerca de Vetro','Language':'Idioma','Close menu ×':'Cerrar menú ×','Preview':'Vista previa','Preview · badge':'Beta','Main':'Principal',
  'Vetro UI · Launcher, live TV, on-screen displays':'Vetro UI · Launcher, TV en directo, elementos en pantalla',
  'Vetro Shards · Plugin system':'Vetro Shards · Sistema de complementos',
  'Privacy and ads':'Privacidad y anuncios','Voice':'Voz','Disable':'Desactivar','Uninstall':'Desinstalar','Developer settings':'Opciones de desarrollador',
@@ -134,7 +134,7 @@ var I18N={es:{
  'SDB LAN access enabled.':'Acceso SDB LAN activado.',
  'SDB LAN access off; network clients disconnected.':'Acceso SDB LAN desactivado; clientes de red desconectados.',
  'Checked on the TV':'Comprobado en la TV',
- 'Vetro TV Tuner':'Sintonizador Vetro TV',
+ 
  'Extra performance mode':'Modo de rendimiento extra',
  'Keep removed apps removed':'Mantener borradas las apps quitadas',
  'Exports your Vetro choices to a file, to import them after a firmware update, a reset or on another TV. Importing first lists what would change; nothing changes until you apply it. The file has your MQTT server and user name, Remapper rules and blocked domains, never passwords or pairing: keep it private.':'Exporta tus ajustes de Vetro a un archivo para importarlos tras actualizar el firmware, restablecer o en otra TV. Al importar se muestra primero qué cambiaría; nada cambia hasta que lo apliques. El archivo incluye tu servidor y usuario MQTT, reglas de Remapeo y dominios bloqueados, nunca contraseñas ni emparejamientos: mantenlo privado.',
@@ -361,7 +361,470 @@ var I18N={es:{
  'Pairing on. Unpaired devices must pair with a code shown on the TV.':'Emparejamiento activado. Los dispositivos no emparejados deben emparejarse con un código que aparece en la TV.',
  'Pairing off. Devices on your home network can use Vetro without a code.':'Emparejamiento desactivado. Los dispositivos de tu red doméstica pueden usar Vetro sin código.',
  'Background apps are closed after {idle} minutes off screen, or the one idle longest after {low} minutes when the TV has less than {mem} MiB available. A closed app starts from the beginning when you open it again, a few seconds slower.':'Las apps en segundo plano se cierran tras {idle} minutos fuera de pantalla, o la que lleva más tiempo inactiva tras {low} minutos cuando la TV tiene menos de {mem} MiB libres. Una app cerrada empieza desde el principio al volver a abrirla, unos segundos más lenta.',
- 'Apps never closed ({n} chosen)':'Apps que nunca se cierran ({n} elegidas)'
+ 'Apps never closed ({n} chosen)':'Apps que nunca se cierran ({n} elegidas)',
+ // Vetro UI → Overview and On-screen displays
+ 'Overview':'Resumen',
+ 
+ 'Live TV':'TV en directo',
+ 'On-screen displays':'Elementos en pantalla',
+ 'On your TV':'En tu TV',
+ 'Sample apps and channels.':'Apps y canales de ejemplo.',
+ 'Sample channels.':'Canales de ejemplo.',
+ 'Vetro launcher':'Launcher de Vetro',
+ 'Up opens Sources.':'Arriba abre Fuentes.',
+ 'TV guide':'Guía de TV',
+ 'On live TV.':'En la TV en directo.',
+ 'Volume bar':'Barra de volumen',
+ 'Number pad':'Teclado numérico',
+ 'Control center':'Centro de control',
+ 'From the launcher.':'Desde el launcher.',
+ 'Hidden: Vol changes the level, no bar.':'Oculta: Vol cambia el nivel, sin barra.',
+ 'What the Home key opens.':'Lo que abre la tecla Home.',
+ 'Not available':'No disponible',
+ 'the Vetro launcher':'el launcher de Vetro',
+ 'Samsung’s Home':'el inicio de Samsung',
+ 'The Home key opens {what}.':'La tecla Home abre {what}.',
+ 'Custom launcher':'Launcher personalizado',
+ 'Vetro’s own tuner, guide included.':'El sintonizador propio de Vetro, con guía incluida.',
+ 'Banner, Channel list and TV guide over live TV.':'Banner, lista de canales y guía de TV sobre la TV en directo.',
+ 'This TV cannot run the tuner.':'Esta TV no puede ejecutar el sintonizador.',
+ 'Down on the apps row: up to {n} cards':'Abajo en la fila de apps: hasta {n} tarjetas',
+ 'Needs the Vetro launcher':'Necesita el launcher de Vetro',
+ 'Vol and Mute show Vetro’s bar instead of Samsung’s.':'Vol y Silencio muestran la barra de Vetro en vez de la de Samsung.',
+ '123 opens Vetro’s pad instead of Samsung’s.':'123 abre el teclado de Vetro en vez del de Samsung.',
+ 'How they fit together':'Cómo encajan',
+ 'One launcher on Home:':'Un launcher en Home:',
+ 'Samsung’s Home, the Vetro launcher or another app.':'el inicio de Samsung, el launcher de Vetro u otra app.',
+ 'The Volume bar and Number pad are drawn by the launcher':'La barra de volumen y el teclado numérico los dibuja el launcher',
+ ', so they need one on the Home key.':', así que necesitan uno en la tecla Home.',
+ 'Their keys come through the Remapper’s interception':'Sus teclas llegan por la intercepción del Remapeo',
+ ', which Vetro UI turns on for you.':', que Vetro UI activa por ti.',
+ 'Vetro UI comes first:':'Vetro UI va primero:',
+ 'shortcuts on the same key pause after you confirm.':'los atajos en la misma tecla se pausan cuando confirmas.',
+ 'Live TV runs on its own.':'TV en directo funciona por su cuenta.',
+ 'What Vetro UI draws on the TV':'Lo que Vetro UI dibuja en la TV',
+ 'Launcher and Control center':'Launcher y Centro de control',
+ 'Live TV, Volume bar and Number pad':'TV en directo, barra de volumen y teclado numérico',
+ 'Choose':'Elegir',
+ 'Details':'Detalles',
+ 'Not in this package':'No incluido en este paquete',
+ 'On · running':'Activado · en marcha',
+ 'On · not running':'Activado · detenido',
+ 'On · state unknown':'Activado · estado desconocido',
+ 'Turn off screen':'Apagar la pantalla',
+ 'Nothing (key off)':'Nada (tecla desactivada)',
+ 'Needs a launcher':'Necesita un launcher',
+ 'Needs the remote interception':'Necesita la intercepción del mando',
+ 'Paused: the Remapper is listening':'En pausa: el Remapeo está escuchando',
+ '{n} shortcut of yours on the same key':'{n} atajo tuyo en la misma tecla',
+ '{n} shortcuts of yours on the same keys':'{n} atajos tuyos en las mismas teclas',
+ '{name} is switched off in Vetro Shards. Turn it on there to use this part.':'{name} está desactivado en Vetro Shards. Actívalo allí para usar esta parte.',
+ 'the optical output':'la salida óptica',
+ 'Bluetooth headphones or a speaker':'auriculares o un altavoz Bluetooth',
+ 'two Bluetooth devices':'dos dispositivos Bluetooth',
+ 'a receiver or soundbar on HDMI':'un receptor o barra de sonido por HDMI',
+ 'a Wi-Fi speaker':'un altavoz Wi-Fi',
+ 'the TV and a receiver on HDMI':'la TV y un receptor por HDMI',
+ 'the TV and the optical output':'la TV y la salida óptica',
+ 'the TV and a Wi-Fi speaker':'la TV y un altavoz Wi-Fi',
+ 'the optical output (centre mode)':'la salida óptica (modo central)',
+ 'a receiver on HDMI (centre mode)':'un receptor por HDMI (modo central)',
+ 'headphones':'los auriculares',
+ 'the line out':'la salida de línea',
+ 'a USB headset':'unos auriculares USB',
+ ' The number pad, the launcher and the Control center work as usual.':' El teclado numérico, el launcher y el Centro de control funcionan como siempre.',
+ 'Sound goes to {name}. Vol and Mute pass to it through Samsung, so Samsung’s bar shows its level and Vetro’s bar stays away.':'El sonido va a {name}. Vol y Silencio le llegan a través de Samsung, así que se ve la barra de Samsung con su nivel y la de Vetro no aparece.',
+ 'Sound goes to {name}. Vol and Mute pass to Samsung, which sets the level of the Bluetooth device, so Samsung’s bar shows and Vetro’s bar stays away.':'El sonido va a {name}. Vol y Silencio pasan a Samsung, que ajusta el nivel del dispositivo Bluetooth, así que se ve la barra de Samsung y la de Vetro no aparece.',
+ 'Sound plays on {name}. Vol and Mute pass to Samsung, which drives the soundbar (by infrared or Q-Symphony), so Samsung’s bar shows and Vetro’s bar stays away.':'El sonido suena en {name}. Vol y Silencio pasan a Samsung, que controla la barra de sonido (por infrarrojos o Q-Symphony), así que se ve la barra de Samsung y la de Vetro no aparece.',
+ 'Sound goes to {name}. Vol and Mute pass to Samsung, which drives the soundbar (by infrared or Q-Symphony), so Samsung’s bar shows and Vetro’s bar stays away.':'El sonido va a {name}. Vol y Silencio pasan a Samsung, que controla la barra de sonido (por infrarrojos o Q-Symphony), así que se ve la barra de Samsung y la de Vetro no aparece.',
+ 'Sound goes to {name}. Vetro’s bar changes the TV’s own level; whether {name} follows it has not been tried. If Vol stops working, turn the Volume bar off.':'El sonido va a {name}. La barra de Vetro cambia el nivel propio de la TV; no se ha probado si {name} lo sigue. Si Vol deja de funcionar, desactiva la barra de volumen.',
+ 'One of your shortcuts stops running.':'Uno de tus atajos deja de funcionar.',
+ '{n} of your shortcuts stop running.':'{n} de tus atajos dejan de funcionar.',
+ 'Key {label} ({code}) opens {action}':'La tecla {label} ({code}) abre {action}',
+ ': the {part} is on and the launcher draws it, and Vetro UI’s keys come first. Turn the {part} off in On-screen displays to keep it.':': la {part} está activada y la dibuja el launcher, y las teclas de Vetro UI van primero. Desactiva la {part} en Elementos en pantalla para conservarlo.',
+ ': the {part} is on and the launcher draws it, and Vetro UI’s keys come first. Turn the {part} off in On-screen displays to keep them.':': la {part} está activada y la dibuja el launcher, y las teclas de Vetro UI van primero. Desactiva la {part} en Elementos en pantalla para conservarlos.',
+ 'Confirm launcher switch':'Confirmar el cambio de launcher',
+ 'Switch the Home key from {from} to {to}?':'¿Cambiar la tecla Home de {from} a {to}?',
+ 'Vetro turns {from} off, then {to} on. Autorun Smart Hub stays off. If the second step fails, Home opens Samsung Home until you try again.':'Vetro desactiva {from} y luego activa {to}. El inicio automático de Smart Hub sigue desactivado. Si falla el segundo paso, Home abre Samsung Home hasta que lo vuelvas a intentar.',
+ 'Switch':'Cambiar',
+ 'Turn off the custom launcher':'Desactivar el launcher personalizado',
+ 'Turn off the Vetro launcher':'Desactivar el launcher de Vetro',
+ 'Turn on the Vetro launcher':'Activar el launcher de Vetro',
+ 'Turn on the custom launcher':'Activar el launcher personalizado',
+ 'The original launcher is still on.':'El launcher original sigue activado.',
+ 'Confirm shortcut conflict':'Confirmar el conflicto de atajos',
+ 'volume bar':'barra de volumen',
+ 'number pad':'teclado numérico',
+ 'One of your shortcuts uses the same key.':'Uno de tus atajos usa la misma tecla.',
+ '{n} of your shortcuts use the same key.':'{n} de tus atajos usan la misma tecla.',
+ 'While the {part} is on, Vetro UI’s keys come first and this shortcut does not run. It stays saved and works again when you turn the {part} off.':'Mientras la {part} esté activada, las teclas de Vetro UI van primero y este atajo no funciona. Sigue guardado y vuelve a funcionar cuando desactives la {part}.',
+ 'While the {part} is on, Vetro UI’s keys come first and these shortcuts do not run. They stay saved and work again when you turn the {part} off.':'Mientras la {part} esté activada, las teclas de Vetro UI van primero y estos atajos no funcionan. Siguen guardados y vuelven a funcionar cuando desactives la {part}.',
+ 'Turn on anyway':'Activar igualmente',
+ 'Turn on the volume bar':'Activar la barra de volumen',
+ 'Turn off the volume bar':'Desactivar la barra de volumen',
+ 'Turn on the number pad':'Activar el teclado numérico',
+ 'Turn off the number pad':'Desactivar el teclado numérico',
+ 'Drawn by the Vetro launcher.':'Lo dibuja el launcher de Vetro.',
+ 'Drawn by Vetro while {name} is the launcher.':'Lo dibuja Vetro mientras {name} es el launcher.',
+ 'Turn on a launcher to use these displays.':'Activa un launcher para usar estos elementos.',
+ 'Choose a launcher':'Elegir un launcher',
+ 'The remote interception could not be read ({error}). Open this page again to retry.':'No se pudo leer la intercepción del mando ({error}). Vuelve a abrir esta página para reintentarlo.',
+ 'Reading the remote interception…':'Leyendo la intercepción del mando…',
+ 'Remote interception on':'Intercepción del mando activada',
+ ', turned on by Vetro UI':', activada por Vetro UI',
+ ' (connecting)':' (conectando)',
+ '. Their keys are locked in the Remapper.':'. Sus teclas están bloqueadas en el Remapeo.',
+ 'The remote interception is off':'La intercepción del mando está desactivada',
+ ', so Vol and 123 still go to Samsung':', así que Vol y 123 siguen yendo a Samsung',
+ '. It turns on when you switch one of these on':'. Se activa cuando enciendes uno de estos',
+ '; last try: {problem}':'; último intento: {problem}',
+ 'Open the Remapper':'Abrir el Remapeo',
+ 'What they need':'Lo que necesitan',
+ 'Vol and Mute show Vetro’s bar instead of Samsung’s. With a receiver on HDMI, a soundbar on optical or Bluetooth headphones, Vol goes to Samsung and its bar shows.':'Vol y Silencio muestran la barra de Vetro en vez de la de Samsung. Con un receptor por HDMI, una barra de sonido por óptico o auriculares Bluetooth, Vol va a Samsung y se ve su barra.',
+ 'Position':'Posición',
+ 'Volume bar position':'Posición de la barra de volumen',
+ 'Left':'Izquierda',
+ 'Right':'Derecha',
+ 'Top':'Arriba',
+ 'Bottom':'Abajo',
+ 'Hidden':'Oculta',
+ 'The on-screen displays':'Los elementos en pantalla',
+ 'Up':'Arriba',
+ 'Down':'Abajo',
+ 'Mute: press VOL':'Silencio: pulsa VOL',
+ 'Pause the slideshow':'Pausar las imágenes',
+ 'Play the slideshow':'Reproducir las imágenes',
+ // Vetro UI → Launcher: Control center and Home and sources
+ 'Row':'Fila',
+ 'All apps':'Todas las apps',
+ 'Home and sources':'Home y fuentes',
+ 'Unsaved':'Sin guardar',
+ 'Task manager':'Administrador de tareas',
+ 'Apps sorted by memory. Press OK to switch, hold OK to close. By zabique.':'Apps ordenadas por memoria. Pulsa OK para cambiar, mantén OK para cerrar. Por zabique.',
+ 'Audio output':'Salida de audio',
+ 'Press OK to choose TV speakers or paired Bluetooth audio.':'Pulsa OK para elegir los altavoces de la TV o un audio Bluetooth emparejado.',
+ 'Picture mode':'Modo de imagen',
+ 'Press OK to change Picture mode for this source. Locked in Game mode.':'Pulsa OK para cambiar el modo de imagen de esta fuente. Bloqueado en modo Juego.',
+ 'Sleep timer':'Temporizador',
+ 'Samsung’s timer: off, 30, 60, 120 or 180 minutes. The TV warns a minute before.':'El temporizador de Samsung: apagado, 30, 60, 120 o 180 minutos. La TV avisa un minuto antes.',
+ 'A Shard adds this card. Press OK to choose a row. If the Shard does not respond, the card says “Not available”.':'Un Shard añade esta tarjeta. Pulsa OK para elegir una fila. Si el Shard no responde, la tarjeta dice «Not available».',
+ '{n} of {max} cards':'{n} de {max} tarjetas',
+ 'Order changed':'Orden cambiado',
+ 'Only in the Vetro launcher':'Solo en el launcher de Vetro',
+ 'A shortcut of yours uses {keys}. While the remote interception is on, the launcher never gets that key, so the Control center cannot use it.':'Un atajo tuyo usa {keys}. Mientras la intercepción del mando esté activada, el launcher nunca recibe esa tecla, así que el Centro de control no puede usarla.',
+ 'Shortcuts of yours use {keys}. While the remote interception is on, the launcher never gets that key, so the Control center cannot use it.':'Unos atajos tuyos usan {keys}. Mientras la intercepción del mando esté activada, el launcher nunca recibe esa tecla, así que el Centro de control no puede usarla.',
+ 'Card order — drag to reorder, or hold and drag on touch.':'Orden de las tarjetas: arrastra para reordenar, o mantén pulsado y arrastra en pantallas táctiles.',
+ '{name}, position {i} of {n}':'{name}, posición {i} de {n}',
+ 'Drag to reorder, or hold and drag on touch':'Arrastra para reordenar, o mantén pulsado y arrastra en pantallas táctiles',
+ 'Unsaved card order. Card switches apply immediately.':'Orden de tarjetas sin guardar. Los interruptores de las tarjetas se aplican al momento.',
+ 'Apply order':'Aplicar orden',
+ 'Down on the apps row opens up to {max} cards, {visible} at a time; Left and Right move between them.':'Abajo en la fila de apps abre hasta {max} tarjetas, {visible} a la vez; Izquierda y Derecha pasan de una a otra.',
+ ' A Shard card keeps its Shard on, which uses some of the TV’s memory.':' Una tarjeta de Shard mantiene su Shard activo, lo que usa algo de memoria de la TV.',
+ '. Your choice is kept: the card comes back with the Shard.':'. Tu elección se conserva: la tarjeta vuelve con el Shard.',
+ 'Paused':'En pausa',
+ '“Control center” under the bar':'«Centro de control» bajo la barra',
+ 'Down opens the cards either way.':'Abajo abre las tarjetas de todos modos.',
+ 'No card is on':'Ninguna tarjeta activada',
+ 'Left and Right move between the cards.':'Izquierda y Derecha pasan de una tarjeta a otra.',
+ 'Shows once a card is on.':'Aparece cuando hay una tarjeta activada.',
+ 'Running':'En marcha',
+ 'Not running':'Detenido',
+ 'State unknown':'Estado desconocido',
+ 'What Home opens':'Lo que abre Home',
+ 'Another app':'Otra app',
+ 'Reading the app list…':'Leyendo la lista de apps…',
+ 'No installed launcher app found. Install one on the TV, then refresh.':'No se encontró ninguna app de launcher instalada. Instala una en la TV y luego refresca.',
+ 'App for the Home key':'App para la tecla Home',
+ 'The Vetro launcher, with the same apps and icons as Samsung Home. Change its row in the Row tab.':'El launcher de Vetro, con las mismas apps e iconos que Samsung Home. Cambia su fila en la pestaña Fila.',
+ 'Use {name}':'Usar {name}',
+ 'Samsung Home stays installed and enabled.':'Samsung Home sigue instalado y activado.',
+ 'Samsung’s own Home.':'El inicio propio de Samsung.',
+ 'Confirm launcher':'Confirmar el launcher',
+ 'Turn on the Vetro launcher?':'¿Activar el launcher de Vetro?',
+ 'The Home key opens it instead of Samsung’s Home, and Vetro closes Samsung’s Home each time you press it. If the launcher stops, the Home key goes back to Samsung’s Home by itself. Samsung’s':'La tecla Home lo abre en vez del inicio de Samsung, y Vetro cierra el inicio de Samsung cada vez que la pulsas. Si el launcher se detiene, la tecla Home vuelve sola al inicio de Samsung. El',
+ 'is off while the launcher is on, so the TV does not power on into Samsung’s Home.':'de Samsung está desactivado mientras el launcher esté activo, así que la TV no se enciende en el inicio de Samsung.',
+ 'Turn on launcher':'Activar launcher',
+ 'Confirm custom launcher':'Confirmar el launcher personalizado',
+ 'Use {name} as the launcher?':'¿Usar {name} como launcher?',
+ 'Home opens this app, closes Samsung Home and turns off Autorun Smart Hub. If the app keeps failing to start, Home returns to Samsung Home.':'Home abre esta app, cierra Samsung Home y desactiva el inicio automático de Smart Hub. Si la app sigue sin arrancar, Home vuelve a Samsung Home.',
+ 'Turn on':'Activar',
+ 'Confirm Samsung Home':'Confirmar Samsung Home',
+ 'Go back to Samsung Home?':'¿Volver a Samsung Home?',
+ 'Home opens Samsung’s Home again. Your row, tiles and settings are kept for later.':'Home vuelve a abrir el inicio de Samsung. Tu fila, mosaicos y ajustes se guardan para más adelante.',
+ 'Use Samsung Home':'Usar Samsung Home',
+ 'The launcher state could not be read: {error}':'No se pudo leer el estado del launcher: {error}',
+ 'Home button':'Botón Home',
+ 'Home opens {what}.':'Home abre {what}.',
+ 'Sources':'Fuentes',
+ 'Sources page':'Página de fuentes',
+ 'Up on the row opens the TV’s inputs. Inputs on the row stay there when it is off.':'Arriba en la fila abre las entradas de la TV. Las entradas de la fila se quedan ahí cuando está desactivada.',
+ 'Samsung’s pictures for HDMI tiles':'Imágenes de Samsung para los mosaicos HDMI',
+ 'On the row and the Sources page.':'En la fila y en la página de fuentes.',
+ 'Only connected inputs':'Solo entradas conectadas',
+ 'Sources lists TV and the HDMI ports with a device plugged in and on.':'Fuentes muestra la TV y los puertos HDMI con un dispositivo conectado y encendido.',
+ 'Hide TV':'Ocultar TV',
+ 'For a TV without an antenna. The tuner and remapped keys still use it; with no other input, TV stays.':'Para una TV sin antena. El sintonizador y las teclas remapeadas la siguen usando; si no hay otra entrada, TV se queda.',
+ 'Samsung Home closes 25 s after the TV wakes from standby, or after 10 minutes unused. It opens again when you choose it, a little slower the first time.':'Samsung Home se cierra 25 s después de que la TV salga del modo de espera, o tras 10 minutos sin usarse. Se vuelve a abrir cuando lo eliges, un poco más lento la primera vez.',
+ 'Closed {n} time since Vetro started':'Cerrado {n} vez desde que arrancó Vetro',
+ 'Closed {n} times since Vetro started':'Cerrado {n} veces desde que arrancó Vetro',
+ 'Paused: the TV opens it again by itself; turn this off and on to try again':'En pausa: la TV lo vuelve a abrir sola; desactívalo y actívalo para reintentarlo',
+ 'Fix TizenTube':'Arreglar TizenTube',
+ 'Uses YouTube’s icon for TizenTube and closes Samsung’s YouTube first.':'Usa el icono de YouTube para TizenTube y cierra antes el YouTube de Samsung.',
+ 'TizenTube is not installed on this TV':'TizenTube no está instalado en esta TV',
+ 'TizenTube is not in Samsung’s Home row':'TizenTube no está en la fila de inicio de Samsung',
+ '{n} app from Samsung’s Home row.':'{n} app de la fila de inicio de Samsung.',
+ '{n} apps from Samsung’s Home row.':'{n} apps de la fila de inicio de Samsung.',
+ ' Left out: {list}.':' Fuera: {list}.',
+ 'Launcher log':'Registro del launcher',
+ 'Troubleshooting':'Solución de problemas',
+ 'Refresh status reads the launcher’s state again.':'Refrescar estado vuelve a leer el estado del launcher.',
+ ' Rebuild app list reads Samsung’s Home row again and restarts the launcher.':' Reconstruir lista de apps vuelve a leer la fila de inicio de Samsung y reinicia el launcher.',
+ 'Refresh status':'Refrescar estado',
+ 'Rebuild app list':'Reconstruir lista de apps',
+ 'To change launchers, use Home button above. Leave Samsung Home enabled.':'Para cambiar de launcher, usa Botón Home, arriba. Deja Samsung Home activado.',
+ 'Choose what Home opens and which inputs appear in the launcher.':'Elige lo que abre Home y qué entradas aparecen en el launcher.',
+ 'Troubleshooting and advanced settings':'Solución de problemas y ajustes avanzados',
+ 'Not installed':'No instalado',
+ // Vetro UI → Launcher: Row and All apps
+ 'Custom tile':'Mosaico personalizado',
+ 'Input':'Entrada',
+ '{name}, {i} of {n}':'{name}, {i} de {n}',
+ 'The launcher’s row':'La fila del launcher',
+ 'Add tile':'Añadir mosaico',
+ 'Move {name} left':'Mover {name} a la izquierda',
+ 'Move {name} right':'Mover {name} a la derecha',
+ '{i} of {n}':'{i} de {n}',
+ 'No tiles yet.':'Aún no hay mosaicos.',
+ 'Drag a tile, or hold then drag on a phone.':'Arrastra un mosaico, o mantén pulsado y arrastra en un móvil.',
+ 'Save row':'Guardar fila',
+ 'Unsaved changes to this row. Switches apply immediately.':'Cambios sin guardar en esta fila. Los interruptores se aplican al momento.',
+ ' · originally {name}':' · originalmente {name}',
+ 'Close the panel':'Cerrar el panel',
+ 'Close':'Cerrar',
+ 'When it is pressed':'Al pulsarlo',
+ 'Edit name and actions':'Editar nombre y acciones',
+ 'Name':'Nombre',
+ 'Name for {name}':'Nombre para {name}',
+ 'Save name':'Guardar nombre',
+ 'Use the original name':'Usar el nombre original',
+ 'Picture':'Imagen',
+ 'Upload a PNG':'Subir un PNG',
+ 'Remove picture':'Quitar imagen',
+ 'Use the original picture':'Usar la imagen original',
+ 'Choose from the icon library':'Elegir de la biblioteca de iconos',
+ 'A square PNG, 32 to 1024 px (256 px or more stays sharp on the TV), up to 512 KB.':'Un PNG cuadrado, de 32 a 1024 px (256 px o más se ve nítido en la TV), hasta 512 KB.',
+ 'Remove from row':'Quitar de la fila',
+ 'Delete custom tile':'Borrar mosaico personalizado',
+ 'Removing this tile keeps it in Add tile → Custom tiles.':'Al quitar este mosaico se conserva en Añadir mosaico → Mosaicos personalizados.',
+ 'Removing the tile leaves the app installed and does not change its visibility in All apps.':'Al quitar el mosaico la app sigue instalada y no cambia su visibilidad en Todas las apps.',
+ 'Only the shortcut is removed from the row.':'Solo se quita el acceso directo de la fila.',
+ 'On the row':'En la fila',
+ 'Add {name}':'Añadir {name}',
+ 'Add':'Añadir',
+ 'The TV’s inputs are listed here once the Vetro launcher has run.':'Las entradas de la TV aparecen aquí cuando el launcher de Vetro se haya ejecutado.',
+ 'Edit {name}':'Editar {name}',
+ 'Delete {name}':'Borrar {name}',
+ 'Edit':'Editar',
+ 'A custom tile runs up to {n} actions: switch to an HDMI input, open an app, send an MQTT message to Home Assistant.':'Un mosaico personalizado ejecuta hasta {n} acciones: cambiar a una entrada HDMI, abrir una app, enviar un mensaje MQTT a Home Assistant.',
+ 'New custom tile':'Nuevo mosaico personalizado',
+ 'Search apps':'Buscar apps',
+ 'The TV’s apps are listed here once the Vetro launcher has run.':'Las apps de la TV aparecen aquí cuando el launcher de Vetro se haya ejecutado.',
+ 'What to add':'Qué añadir',
+ 'Inputs':'Entradas',
+ 'Custom tiles':'Mosaicos personalizados',
+ 'New tiles go at the end of the row.':'Los mosaicos nuevos van al final de la fila.',
+ 'Confirm delete':'Confirmar el borrado',
+ 'Delete {name}?':'¿Borrar {name}?',
+ 'The tile leaves the launcher and its picture is deleted.':'El mosaico sale del launcher y se borra su imagen.',
+ 'Delete tile':'Borrar mosaico',
+ 'tile':'mosaico',
+ 'For example Plex':'Por ejemplo Plex',
+ 'When the tile is pressed':'Al pulsar el mosaico',
+ 'The actions run in order. An MQTT message needs the Home Assistant connection.':'Las acciones se ejecutan en orden. Un mensaje MQTT necesita la conexión con Home Assistant.',
+ 'Add an action':'Añadir una acción',
+ 'Save tile':'Guardar mosaico',
+ 'The tile joins the end of the row. Add a picture once it is saved.':'El mosaico se une al final de la fila. Añade una imagen cuando esté guardado.',
+ 'The row shows on the TV once Home opens the Vetro launcher.':'La fila aparece en la TV cuando Home abra el launcher de Vetro.',
+ 'Change Home':'Cambiar Home',
+ 'The bar':'La barra',
+ 'Each switch applies at once.':'Cada interruptor se aplica al momento.',
+ 'Clock':'Reloj',
+ 'Above the bar, at the right.':'Encima de la barra, a la derecha.',
+ 'Clock format':'Formato del reloj',
+ '24-hour':'24 horas',
+ '12-hour':'12 horas',
+ 'Name of the selected tile':'Nombre del mosaico seleccionado',
+ 'Under the bar, at the left.':'Debajo de la barra, a la izquierda.',
+ 'Turns off the launcher’s animations.':'Desactiva las animaciones del launcher.',
+ 'Samsung’s order':'Orden de Samsung',
+ 'Puts the row back as on Samsung Home. Your names, pictures and custom tiles stay.':'Deja la fila como en Samsung Home. Tus nombres, imágenes y mosaicos personalizados se quedan.',
+ 'Use Samsung’s row again':'Volver a usar la fila de Samsung',
+ 'Show {name} in All apps':'Mostrar {name} en Todas las apps',
+ 'Shown':'Visible',
+ 'Which apps':'Qué apps',
+ 'All':'Todas',
+ 'Hidden ({n})':'Ocultas ({n})',
+ 'Search':'Buscar',
+ 'No app is hidden.':'No hay ninguna app oculta.',
+ 'The store button in All apps opens TV-Store by':'El botón de tienda de Todas las apps abre TV-Store de',
+ '; Samsung’s store opens if TV-Store fails.':'; si TV-Store falla, se abre la tienda de Samsung.',
+ 'TV-Store for the store button':'TV-Store para el botón de tienda',
+ 'Hiding an app here leaves it on the row. To disable or uninstall it, go to Quick settings.':'Ocultar una app aquí la deja en la fila. Para desactivarla o desinstalarla, ve a Ajustes rápidos.',
+ 'Store button':'Botón de tienda',
+ // Vetro UI → Launcher icons and tiles, Live TV
+ 'No icon library is configured.':'No hay ninguna biblioteca de iconos configurada.',
+ 'The library answered {status}':'La biblioteca respondió {status}',
+ 'The library’s list is not one this Vetro reads':'La lista de la biblioteca no es una que esta versión de Vetro sepa leer',
+ 'Could not read the icon library: {error}':'No se pudo leer la biblioteca de iconos: {error}',
+ 'the library':'la biblioteca',
+ 'All packs':'Todos los paquetes',
+ 'Pack':'Paquete',
+ 'Icon library for {name}':'Biblioteca de iconos para {name}',
+ 'Icons from the':'Iconos de la',
+ 'Vetro icon library':'biblioteca de iconos de Vetro',
+ 'Close the icon library':'Cerrar la biblioteca de iconos',
+ 'Reading the library…':'Leyendo la biblioteca…',
+ 'Try again':'Reintentar',
+ 'Other':'Otros',
+ 'Matches “{name}”':'Coincidencias con «{name}»',
+ 'Use the {name} icon':'Usar el icono {name}',
+ 'Could not use the {name} icon: {error}.':'No se pudo usar el icono {name}: {error}.',
+ 'Use {n} icon from {from}':'Usar {n} icono de {from}',
+ 'Use {n} icons from {from}':'Usar {n} iconos de {from}',
+ 'the icon library':'la biblioteca de iconos',
+ 'Put back the original picture on {n} tile? Pictures you uploaded are removed too; names stay.':'¿Volver a la imagen original en {n} mosaico? También se quitan las imágenes que subiste; los nombres se quedan.',
+ 'Put back the original picture on {n} tiles? Pictures you uploaded are removed too; names stay.':'¿Volver a la imagen original en {n} mosaicos? También se quitan las imágenes que subiste; los nombres se quedan.',
+ 'Put back the original pictures':'Volver a las imágenes originales',
+ 'not confirmed':'sin confirmar',
+ 'Saved {done} of {total} pictures on the TV. Not saved: {list}.':'Se guardaron {done} de {total} imágenes en la TV. Sin guardar: {list}.',
+ '{label}: saved on the TV.':'{label}: guardado en la TV.',
+ ' The launcher shows them the next time it opens.':' El launcher las muestra la próxima vez que se abra.',
+ 'Partly saved':'Guardado en parte',
+ 'Saved':'Guardado',
+ 'Some pictures were not saved. See the activity log for why.':'Algunas imágenes no se guardaron. Mira el historial de actividad para saber por qué.',
+ 'The pictures were not saved. See the activity log for why.':'Las imágenes no se guardaron. Mira el historial de actividad para saber por qué.',
+ 'Gives each tile on the row, and each input, the icon of the same name from one pack.':'Da a cada mosaico de la fila, y a cada entrada, el icono del mismo nombre de un paquete.',
+ 'Gives each tile on the row, and each input, the icon of the same name from the':'Da a cada mosaico de la fila, y a cada entrada, el icono del mismo nombre de la',
+ 'Find icons':'Buscar iconos',
+ 'No tile matches an icon in {name}.':'Ningún mosaico coincide con un icono de {name}.',
+ 'Use the {icon} icon for {name}':'Usar el icono {icon} para {name}',
+ ' · has its own picture':' · tiene su propia imagen',
+ 'Use {n} icon':'Usar {n} icono',
+ 'Use {n} icons':'Usar {n} iconos',
+ 'Use the icons':'Usar los iconos',
+ 'Icon library':'Biblioteca de iconos',
+ 'One pack for every tile':'Un paquete para todos los mosaicos',
+ 'Icons for every tile':'Iconos para todos los mosaicos',
+ '{n} tile has a picture of its own':'{n} mosaico tiene imagen propia',
+ '{n} tiles have a picture of their own':'{n} mosaicos tienen imagen propia',
+ ', all from the library':', todas de la biblioteca',
+ ', {n} from the library':', {n} de la biblioteca',
+ 'Check for updates':'Buscar actualizaciones',
+ 'The library has a newer icon for {names}.':'La biblioteca tiene un icono más nuevo para {names}.',
+ 'Update {n} icon':'Actualizar {n} icono',
+ 'Update {n} icons':'Actualizar {n} iconos',
+ 'The library icons are up to date.':'Los iconos de la biblioteca están al día.',
+ 'Use the original pictures':'Usar las imágenes originales',
+ 'Pictures on the tiles':'Imágenes de los mosaicos',
+ 'Switch input or press a key':'Cambiar de entrada o pulsar una tecla',
+ 'Open an app':'Abrir una app',
+ 'Send an MQTT message':'Enviar un mensaje MQTT',
+ 'Open {name}':'Abrir {name}',
+ 'MQTT to {topic}':'MQTT a {topic}',
+ 'Action {n}':'Acción {n}',
+ 'Key for action {n}':'Tecla para la acción {n}',
+ 'Select a key…':'Elige una tecla…',
+ 'App for action {n}':'App para la acción {n}',
+ 'MQTT topic for action {n}':'Tema MQTT para la acción {n}',
+ 'Topic, for example vetro/tiles':'Tema, por ejemplo vetro/tiles',
+ 'MQTT payload for action {n}':'Contenido MQTT para la acción {n}',
+ 'Payload (optional)':'Contenido (opcional)',
+ 'Remove':'Quitar',
+ 'The tile change was not confirmed':'No se confirmó el cambio del mosaico',
+ ' The launcher shows it the next time it opens.':' El launcher lo muestra la próxima vez que se abra.',
+ 'The change was not saved. See the activity log for why.':'El cambio no se guardó. Mira el historial de actividad para saber por qué.',
+ 'Give the tile a name.':'Ponle un nombre al mosaico.',
+ 'Every action needs a key, an app or an MQTT topic.':'Cada acción necesita una tecla, una app o un tema MQTT.',
+ 'Save tile {name}':'Guardar el mosaico {name}',
+ 'Add tile {name}':'Añadir el mosaico {name}',
+ '{name} is larger than 512 KB.':'{name} pesa más de 512 KB.',
+ 'Change the picture':'Cambiar la imagen',
+ 'Could not read {name}.':'No se pudo leer {name}.',
+ '; the launcher was restarted.':'; se reinició el launcher.',
+ '; it applies when the launcher is on.':'; se aplica cuando el launcher está activado.',
+ '{name} on':'{name}: activado',
+ '{name} off':'{name}: desactivado',
+ 'The volume bar moves to the left edge':'La barra de volumen pasa al borde izquierdo',
+ 'The volume bar moves to the right edge':'La barra de volumen pasa al borde derecho',
+ 'The volume bar moves to the top edge':'La barra de volumen pasa al borde superior',
+ 'The volume bar moves to the bottom edge':'La barra de volumen pasa al borde inferior',
+ 'Row saved on the TV.':'Fila guardada en la TV.',
+ 'All apps saved on the TV.':'Todas las apps guardado en la TV.',
+ 'Clock {n}-hour':'Reloj de {n} horas',
+ 'Clock off':'Reloj desactivado',
+ 'All apps now opens Samsung’s store':'Todas las apps abre ahora la tienda de Samsung',
+ 'All apps now opens TV-Store':'Todas las apps abre ahora TV-Store',
+ 'Custom launcher on and running. Press Home on the remote to open it.':'Launcher personalizado activado y en marcha. Pulsa Home en el mando para abrirlo.',
+ 'Custom launcher on. Press Home on the remote to open it.':'Launcher personalizado activado. Pulsa Home en el mando para abrirlo.',
+ 'Custom launcher off. Home opens Samsung Home.':'Launcher personalizado desactivado. Home abre Samsung Home.',
+ 'Launcher on and running. Press Home on the remote to open it.':'Launcher activado y en marcha. Pulsa Home en el mando para abrirlo.',
+ 'Launcher on. Press Home on the remote to open it.':'Launcher activado. Pulsa Home en el mando para abrirlo.',
+ 'Launcher off. Home opens Samsung Home.':'Launcher desactivado. Home abre Samsung Home.',
+ 'Source preference saved; the launcher was restarted.':'Preferencia de fuentes guardada; se reinició el launcher.',
+ 'Source preference saved; the preview was updated.':'Preferencia de fuentes guardada; se actualizó la vista previa.',
+ '; the launcher was restarted with the new list.':'; se reinició el launcher con la lista nueva.',
+ 'Samsung’s row is back':'Volvió la fila de Samsung',
+ 'Control center: {list}':'Centro de control: {list}',
+ 'off':'desactivado',
+ '; it shows in the Vetro launcher only.':'; solo se muestra en el launcher de Vetro.',
+ 'Volume bar on.':'Barra de volumen activada.',
+ 'Volume bar off: Samsung’s bar is back.':'Barra de volumen desactivada: vuelve la barra de Samsung.',
+ 'Number pad on.':'Teclado numérico activado.',
+ 'Number pad off: Samsung’s pad is back.':'Teclado numérico desactivado: vuelve el teclado de Samsung.',
+ 'The volume bar is hidden: Vol changes the level without a bar':'La barra de volumen está oculta: Vol cambia el nivel sin barra',
+ 'App list rebuilt and the launcher restarted.':'Lista de apps reconstruida y launcher reiniciado.',
+ 'The tuner state could not be read: {error}':'No se pudo leer el estado del sintonizador: {error}',
+ 'Vetro TV Tuner did not start. It will retry. Samsung’s tuner still works.':'Vetro TV Tuner no arrancó. Lo volverá a intentar. El sintonizador de Samsung sigue funcionando.',
+ 'Samsung’s live TV app is missing. Show tuner now still works.':'Falta la app de TV en directo de Samsung. Mostrar sintonizador ahora sigue funcionando.',
+ 'Confirm Vetro TV Tuner':'Confirmar Vetro TV Tuner',
+ 'Turn on Vetro TV Tuner?':'¿Activar Vetro TV Tuner?',
+ 'Vetro’s tuner appears over live TV and starts again after a restart. It covers the TV input only. Teletext stays with Samsung’s live TV app.':'El sintonizador de Vetro aparece sobre la TV en directo y vuelve a arrancar tras reiniciar. Solo cubre la entrada TV. El teletexto sigue en la app de TV en directo de Samsung.',
+ 'Turn on Vetro TV Tuner':'Activar Vetro TV Tuner',
+ 'Show tuner now':'Mostrar sintonizador ahora',
+ 'Tuner log':'Registro del sintonizador',
+ 'A shortcut of yours uses a key of the tuner: {keys}. While the remote interception is on, that key goes to the shortcut, not the tuner. Delete the shortcut in the Remapper to free it.':'Un atajo tuyo usa una tecla del sintonizador: {keys}. Mientras la intercepción del mando esté activada, esa tecla va al atajo, no al sintonizador. Borra el atajo en el Remapeo para liberarla.',
+ '{n} shortcuts of yours use a key of the tuner: {keys}. While the remote interception is on, those keys go to the shortcut, not the tuner. Delete the shortcut in the Remapper to free it.':'{n} atajos tuyos usan teclas del sintonizador: {keys}. Mientras la intercepción del mando esté activada, esas teclas van al atajo, no al sintonizador. Borra el atajo en el Remapeo para liberarlas.',
+ '{label} ({code}) opens {action}':'{label} ({code}) abre {action}',
+ 'Banner, Channel list, Channel pad and TV guide (EPG) over live TV.':'Banner, lista de canales, teclado de canales y guía de TV (EPG) sobre la TV en directo.',
+ 'Vetro TV Tuner on and running. Open live TV on the TV to see it.':'Vetro TV Tuner activado y en marcha. Abre la TV en directo en la TV para verlo.',
+ 'Vetro TV Tuner on. Open live TV on the TV to see it.':'Vetro TV Tuner activado. Abre la TV en directo en la TV para verlo.',
+ 'Vetro TV Tuner off. Samsung’s tuner is back.':'Vetro TV Tuner desactivado. Vuelve el sintonizador de Samsung.',
+ 'Sent to the TV.':'Enviado a la TV.',
+ 'Remote buttons':'Botones del mando',
+ 'Channel list':'Lista de canales',
+ 'Channel pad':'Teclado de canales',
+ 'Audio toast':'Aviso de audio',
+ 'Up and Down choose Audio or Subtitles. OK changes it.':'Arriba y Abajo eligen Audio o Subtítulos. OK lo cambia.',
+ 'The tuner’s screens':'Las pantallas del sintonizador',
+ 'Next and previous channel.':'Canal siguiente y anterior.',
+ 'Channel list. In the list, tunes. In Audio, changes the focused row.':'Lista de canales. En la lista, sintoniza. En Audio, cambia la fila seleccionada.',
+ 'TV guide. Hold to scroll faster. In Audio, moves to the Audio row.':'Guía de TV. Mantén pulsado para desplazarte más rápido. En Audio, pasa a la fila Audio.',
+ 'Opens Audio. Use Up or Down to select a row, then OK to change it. In the guide, earlier.':'Abre Audio. Usa Arriba o Abajo para elegir una fila y luego OK para cambiarla. En la guía, antes.',
+ 'Channel pad. In the guide, later.':'Teclado de canales. En la guía, después.',
+ 'CH + or CH −':'CH + o CH −',
+ // Vetro UI → descriptions of the TV pictures
+ 'The Banner at the bottom left of the screen: channel 9, Cinema HD, the film on air, its times, a progress bar and the time left.':'El Banner abajo a la izquierda de la pantalla: canal 9, Cinema HD, la película en emisión, su horario, una barra de progreso y el tiempo restante.',
+ 'The TV guide over the whole screen: the programme in focus with its times and description, a time axis, and seven channels with their programmes as rounded cells.':'La guía de TV a pantalla completa: el programa seleccionado con su horario y descripción, un eje de tiempo y siete canales con sus programas en celdas redondeadas.',
+ 'The Channel list on the right of the screen: eleven channels with their numbers and logos, Cinema HD selected.':'La lista de canales a la derecha de la pantalla: once canales con sus números y logos, Cinema HD seleccionado.',
+ 'The Channel pad on the right of the screen: the typed number 9 and the channel it goes to, Cinema HD, over a grid of keys 1 to 9, Delete, 0 and Go.':'El teclado de canales a la derecha de la pantalla: el número 9 escrito y el canal al que lleva, Cinema HD, sobre una cuadrícula de teclas del 1 al 9, Borrar, 0 e Ir.',
+ 'Info at the bottom left of the screen: channel 9, the film on air in large, its progress and description, what is on next, and on the right the clock, date, tuner and audio track.':'Info abajo a la izquierda de la pantalla: canal 9, la película en emisión en grande, su progreso y descripción, lo siguiente, y a la derecha el reloj, la fecha, el sintonizador y la pista de audio.',
+ 'Audio Italian. Subtitles English, focused. Press OK to change.':'Audio en italiano. Subtítulos en inglés, seleccionados. Pulsa OK para cambiar.',
+ 'Nothing on the screen: Vol changes the level without a bar.':'Nada en pantalla: Vol cambia el nivel sin barra.',
+ 'The Number pad at the bottom of the screen: the digits 1 to 0, a dash, backspace and a palette key in one row, Done above on the right; 12 typed, 3 selected.':'El teclado numérico en la parte inferior de la pantalla: los dígitos del 1 al 0, un guion, borrar y una tecla de paleta en una fila, Done arriba a la derecha; 12 escrito, 3 seleccionado.',
+ 'The launcher’s Control center: two example cards side by side, the running apps with their memory (the first selected) and the sound outputs (TV speakers ticked).':'El Centro de control del launcher: dos tarjetas de ejemplo una junto a otra, las apps en marcha con su memoria (la primera seleccionada) y las salidas de sonido (altavoces de la TV marcados).',
+ 'Preview of the launcher over a TV picture':'Vista previa del launcher sobre una imagen de TV',
+ // Page tag
+ 'Experimental · some parts may not work on your TV':'Experimental · algunas partes pueden no funcionar en tu TV'
 }};
 var aboutPhoto=require('./about-photo.js');
 var tunerPage=require('./tuner-page.js');
@@ -860,15 +1323,28 @@ var LANG=(function(){var q=typeof location!=='undefined'&&/[?&]lang=([a-z]{2})(?
  try{if(q&&(q[1]==='en'||I18N[q[1]]))localStorage.setItem('vetro.lang',q[1]);saved=localStorage.getItem('vetro.lang')}catch(e){}
  if(saved==='en'||I18N[saved])return saved;nav=typeof navigator!=='undefined'&&String(navigator.language||'').slice(0,2).toLowerCase();return I18N[nav]?nav:'en'})();
 function t(s,v){var d=I18N[LANG],r=d&&Object.prototype.hasOwnProperty.call(d,s)?d[s]:s;return v?r.replace(/\\{(\\w+)\\}/g,function(m,k){return v[k]!=null?String(v[k]):m}):r}
-// Translates the text, title and aria-label of the elements under root whose whole text is a known string.
+// Translates the text, title, aria-label and placeholder of the elements under root whose whole text is a known string.
+// Text drawn in the TV pictures (svg), code and what the user types stay as they are.
+// Names of apps and tiles are the user's or the TV's own, so they are kept too.
+var I18N_KEEP='svg,code,pre,textarea,script,style,.lp,.rs,[translate=no],#tilePanelTitle,.ap-name';
+// A context for a word that needs two translations (msgctxt in gettext): the side menu's badge reads "Preview · badge".
+var I18N_CONTEXT=[['.nav-count','badge']];
+function translateText(n){var p=n.parentNode,v=n.nodeValue.trim(),k=v;if(!v||!p||p.closest&&p.closest(I18N_KEEP))return;
+ I18N_CONTEXT.forEach(function(c){if(p.matches&&p.matches(c[0])&&t(v+' · '+c[1])!==v+' · '+c[1])k=v+' · '+c[1]});if(t(k)!==k)n.nodeValue=n.nodeValue.replace(v,t(k))}
+function translateAttrs(e){if(!e.getAttribute)return;['title','aria-label','placeholder'].forEach(function(a){var x=e.getAttribute(a);if(x&&t(x)!==x)e.setAttribute(a,t(x))})}
 function translateStatic(root){if(LANG==='en'||!root||typeof document.createTreeWalker!=='function')return;
- var w=document.createTreeWalker(root,4),n,v;while((n=w.nextNode())){v=n.nodeValue.trim();if(v&&t(v)!==v)n.nodeValue=n.nodeValue.replace(v,t(v))}
- [root].concat(Array.prototype.slice.call(root.querySelectorAll('[title],[aria-label]'))).forEach(function(e){['title','aria-label'].forEach(function(a){var x=e.getAttribute(a);if(x&&t(x)!==x)e.setAttribute(a,t(x))})})}
+ var w=document.createTreeWalker(root,4),n;while((n=w.nextNode()))translateText(n);
+ translateAttrs(root);Array.prototype.forEach.call(root.querySelectorAll('[title],[aria-label],[placeholder]'),translateAttrs)}
 // The language picker at the foot of the side menu: the page reloads in the chosen language, which ?lang= remembers.
 (function(){var box=typeof document!=='undefined'&&document.getElementById&&document.getElementById('langPick');if(!box||!box.querySelectorAll)return;
  Array.prototype.forEach.call(box.querySelectorAll('button[data-lang]'),function(b){var on=b.getAttribute('data-lang')===LANG;b.setAttribute('aria-pressed',on?'true':'false');
   b.onclick=function(){if(!on)location.search='?lang='+b.getAttribute('data-lang')}})})();
-if(LANG!=='en'&&typeof document!=='undefined'&&document.documentElement){document.documentElement.lang=LANG;['sidebar','pageTitle','pageSubtitle','quickTabs'].forEach(function(id){translateStatic(document.getElementById(id))});translateStatic(document.getElementById('quickPanel-general'));translateStatic(document.getElementById('quickPanel-privacy'));translateStatic(document.getElementById('quickPanel-voice'));translateStatic(document.getElementById('quickPanel-memory'));translateStatic(document.getElementById('quickPanel-uninstall'));translateStatic(document.getElementById('quickPanel-experimental'));translateStatic(document.getElementById('quickPanel-developer'))}
+// The whole page is translated once, then whatever the dashboard draws later: whole known strings only, so a sentence with values
+// needs t('… {name} …',{name:value}) where it is built.
+if(LANG!=='en'&&typeof document!=='undefined'&&document.documentElement){document.documentElement.lang=LANG;translateStatic(document.body);
+ if(typeof MutationObserver==='function')new MutationObserver(function(list){list.forEach(function(m){
+  if(m.type==='attributes')translateAttrs(m.target);else Array.prototype.forEach.call(m.addedNodes,function(n){if(n.nodeType===1)translateStatic(n);else if(n.nodeType===3)translateText(n)})})
+ }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['title','aria-label','placeholder']})}
 /* Regular expressions are built once, here, before any function can run. */
 var HTML_SPECIAL_RE=/[&<>"']/g,MIXED_RE=/Mixed/,UNKNOWN_RE=/Unknown/,ENABLED_RE=/^enabled/,KEY_CODE_RE=/^\\d{1,3}$/,SPACES_RE=/\\s+/,NETWORK_QUERY_RE=/^(network)$/,SOURCES_QUERY_RE=/input|source|hdmi/,DEVICE_QUERY_RE=/model|firmware|region|smart hub/,VERSION_RE=/^\\d+(\\.\\d+)*$/,SHA256_I_RE=/^[0-9a-f]{64}$/i,SHA256_RE=/^[0-9a-f]{64}$/,UPDATE_FILE_RE=/^vetro-update-[0-9.]+[.]json$/;
 var inventory=[], appNameCount={}, rules=[], reservedKeys=[], remapTuner=false, selected=null, feedbackTimer, lastSeq=0, lastDevice=null, closeFocus=null;
@@ -2264,7 +2740,7 @@ function markDrafts(){
 function renderDock(){
  markDrafts();
  var d=dockData,ids=['dockRow','dockApps','dockCards','dockSettings'];
- if(!d){var wait='<div class="panel"><p class="notice">'+esc(dockError||'Reading…')+'</p></div>';ids.forEach(function(id){paint($(id),wait)});return}
+ if(!d){var wait='<div class="panel"><p class="notice">'+esc(dockError||t('Reading…'))+'</p></div>';ids.forEach(function(id){paint($(id),wait)});return}
  var cbox=$('dockCards');if(cbox)replaceControls(cbox,cardsMarkup(d),['data-dock-slot','data-dock-cards-apply','data-dock-cards-cancel','data-dock-card','data-dock-cards-hint']);
  renderSettings();
  renderTiles();
@@ -2275,13 +2751,13 @@ function optItem(id,title,text,attr,on,dis,extra){return '<div class="quick-item
 function cardsMarkup(d){
  var navUsed=uiRules?uiConflicts(uiRules,UI_TASK_KEYS):[];
  var cards=dockCards(d),maxCards=d.maxCards||4,visibleCards=d.visibleCards||3,order=activeCardOrder(d),dirty=cardsDirty(d);
- var taskState=(cards.length?chip(cards.length+' of '+maxCards+' cards','on'):chip('Off'))+(dirty?chip('Order changed'):'')+(cards.length&&d.mode==='custom'?chip('Only in the Vetro launcher','partial'):cards.length&&d.mode==='off'?chip('Needs the Vetro launcher','partial'):'');
- var taskNote=navUsed.length?'<p class="quick-callout">'+(navUsed.length===1?'A shortcut of yours uses ':'Shortcuts of yours use ')+navUsed.map(function(x){return 'Key '+esc(x.label)+' ('+esc(x.code)+') opens '+esc(ruleName(x.rule))}).join('; ')+'. While the remote interception is on, the launcher never gets that key, so the Control center cannot use it.</p>':'';
- var orderBar=order.length>1?'<p class="notice" id="cardOrderLabel">Card order — drag to reorder, or hold and drag on touch.</p><div class="card-order" role="group" aria-labelledby="cardOrderLabel">'+order.map(function(c,i){var info=cardInfo(c,d);return '<button type="button" class="card-slot" draggable="true" data-dock-slot="'+esc(c)+'" aria-pressed="'+(cardsPick===c?'true':'false')+'" aria-label="'+esc(info.name)+', position '+(i+1)+' of '+order.length+'" title="Drag to reorder, or hold and drag on touch"'+(dockBusy||!d.installed?' disabled':'')+'><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6" cy="4" r="1.1" fill="currentColor"/><circle cx="10" cy="4" r="1.1" fill="currentColor"/><circle cx="6" cy="8" r="1.1" fill="currentColor"/><circle cx="10" cy="8" r="1.1" fill="currentColor"/><circle cx="6" cy="12" r="1.1" fill="currentColor"/><circle cx="10" cy="12" r="1.1" fill="currentColor"/></svg><b>'+(i+1)+'</b><span>'+esc(info.name)+'</span></button>'}).join('')+'</div>'+(dirty?'<p class="section-note">Unsaved card order. Card switches apply immediately.</p><div class="quick-actions"><button type="button" class="primary" data-dock-cards-apply'+(dockBusy||!d.installed?' disabled':'')+'>Apply order</button><button type="button" data-dock-cards-cancel'+(dockBusy?' disabled':'')+'>Cancel</button></div>':''):'';
- var head='<div class="quick-item" data-quick-item="control-center"><div><h3>Control center</h3><p>Down on the apps row opens up to '+maxCards+' cards, '+visibleCards+' at a time; Left and Right move between them.'+(d.cardShards&&Object.keys(d.cardShards).length?' A Shard card keeps its Shard on, which uses some of the TV’s memory.':'')+'</p><div class="quick-state">'+taskState+'</div>'+taskNote+orderBar+'</div></div>';
+ var taskState=(cards.length?chip(t('{n} of {max} cards',{n:cards.length,max:maxCards}),'on'):chip('Off'))+(dirty?chip('Order changed'):'')+(cards.length&&d.mode==='custom'?chip('Only in the Vetro launcher','partial'):cards.length&&d.mode==='off'?chip('Needs the Vetro launcher','partial'):'');
+ var taskNote=navUsed.length?'<p class="quick-callout">'+t(navUsed.length===1?'A shortcut of yours uses {keys}. While the remote interception is on, the launcher never gets that key, so the Control center cannot use it.':'Shortcuts of yours use {keys}. While the remote interception is on, the launcher never gets that key, so the Control center cannot use it.',{keys:navUsed.map(keyOpens).join('; ')})+'</p>':'';
+ var orderBar=order.length>1?'<p class="notice" id="cardOrderLabel">Card order — drag to reorder, or hold and drag on touch.</p><div class="card-order" role="group" aria-labelledby="cardOrderLabel">'+order.map(function(c,i){var info=cardInfo(c,d);return '<button type="button" class="card-slot" draggable="true" data-dock-slot="'+esc(c)+'" aria-pressed="'+(cardsPick===c?'true':'false')+'" aria-label="'+t('{name}, position {i} of {n}',{name:esc(t(info.name)),i:i+1,n:order.length})+'" title="Drag to reorder, or hold and drag on touch"'+(dockBusy||!d.installed?' disabled':'')+'><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6" cy="4" r="1.1" fill="currentColor"/><circle cx="10" cy="4" r="1.1" fill="currentColor"/><circle cx="6" cy="8" r="1.1" fill="currentColor"/><circle cx="10" cy="8" r="1.1" fill="currentColor"/><circle cx="6" cy="12" r="1.1" fill="currentColor"/><circle cx="10" cy="12" r="1.1" fill="currentColor"/></svg><b>'+(i+1)+'</b><span>'+esc(info.name)+'</span></button>'}).join('')+'</div>'+(dirty?'<p class="section-note">Unsaved card order. Card switches apply immediately.</p><div class="quick-actions"><button type="button" class="primary" data-dock-cards-apply'+(dockBusy||!d.installed?' disabled':'')+'>Apply order</button><button type="button" data-dock-cards-cancel'+(dockBusy?' disabled':'')+'>Cancel</button></div>':''):'';
+ var head='<div class="quick-item" data-quick-item="control-center"><div><h3>Control center</h3><p>'+t('Down on the apps row opens up to {max} cards, {visible} at a time; Left and Right move between them.',{max:maxCards,visible:visibleCards})+(d.cardShards&&Object.keys(d.cardShards).length?t(' A Shard card keeps its Shard on, which uses some of the TV’s memory.'):'')+'</p><div class="quick-state">'+taskState+'</div>'+taskNote+orderBar+'</div></div>';
  var list=(d.cardChoices||['tasks','audio','picture','sleep']).map(function(c){var info=cardInfo(c,d),on=cards.indexOf(c)>=0;
   return '<div class="quick-item" data-quick-item="card-'+esc(c)+'"><div><h3>'+esc(info.name)+'</h3><p>'+info.text+'</p></div>'+switchMarkup('data-dock-card="'+esc(c)+'"',on,dockBusy||!d.installed||(!on&&cards.length>=maxCards),info.name)+'</div>'}).join('');
- list+=(Array.isArray(d.cardsPaused)?d.cardsPaused:[]).map(function(x){return '<div class="quick-item" data-quick-item="card-paused-'+esc(x.card)+'"><div><h3>'+esc(x.label)+'</h3><p>'+esc(x.why)+'. Your choice is kept: the card comes back with the Shard.</p><div class="quick-state">'+chip('Paused','partial')+'</div></div></div>'}).join('');
+ list+=(Array.isArray(d.cardsPaused)?d.cardsPaused:[]).map(function(x){return '<div class="quick-item" data-quick-item="card-paused-'+esc(x.card)+'"><div><h3>'+esc(x.label)+'</h3><p>'+esc(x.why)+t('. Your choice is kept: the card comes back with the Shard.')+'</p><div class="quick-state">'+chip('Paused','partial')+'</div></div></div>'}).join('');
  list+=optItem('cards-hint','“Control center” under the bar','Down opens the cards either way.','data-dock-cards-hint',d.controlCenterHint!==false,dockBusy||!d.installed,cards.length?'':chip('No card is on'));
  var shot='<div class="dock-left panel"><h3>Preview</h3><div class="tuner-shots"><figure class="tuner-shot">'+osdTasksPreview()+'<figcaption><strong>Control center</strong><span class="tuner-opens">'+remoteKey('pad-down','Down')+' '+remoteKey('pad-ok','OK')+'</span><span>'+(cards.length?'Left and Right move between the cards.':'Shows once a card is on.')+'</span></figcaption></figure></div></div>';
  return '<div class="dock-layout">'+shot+'<div class="quick-group">'+head+list+'</div></div>';
@@ -2308,25 +2784,25 @@ function renderSettings(){
  if(d.customApp&&!rows.some(function(r){return r.appId===d.customApp}))rows.unshift({appId:d.customApp,name:d.customApp});
  var chosen=customChoice&&rows.some(function(r){return r.appId===customChoice})?customChoice:d.customApp||(rows[0]&&rows[0].appId)||'';
  customChosen=chosen;
- var now=cur==='vetro'?'the Vetro launcher':cur==='custom'?esc(customName(d.customApp)):'Samsung Home';
+ var now=cur==='vetro'?t('the Vetro launcher'):cur==='custom'?esc(customName(d.customApp)):'Samsung Home';
  var state=!d.installed?chip('Not in this package','partial'):cur==='samsung'?'':d.running===true?chip('Running','on'):d.running===false?chip('Not running','partial'):chip('State unknown','partial');
  var seg='<div class="segmented home-choice" role="group" aria-label="What Home opens">'+[['samsung','Samsung Home'],['vetro','Vetro launcher'],['custom','Another app']].map(function(c){return '<button type="button" data-home-choice="'+c[0]+'" aria-pressed="'+(pick===c[0])+'"'+(dis?' disabled':'')+'>'+c[1]+'</button>'}).join('')+'</div>';
  var picker=!inventory.length?'<p class="section-note">Reading the app list…</p>':!rows.length?'<p class="section-note">No installed launcher app found. Install one on the TV, then refresh.</p>':'<label class="field"><span>App for the Home key</span><select data-custom-app'+(dis?' disabled':'')+'>'+rows.map(function(r){return '<option value="'+esc(r.appId)+'"'+(r.appId===chosen?' selected':'')+'>'+esc(appLabel(r))+'</option>'}).join('')+'</select></label>';
  var detail='';
  if(pick===cur){
   detail=cur==='vetro'?'<p>The Vetro launcher, with the same apps and icons as Samsung Home. Change its row in the Row tab.</p>'
-   :cur==='custom'?picker+(chosen&&chosen!==d.customApp?'<div class="quick-actions"><button data-custom-change'+(dis?' disabled':'')+'>Use '+esc(customName(chosen))+'</button></div>':'')+'<p class="section-note">Samsung Home stays installed and enabled.</p>'+customApiItem(d,dis)
+   :cur==='custom'?picker+(chosen&&chosen!==d.customApp?'<div class="quick-actions"><button data-custom-change'+(dis?' disabled':'')+'>'+t('Use {name}',{name:esc(customName(chosen))})+'</button></div>':'')+'<p class="section-note">Samsung Home stays installed and enabled.</p>'+customApiItem(d,dis)
    :'<p>Samsung’s own Home.</p>';
  }else if(pick==='vetro'){
   detail=cur==='custom'?launcherSwitchConfirmMarkup('vetro'):'<div class="inline-confirm" role="group" aria-label="Confirm launcher"><p><strong>Turn on the Vetro launcher?</strong> The Home key opens it instead of Samsung’s Home, and Vetro closes Samsung’s Home each time you press it. If the launcher stops, the Home key goes back to Samsung’s Home by itself. Samsung’s <em>Autorun Smart Hub</em> is off while the launcher is on, so the TV does not power on into Samsung’s Home.</p>'+launcherConflictNote('vetro')+'<div class="row"><button data-dock-cancel>Cancel</button><button class="primary" data-dock-confirm>Turn on launcher</button></div></div>';
  }else if(pick==='custom'){
-  detail=picker+(launcherSwitchAsk==='custom'?launcherSwitchConfirmMarkup('custom'):customConfirm&&chosen?'<div class="inline-confirm" role="group" aria-label="Confirm custom launcher"><p><strong>Use '+esc(customName(chosen))+' as the launcher?</strong> Home opens this app, closes Samsung Home and turns off Autorun Smart Hub. If the app keeps failing to start, Home returns to Samsung Home.</p>'+launcherConflictNote('custom')+'<div class="row"><button data-custom-cancel>Cancel</button><button class="primary" data-custom-confirm>Turn on</button></div></div>':chosen?'<div class="quick-actions"><button class="primary" data-home-custom-go'+(dis?' disabled':'')+'>Use '+esc(customName(chosen))+'</button><button data-home-cancel>Cancel</button></div>':'');
+  detail=picker+(launcherSwitchAsk==='custom'?launcherSwitchConfirmMarkup('custom'):customConfirm&&chosen?'<div class="inline-confirm" role="group" aria-label="Confirm custom launcher"><p><strong>'+t('Use {name} as the launcher?',{name:esc(customName(chosen))})+'</strong> Home opens this app, closes Samsung Home and turns off Autorun Smart Hub. If the app keeps failing to start, Home returns to Samsung Home.</p>'+launcherConflictNote('custom')+'<div class="row"><button data-custom-cancel>Cancel</button><button class="primary" data-custom-confirm>Turn on</button></div></div>':chosen?'<div class="quick-actions"><button class="primary" data-home-custom-go'+(dis?' disabled':'')+'>'+t('Use {name}',{name:esc(customName(chosen))})+'</button><button data-home-cancel>Cancel</button></div>':'');
  }else{
   detail='<div class="inline-confirm" role="group" aria-label="Confirm Samsung Home"><p><strong>Go back to Samsung Home?</strong> Home opens Samsung’s Home again. Your row, tiles and settings are kept for later.</p><div class="row"><button data-home-cancel>Cancel</button><button class="primary" data-home-samsung>Use Samsung Home</button></div></div>';
  }
- var problem=d.error?'<p class="quick-callout">'+esc(d.error)+'</p>':d.probeError?'<p class="quick-callout">The launcher state could not be read: '+esc(d.probeError)+'</p>':'';
+ var problem=d.error?'<p class="quick-callout">'+esc(d.error)+'</p>':d.probeError?'<p class="quick-callout">'+t('The launcher state could not be read: {error}',{error:esc(d.probeError)})+'</p>':'';
  if(cur!=='custom'&&d.customApiActive)problem+='<p class="quick-callout">An earlier launcher app can still control Vetro. Vetro takes this back at its next check, once root is connected.</p>';
- var home='<section class="quick-group" aria-labelledby="setHomeTitle"><h2 class="section-title" id="setHomeTitle">${sectionIcon('home')}Home button</h2><div class="quick-item" data-quick-item="launcher"><div><p>Home opens '+now+'.</p>'+(state?'<div class="quick-state">'+state+'</div>':'')+seg+detail+problem+'</div></div></section>';
+ var home='<section class="quick-group" aria-labelledby="setHomeTitle"><h2 class="section-title" id="setHomeTitle">${sectionIcon('home')}Home button</h2><div class="quick-item" data-quick-item="launcher"><div><p>'+t('Home opens {what}.',{what:now})+'</p>'+(state?'<div class="quick-state">'+state+'</div>':'')+seg+detail+problem+'</div></div></section>';
  var sources='<section class="quick-group" aria-labelledby="setSourcesTitle"><h2 class="section-title" id="setSourcesTitle">${sectionIcon('tv')}Sources</h2>'+
   optItem('sources-page','Sources page','Up on the row opens the TV’s inputs. Inputs on the row stay there when it is off.','data-dock-sources-page',d.sourcesPage!==false,dis)+
   optItem('useSourceImages','Samsung’s pictures for HDMI tiles','On the row and the Sources page.','data-dock-source-option="useSourceImages"',!!d.useSourceImages,dis)+
@@ -2335,12 +2811,12 @@ function renderSettings(){
  var idleOn=d.closeIdleHome!==false,noTube=inventory.length>0&&!tizenTubeInstalled(d);
  var behaviour='<section class="quick-group" aria-labelledby="setBehaviourTitle"><h2 class="section-title" id="setBehaviourTitle">${sectionIcon('sliders')}Vetro launcher</h2>'+
   optItem('show-on-wake','Open at wake','The launcher opens when the TV wakes from standby, over Live TV or the input you were on. A device that switches the TV to another input keeps it.','data-dock-wake',d.showOnWake!==false,dis)+
-  optItem('close-idle-home','Close idle Samsung Home','Samsung Home closes 25 s after the TV wakes from standby, or after 10 minutes unused. It opens again when you choose it, a little slower the first time.','data-dock-idle-home',idleOn,dis,(d.idleHomeClears?chip('Closed '+d.idleHomeClears+(d.idleHomeClears===1?' time':' times')+' since Vetro started'):'')+(idleOn&&d.idleHomeStopped?chip('Paused: the TV opens it again by itself; turn this off and on to try again','partial'):''))+
+  optItem('close-idle-home','Close idle Samsung Home','Samsung Home closes 25 s after the TV wakes from standby, or after 10 minutes unused. It opens again when you choose it, a little slower the first time.','data-dock-idle-home',idleOn,dis,(d.idleHomeClears?chip(t(d.idleHomeClears===1?'Closed {n} time since Vetro started':'Closed {n} times since Vetro started',{n:d.idleHomeClears})):'')+(idleOn&&d.idleHomeStopped?chip('Paused: the TV opens it again by itself; turn this off and on to try again','partial'):''))+
   (noTube&&!d.fixTizenTube?'<div class="quick-item" data-quick-item="fix-tizentube"><div><h3>Fix TizenTube</h3><p>Uses YouTube’s icon for TizenTube and closes Samsung’s YouTube first.</p><div class="quick-state">'+chip('TizenTube is not installed on this TV','partial')+'</div></div></div>'
     :optItem('fix-tizentube','Fix TizenTube','Uses YouTube’s icon for TizenTube and closes Samsung’s YouTube first.','data-dock-fix',!!d.fixTizenTube,dis,noTube?chip('TizenTube is not installed on this TV','partial'):d.enabled&&!dockHasTizenTube(d)?chip('TizenTube is not in Samsung’s Home row','partial'):''))+'</section>';
- var apps=d.apps?'<p class="notice">'+d.apps.count+' app'+(d.apps.count===1?'':'s')+' from Samsung’s Home row.'+(d.apps.skipped&&d.apps.skipped.length?' Left out: '+d.apps.skipped.map(function(x){return esc(x.item.split('@').pop())+' ('+esc(x.reason.toLowerCase())+')'}).join(', ')+'.':'')+'</p>':'';
+ var apps=d.apps?'<p class="notice">'+t(d.apps.count===1?'{n} app from Samsung’s Home row.':'{n} apps from Samsung’s Home row.',{n:d.apps.count})+(d.apps.skipped&&d.apps.skipped.length?t(' Left out: {list}.',{list:d.apps.skipped.map(function(x){return esc(x.item.split('@').pop())+' ('+esc(t(x.reason).toLowerCase())+')'}).join(', ')}):'')+'</p>':'';
  var log=d.log?'<details><summary>Launcher log</summary><pre class="small-mono">'+esc(d.log)+'</pre></details>':'';
- var trouble='<section class="quick-group" aria-labelledby="setTroubleTitle"><h2 class="section-title" id="setTroubleTitle">${sectionIcon('tools')}Troubleshooting</h2><div class="quick-item" data-quick-item="launcher-tools"><div><p>Refresh status reads the launcher’s state again.'+(d.enabled?' Rebuild app list reads Samsung’s Home row again and restarts the launcher.':'')+'</p>'+apps+'<div class="quick-actions"><button data-dock-reload>Refresh status</button>'+(d.enabled?'<button data-dock-rebuild'+(dis?' disabled':'')+'>Rebuild app list</button>':'')+'</div>'+log+'</div></div></section>';
+ var trouble='<section class="quick-group" aria-labelledby="setTroubleTitle"><h2 class="section-title" id="setTroubleTitle">${sectionIcon('tools')}Troubleshooting</h2><div class="quick-item" data-quick-item="launcher-tools"><div><p>'+t('Refresh status reads the launcher’s state again.')+(d.enabled?t(' Rebuild app list reads Samsung’s Home row again and restarts the launcher.'):'')+'</p>'+apps+'<div class="quick-actions"><button data-dock-reload>Refresh status</button>'+(d.enabled?'<button data-dock-rebuild'+(dis?' disabled':'')+'>Rebuild app list</button>':'')+'</div>'+log+'</div></div></section>';
  var samsung='<section class="quick-group" aria-labelledby="customHomeTitle"><h2 class="section-title" id="customHomeTitle">${sectionIcon('disable')}Samsung Home</h2><p class="section-note">To change launchers, use Home button above. Leave Samsung Home enabled.</p>'+quickGroups.filter(function(g){return g.section==='home'}).map(function(g){return groupItem(g)}).join('')+'</section>';
  replaceControls(box,'<div class="stack"><p class="ui-lead">Choose what Home opens and which inputs appear in the launcher.</p>'+home+sources+behaviour+'<div class="zone-split"><p><strong>Troubleshooting and advanced settings</strong></p></div>'+trouble+samsung+'</div>',['data-home-choice','data-dock-confirm','data-custom-confirm','data-launcher-switch-confirm','data-home-samsung','data-home-custom-go','data-custom-app','data-dock-sources-page','data-dock-source-option','data-dock-wake','data-dock-idle-home','data-dock-fix','data-dock-reload','data-dock-rebuild']);
 }
@@ -2365,7 +2841,7 @@ var RS_UP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/>
  RS_BACK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>';
 function rowStripMarkup(d,keys,info,lock){
  var sys=(Array.isArray(d.entries)?d.entries:[]).filter(function(e){return e.system}).map(function(e){return e.label});if(!sys.length)sys=['All apps','Samsung Home'];
- var tiles=keys.map(function(k,i){var name=rowName(k,info),e=info[k]||{key:k,label:k,slug:''};return '<li><button type="button" class="rs-tile'+(k===rowSel?' is-sel':'')+(lock?'':' rs-drag')+'" draggable="false" data-row-select="'+esc(k)+'" aria-pressed="'+(k===rowSel)+'" aria-label="'+esc(name)+', '+(i+1)+' of '+keys.length+'" title="'+esc(name)+'">'+rowIcon(e)+'</button></li>'}).join('');
+ var tiles=keys.map(function(k,i){var name=rowName(k,info),e=info[k]||{key:k,label:k,slug:''};return '<li><button type="button" class="rs-tile'+(k===rowSel?' is-sel':'')+(lock?'':' rs-drag')+'" draggable="false" data-row-select="'+esc(k)+'" aria-pressed="'+(k===rowSel)+'" aria-label="'+t('{name}, {i} of {n}',{name:esc(name),i:i+1,n:keys.length})+'" title="'+esc(name)+'">'+rowIcon(e)+'</button></li>'}).join('');
  var cards=dockCards(d),hints=(d.sourcesPage===false?'':'<span>Source'+RS_UP+'</span>')+(cards.length&&d.controlCenterHint!==false?'<span>'+esc(cards.length===1?cardTitle(cards[0],d):'Control center')+RS_DOWN+'</span>':'');
  var clock=d.clock==='12'||d.clock==='24'?clockText(d.clock,new Date()):'';
  return '<div class="rs"><div class="rs-top" aria-hidden="true">'+esc(clock)+'</div><div class="rs-bar"><ol class="rs-row" aria-label="The launcher’s row">'+tiles+'</ol><span class="rs-sep" aria-hidden="true"></span><span class="rs-pills" aria-hidden="true">'+sys.map(function(s){return '<span>'+(s==='All apps'?RS_GRID:s==='Samsung Home'?RS_BACK:'')+esc(s)+'</span>'}).join('')+'</span></div><div class="rs-band" aria-hidden="true"><span>'+(d.nameLabels&&rowSel&&keys.indexOf(rowSel)>=0?esc(rowName(rowSel,info)):'')+'</span><span class="rs-hints">'+hints+'</span></div></div>';
@@ -2373,7 +2849,7 @@ function rowStripMarkup(d,keys,info,lock){
 function rowTools(keys,info,dis,lock){
  var index=keys.indexOf(rowSel),name=esc(rowName(rowSel,info));
  var add='<button data-row-add-open aria-expanded="'+!!rowAdd+'"'+(keys.length>=MAX_ROW_TILES?' disabled':lock)+'>Add tile</button>';
- var move=index<0||keys.length<2||rowAdd||tileEdit?'':'<div class="row-position"><button data-row-step="-1" aria-label="Move '+name+' left"'+(index===0?' disabled':lock)+'>←</button><span>'+(index+1)+' of '+keys.length+'</span><button data-row-step="1" aria-label="Move '+name+' right"'+(index===keys.length-1?' disabled':lock)+'>→</button></div>';
+ var move=index<0||keys.length<2||rowAdd||tileEdit?'':'<div class="row-position"><button data-row-step="-1" aria-label="'+t('Move {name} left',{name:name})+'"'+(index===0?' disabled':lock)+'>←</button><span>'+t('{i} of {n}',{i:index+1,n:keys.length})+'</span><button data-row-step="1" aria-label="'+t('Move {name} right',{name:name})+'"'+(index===keys.length-1?' disabled':lock)+'>→</button></div>';
  var hint=!keys.length?'No tiles yet.':move&&!lock?'Drag a tile, or hold then drag on a phone.':'';
  var save=rowDraft?'<button class="primary" data-row-save'+lock+'>Save row</button><button data-row-cancel'+dis+'>Cancel</button>':'';
  var note=tileNote||(save?'':hint);
@@ -2382,37 +2858,37 @@ function rowTools(keys,info,dis,lock){
 // Everything about the selected tile: name, picture (upload or the icon library), place in the row, and for a custom tile its actions.
 function tilePanelMarkup(d,keys,info,dis,lock){
  var k=rowSel,i=keys.indexOf(k),e=info[k]||{key:k,label:k,slug:''},look=lookOf(k),name=rowName(k,info),isTile=/^tile:/.test(k);
- var t=isTile?(d.tiles||[]).filter(function(x){return 'tile:'+x.id===k})[0]:null;
- var head='<div class="tp-head"><div><h3 id="tilePanelTitle">'+esc(name)+'</h3><p class="section-note">'+rowKind(k)+(look.name&&!isTile?' · originally '+esc(e.label):'')+(t?' · '+t.actions.map(function(a){return esc(tileActionText(a))}).join(' · '):'')+'</p></div><button data-row-select-close aria-label="Close the panel">Close</button></div>';
- var nameRow=isTile?(t?'<h4>When it is pressed</h4><div class="quick-actions"><button data-tile-edit="'+esc(t.id)+'"'+dis+'>Edit name and actions</button></div>':'')
-  :'<h4>Name</h4><div class="row tp-field"><input data-look-name aria-label="Name for '+esc(name)+'" maxlength="40" value="'+esc(lookEdit&&lookEdit.key===k?lookEdit.value:name)+'"><button data-look-name-save="'+esc(k)+'"'+dis+'>Save name</button>'+(look.name?'<button data-look-name-reset="'+esc(k)+'"'+dis+'>Use the original name</button>':'')+'</div>';
+ var ct=isTile?(d.tiles||[]).filter(function(x){return 'tile:'+x.id===k})[0]:null;
+ var head='<div class="tp-head"><div><h3 id="tilePanelTitle">'+esc(name)+'</h3><p class="section-note">'+t(rowKind(k))+(look.name&&!isTile?t(' · originally {name}',{name:esc(e.label)}):'')+(ct?' · '+ct.actions.map(function(a){return esc(tileActionText(a))}).join(' · '):'')+'</p></div><button data-row-select-close aria-label="Close the panel">Close</button></div>';
+ var nameRow=isTile?(ct?'<h4>When it is pressed</h4><div class="quick-actions"><button data-tile-edit="'+esc(ct.id)+'"'+dis+'>Edit name and actions</button></div>':'')
+  :'<h4>Name</h4><div class="row tp-field"><input data-look-name aria-label="'+t('Name for {name}',{name:esc(name)})+'" maxlength="40" value="'+esc(lookEdit&&lookEdit.key===k?lookEdit.value:name)+'"><button data-look-name-save="'+esc(k)+'"'+dis+'>Save name</button>'+(look.name?'<button data-look-name-reset="'+esc(k)+'"'+dis+'>Use the original name</button>':'')+'</div>';
  var pic='<h4>Picture</h4><div class="quick-actions"><label class="file-pick file-button"><input type="file" accept="image/png" data-picture="'+esc(k)+'"'+dis+'><span>Upload a PNG</span></label>'+(look.picture?'<button data-picture-remove="'+esc(k)+'"'+dis+'>'+(isTile?'Remove picture':'Use the original picture')+'</button>':'')+(iconLibUrl()&&iconLibFor!==k?'<button data-look-library="'+esc(k)+'"'+dis+'>Choose from the icon library</button>':'')+'</div><p class="section-note">A square PNG, 32 to 1024 px (256 px or more stays sharp on the TV), up to 512 KB.</p>'+iconLibMarkup(k,name,dis,e.label);
  var remove=i<0?'':'<button data-row-out'+(keys.length<2?' disabled':lock)+'>Remove from row</button>';
- var erase=t?'<button class="danger" data-tile-delete="'+esc(t.id)+'"'+dis+'>Delete custom tile</button>'+(tileAsk===t.id?tileDeleteAsk(t):''):'';
+ var erase=ct?'<button class="danger" data-tile-delete="'+esc(ct.id)+'"'+dis+'>Delete custom tile</button>'+(tileAsk===ct.id?tileDeleteAsk(ct):''):'';
  var foot=i<0?'':'<p class="section-note">'+(isTile?'Removing this tile keeps it in Add tile → Custom tiles.':rowKind(k)==='App'?'Removing the tile leaves the app installed and does not change its visibility in All apps.':'Only the shortcut is removed from the row.')+'</p>';
  return '<section class="panel tp" aria-labelledby="tilePanelTitle">'+head+nameRow+pic+'<div class="tp-foot">'+remove+erase+'</div>'+foot+'</section>';
 }
 // Add tile: apps (All apps, hidden ones too), the TV's inputs, and custom tiles, saved or new; each goes at the end of the row.
 function addPanelMarkup(d,keys,info,dis,lock){
  var full=keys.length>=MAX_ROW_TILES;
- var item=function(e){var inRow=keys.indexOf(e.key)>=0,name=rowName(e.key,info);return '<div class="ap-item" data-name="'+esc(name.toLowerCase())+'"'+(rowAdd==='apps'&&!listHit(name,addQuery)?' hidden':'')+'>'+rowIcon(e)+'<span class="ap-name">'+esc(name)+(inRow?'<small>On the row</small>':'')+'</span>'+(inRow?'':'<button data-row-add="'+esc(e.key)+'" aria-label="Add '+esc(name)+'"'+(full?' disabled':lock)+'>Add</button>')+'</div>'};
+ var item=function(e){var inRow=keys.indexOf(e.key)>=0,name=rowName(e.key,info);return '<div class="ap-item" data-name="'+esc(name.toLowerCase())+'"'+(rowAdd==='apps'&&!listHit(name,addQuery)?' hidden':'')+'>'+rowIcon(e)+'<span class="ap-name">'+esc(name)+(inRow?'<small>'+t('On the row')+'</small>':'')+'</span>'+(inRow?'':'<button data-row-add="'+esc(e.key)+'" aria-label="'+t('Add {name}',{name:esc(name)})+'"'+(full?' disabled':lock)+'>Add</button>')+'</div>'};
  var byName=function(a,b){return rowName(a.key,info).toLowerCase()<rowName(b.key,info).toLowerCase()?-1:1};
  var body;
  if(rowAdd==='inputs'){var ins=(Array.isArray(d.inputs)?d.inputs:[]).filter(function(e){return e.key});body=ins.length?'<div class="ap-list">'+ins.map(item).join('')+'</div>':'<p class="section-note">The TV’s inputs are listed here once the Vetro launcher has run.</p>'}
- else if(rowAdd==='tiles'){var max=d.maxTiles||20,tl=(Array.isArray(d.tiles)?d.tiles:[]).map(function(t){return info['tile:'+t.id]});
+ else if(rowAdd==='tiles'){var max=d.maxTiles||20,tl=(Array.isArray(d.tiles)?d.tiles:[]).map(function(x){return info['tile:'+x.id]});
   // A custom tile can be edited or deleted here too, also when it is not on the row.
-  var tileItem=function(t){var k='tile:'+t.id,inRow=keys.indexOf(k)>=0,e=info[k];return '<div class="ap-item" data-name="'+esc(t.label.toLowerCase())+'">'+rowIcon(e)+'<span class="ap-name">'+esc(t.label)+'<small>'+(inRow?'On the row · ':'')+t.actions.map(function(a){return esc(tileActionText(a))}).join(' · ')+'</small></span><span class="quick-actions">'+(inRow?'':'<button data-row-add="'+esc(k)+'" aria-label="Add '+esc(t.label)+'"'+(full?' disabled':lock)+'>Add</button>')+'<button data-tile-edit="'+esc(t.id)+'" aria-label="Edit '+esc(t.label)+'"'+dis+'>Edit</button><button data-tile-delete="'+esc(t.id)+'" aria-label="Delete '+esc(t.label)+'"'+dis+'>Delete</button></span></div>'+(tileAsk===t.id?tileDeleteAsk(t):'')};
+  var tileItem=function(tile){var k='tile:'+tile.id,inRow=keys.indexOf(k)>=0,e=info[k],v={name:esc(tile.label)};return '<div class="ap-item" data-name="'+esc(tile.label.toLowerCase())+'">'+rowIcon(e)+'<span class="ap-name">'+esc(tile.label)+'<small>'+(inRow?t('On the row')+' · ':'')+tile.actions.map(function(a){return esc(tileActionText(a))}).join(' · ')+'</small></span><span class="quick-actions">'+(inRow?'':'<button data-row-add="'+esc(k)+'" aria-label="'+t('Add {name}',v)+'"'+(full?' disabled':lock)+'>Add</button>')+'<button data-tile-edit="'+esc(tile.id)+'" aria-label="'+t('Edit {name}',v)+'"'+dis+'>Edit</button><button data-tile-delete="'+esc(tile.id)+'" aria-label="'+t('Delete {name}',v)+'"'+dis+'>Delete</button></span></div>'+(tileAsk===tile.id?tileDeleteAsk(tile):'')};
   var tl2=Array.isArray(d.tiles)?d.tiles:[];
-  body='<p class="section-note">A custom tile runs up to '+(d.maxTileActions||5)+' actions: switch to an HDMI input, open an app, send an MQTT message to Home Assistant.</p><div class="quick-actions"><button data-tile-new'+(dis||tl.length>=max?' disabled':'')+'>New custom tile</button></div>'+(tl2.length?'<div class="ap-list">'+tl2.map(tileItem).join('')+'</div>':'')}
+  body='<p class="section-note">'+t('A custom tile runs up to {n} actions: switch to an HDMI input, open an app, send an MQTT message to Home Assistant.',{n:d.maxTileActions||5})+'</p><div class="quick-actions"><button data-tile-new'+(dis||tl.length>=max?' disabled':'')+'>New custom tile</button></div>'+(tl2.length?'<div class="ap-list">'+tl2.map(tileItem).join('')+'</div>':'')}
  else{var list=(Array.isArray(d.allApps)?d.allApps:[]).concat(Array.isArray(d.allAppsHidden)?d.allAppsHidden:[]).filter(function(e){return e.key&&!/^tile:/.test(e.key)&&!e.system}).sort(byName);   // a system launch (Samsung's store beside TV-Store) has no place on the row
   body='<input type="search" class="ap-search" data-filter-list="add" value="'+esc(addQuery)+'" placeholder="Search apps" aria-label="Search apps">'+(list.length?'<div class="ap-list">'+list.map(item).join('')+'</div>':'<p class="section-note">The TV’s apps are listed here once the Vetro launcher has run.</p>')}
  var seg='<div class="segmented" role="group" aria-label="What to add">'+[['apps','Apps'],['inputs','Inputs'],['tiles','Custom tiles']].map(function(s){return '<button type="button" data-row-add-kind="'+s[0]+'" aria-pressed="'+(rowAdd===s[0])+'">'+s[1]+'</button>'}).join('')+'</div>';
  return '<section class="panel tp" aria-labelledby="addTileTitle"><div class="tp-head"><div><h3 id="addTileTitle">Add tile</h3><p class="section-note">New tiles go at the end of the row.</p></div><button data-row-add-close>Close</button></div>'+seg+body+'</section>';
 }
-function tileDeleteAsk(t){return '<div class="inline-confirm" role="group" aria-label="Confirm delete"><p><strong>Delete '+esc(t.label)+'?</strong> The tile leaves the launcher and its picture is deleted.</p><div class="row"><button data-tile-cancel>Cancel</button><button class="primary" data-tile-delete-confirm="'+esc(t.id)+'">Delete tile</button></div></div>'}
+function tileDeleteAsk(tile){return '<div class="inline-confirm" role="group" aria-label="Confirm delete"><p><strong>'+t('Delete {name}?',{name:esc(tile.label)})+'</strong> The tile leaves the launcher and its picture is deleted.</p><div class="row"><button data-tile-cancel>Cancel</button><button class="primary" data-tile-delete-confirm="'+esc(tile.id)+'">Delete tile</button></div></div>'}
 function tileEditorMarkup(d,dis){
  var maxA=d.maxTileActions||5;
- return '<section class="panel tp tile-editor" aria-labelledby="tileEditTitle"><h3 id="tileEditTitle">'+(tileEdit.id?'Edit '+esc(tileEdit.label||'tile'):'New custom tile')+'</h3>'+
+ return '<section class="panel tp tile-editor" aria-labelledby="tileEditTitle"><h3 id="tileEditTitle">'+(tileEdit.id?t('Edit {name}',{name:esc(tileEdit.label||t('tile'))}):t('New custom tile'))+'</h3>'+
   '<label class="field"><span>Name</span><input data-tile-name maxlength="40" value="'+esc(tileEdit.label||'')+'" placeholder="For example Plex"></label>'+
   '<h4>When the tile is pressed</h4><p class="section-note">The actions run in order. An MQTT message needs the Home Assistant connection.</p>'+
   tileEdit.actions.map(function(a,i){return tileActionRow(a,i,tileEdit.actions.length)}).join('')+
@@ -2425,8 +2901,8 @@ function renderRow(d){
  var on=homeMode(d)==='vetro',dis=tileBusy||dockBusy?' disabled':'',lock=dis||!on?' disabled':'',keys=rowNow(d),info=rowTileInfo(d);
  if(rowSel!==null&&keys.indexOf(rowSel)<0)rowSel=keys[0];
  if(lookEdit&&lookEdit.key!==rowSel)lookEdit=null;
- var now=on?'the Vetro launcher':homeMode(d)==='custom'?esc(customName(d.customApp)):'Samsung Home';
- var status='<div class="panel row-status"><p>Home opens '+now+'.'+(on?(d.running===false?' '+chip('Not running','partial'):''):' <span class="row-status-note">The row shows on the TV once Home opens the Vetro launcher.</span>')+'</p><button data-dock-tab="settings">Change Home</button></div>';
+ var now=on?t('the Vetro launcher'):homeMode(d)==='custom'?esc(customName(d.customApp)):'Samsung Home';
+ var status='<div class="panel row-status"><p>'+t('Home opens {what}.',{what:now})+(on?(d.running===false?' '+chip('Not running','partial'):''):' <span class="row-status-note">The row shows on the TV once Home opens the Vetro launcher.</span>')+'</p><button data-dock-tab="settings">Change Home</button></div>';
  var editor='<section class="panel row-editor" aria-label="Row">'+rowStripMarkup(d,keys,info,lock)+rowTools(keys,info,dis,lock)+'</section>';
  var side=tileEdit?tileEditorMarkup(d,dis):rowAdd?addPanelMarkup(d,keys,info,dis,lock):rowSel?tilePanelMarkup(d,keys,info,dis,lock):'';
  var clockMode=d.clock==='12'||d.clock==='24'?d.clock:'off',clockOn=clockMode!=='off',bdis=dockBusy||!d.installed;
@@ -2461,8 +2937,8 @@ function renderApps(d){
  all.sort(function(a,b){return String(lookOf(a.e.key).name||a.e.label).toLowerCase()<String(lookOf(b.e.key).name||b.e.label).toLowerCase()?-1:1});
  if(appsFilter==='hidden')all=all.filter(function(x){return x.hidden});
  var list=all.map(function(x){var e=x.e,name=lookOf(e.key).name||e.label,inRow=keys.indexOf(e.key)>=0;
-  return '<div class="ap-item" data-name="'+esc(String(name).toLowerCase())+'"'+(listHit(name,appsQuery)?'':' hidden')+'>'+rowIcon(e)+'<span class="ap-name">'+esc(name)+(inRow?'<small>On the row</small>':'')+'</span>'+switchMarkup('data-app-visible="'+esc(e.key)+'"',!x.hidden,lock,'Show '+name+' in All apps',['Shown','Hidden'])+'</div>'}).join('');
- var seg='<div class="segmented" role="group" aria-label="Which apps"><button type="button" data-apps-filter="all" aria-pressed="'+(appsFilter!=='hidden')+'">All</button><button type="button" data-apps-filter="hidden" aria-pressed="'+(appsFilter==='hidden')+'"'+(hidden.length||appsFilter==='hidden'?'':' disabled')+'>Hidden ('+hidden.length+')</button></div>';
+  return '<div class="ap-item" data-name="'+esc(String(name).toLowerCase())+'"'+(listHit(name,appsQuery)?'':' hidden')+'>'+rowIcon(e)+'<span class="ap-name">'+esc(name)+(inRow?'<small>'+t('On the row')+'</small>':'')+'</span>'+switchMarkup('data-app-visible="'+esc(e.key)+'"',!x.hidden,lock,t('Show {name} in All apps',{name:name}),['Shown','Hidden'])+'</div>'}).join('');
+ var seg='<div class="segmented" role="group" aria-label="Which apps"><button type="button" data-apps-filter="all" aria-pressed="'+(appsFilter!=='hidden')+'">All</button><button type="button" data-apps-filter="hidden" aria-pressed="'+(appsFilter==='hidden')+'"'+(hidden.length||appsFilter==='hidden'?'':' disabled')+'>'+t('Hidden ({n})',{n:hidden.length})+'</button></div>';
  var body=shown.length||hidden.length?'<div class="row ap-tools"><input type="search" class="ap-search" data-filter-list="apps" value="'+esc(appsQuery)+'" placeholder="Search" aria-label="Search apps">'+seg+'</div>'+(list?'<div class="ap-list">'+list+'</div>':'<p class="section-note">No app is hidden.</p>'):'<p class="notice">The TV’s apps are listed here once the Vetro launcher has run.</p>';
  var tvs=tvStoreInstalled(d),storeOn=tvs&&d.appStore!=='samsung';
  var storeText='The store button in All apps opens TV-Store by <a href="https://apps2samsung.com/" target="_blank" rel="noopener noreferrer">Apps2Samsung</a>; Samsung’s store then has a tile of its own in All apps, and opens if TV-Store fails.';
@@ -2481,19 +2957,19 @@ function iconLibUrl(){var u=dockData&&dockData.iconLibrary;return typeof u==='st
 function loadIconLib(){
  var base=iconLibUrl();if(!base){iconLibError='No icon library is configured.';return renderTiles()}
  if(iconLibLoading)return;iconLibLoading=true;iconLibError=null;renderTiles();
- return fetch(base+'index.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('The library answered '+r.status);return r.json()}).then(function(d){
-  if(!d||d.format!=='vetro-icon-index'||(d.version!==1&&d.version!==2)||!Array.isArray(d.icons))throw Error('The library’s list is not one this Vetro reads');
+ return fetch(base+'index.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw Error(t('The library answered {status}',{status:r.status}));return r.json()}).then(function(d){
+  if(!d||d.format!=='vetro-icon-index'||(d.version!==1&&d.version!==2)||!Array.isArray(d.icons))throw Error(t('The library’s list is not one this Vetro reads'));
   var names={},list=[];(d.version===2&&Array.isArray(d.packs)?d.packs:[]).forEach(function(p){if(p&&ICON_ID_RE.test(p.id)&&typeof p.name==='string'&&p.name&&!names.hasOwnProperty(p.id)){names[p.id]=p.name.slice(0,40);list.push({id:p.id,name:names[p.id]})}});
   iconLibPacks=d.version===2?list.length:1;iconLibPackList=list;
   if(iconLibPack&&!names.hasOwnProperty(iconLibPack))iconLibPack='';if(packPick&&!names.hasOwnProperty(packPick))packPick='';
   iconLib=d.icons.filter(function(e){if(!e||!ICON_ID_RE.test(e.id)||typeof e.label!=='string'||!e.label||!Array.isArray(e.keywords))return false;
    if(d.version===1)return e.file==='icons/'+e.id+'.png';
    return names.hasOwnProperty(e.pack)&&e.file==='packs/'+e.pack+'/icons/'+e.id+'.png'}).map(function(e){return {ref:(d.version===2?e.pack+'/':'')+e.id,pack:d.version===2?e.pack:'',packName:names[e.pack]||'',id:e.id,label:e.label,group:e.group,file:e.file,sha256:typeof e.sha256==='string'&&/^[0-9a-f]{64}$/.test(e.sha256)?e.sha256:'',keywords:e.keywords,apps:(Array.isArray(e.apps)?e.apps:[]).filter(function(a){return typeof a==='string'&&/^[A-Za-z0-9._-]{1,100}$/.test(a)}).slice(0,20)}});
- }).catch(function(e){iconLibError='Could not read the icon library: '+e.message}).finally(function(){iconLibLoading=false;if(packFinding){packFinding=false;if(iconLib&&!iconLibError)packPlanBuild()}renderTiles()});
+ }).catch(function(e){iconLibError=t('Could not read the icon library: {error}',{error:e.message})}).finally(function(){iconLibLoading=false;if(packFinding){packFinding=false;if(iconLib&&!iconLibError)packPlanBuild()}renderTiles()});
 }
 // The icons of one pack ('' for all of them, and for a version 1 list, which has one set).
 function iconsOfPack(pack){return (iconLib||[]).filter(function(e){return !pack||e.pack===pack})}
-function packNameOf(id){var p=iconLibPackList.filter(function(x){return x.id===id})[0];return p?p.name:'the library'}
+function packNameOf(id){var p=iconLibPackList.filter(function(x){return x.id===id})[0];return p?p.name:t('the library')}
 // The pack select: in the library it can say "All packs"; for Row > Icon library it names one pack.
 function packSelect(attr,value,all,dis){
  return '<select '+attr+' aria-label="Pack"'+dis+'>'+(all?'<option value="">All packs</option>':'')+iconLibPackList.map(function(p){return '<option value="'+esc(p.id)+'"'+(p.id===value?' selected':'')+'>'+esc(p.name)+'</option>'}).join('')+'</select>';
@@ -2509,14 +2985,14 @@ function iconSuggestions(name,icons,key){
 }
 function iconLibMarkup(key,name,dis,also){
  if(iconLibFor!==key)return '';
- var base=iconLibUrl(),head='<div class="icon-lib" role="group" aria-label="Icon library for '+esc(name)+'"><div class="icon-lib-head"><p class="section-note">Icons from the <a href="https://github.com/andrearicci93/vetro-icons" target="_blank" rel="noopener">Vetro icon library</a>.</p><button data-library-close aria-label="Close the icon library">Close</button></div>';
+ var base=iconLibUrl(),head='<div class="icon-lib" role="group" aria-label="'+t('Icon library for {name}',{name:esc(name)})+'"><div class="icon-lib-head"><p class="section-note">Icons from the <a href="https://github.com/andrearicci93/vetro-icons" target="_blank" rel="noopener">Vetro icon library</a>.</p><button data-library-close aria-label="Close the icon library">Close</button></div>';
  if(iconLibLoading||(!iconLib&&!iconLibError))return head+'<p class="section-note">Reading the library…</p></div>';
  if(iconLibError)return head+'<p class="quick-callout">'+esc(iconLibError)+'</p><div class="quick-actions"><button data-library-retry>Try again</button></div></div>';
  var many=iconLibPacks>1&&!iconLibPack,pick=function(e){var t=e.label+(many&&e.packName?' ('+e.packName+')':'');return '<button class="icon-lib-pick" data-library-pick="'+esc(e.ref)+'" data-library-key="'+esc(key)+'"'+dis+' title="'+esc(t)+'"><img alt="" src="'+esc(base+e.file)+'"><span>'+esc(e.label)+'</span></button>'};
  var icons=iconsOfPack(iconLibPack),sugg=iconSuggestions(name+' '+(also||''),icons,key),groups=[],by={};
  icons.forEach(function(e){var g=(many&&e.packName?e.packName+': ':'')+(e.group||'Other');if(!by[g]){by[g]=[];groups.push(g)}by[g].push(e)});
  var filter=iconLibPacks>1?'<div class="row icon-lib-packs"><span>Pack</span>'+packSelect('data-library-pack',iconLibPack,true,'')+'</div>':'';
- return head+filter+(sugg.length?'<h4>Matches “'+esc(name)+'”</h4><div class="icon-lib-grid">'+sugg.map(pick).join('')+'</div>':'')+groups.map(function(g){return '<h4>'+esc(g)+'</h4><div class="icon-lib-grid">'+by[g].map(pick).join('')+'</div>'}).join('')+'</div>';
+ return head+filter+(sugg.length?'<h4>'+t('Matches “{name}”',{name:esc(name)})+'</h4><div class="icon-lib-grid">'+sugg.map(pick).join('')+'</div>':'')+groups.map(function(g){return '<h4>'+esc(g)+'</h4><div class="icon-lib-grid">'+by[g].map(pick).join('')+'</div>'}).join('')+'</div>';
 }
 function bytesToBase64(bytes){var s='',i;for(i=0;i<bytes.length;i+=8192)s+=String.fromCharCode.apply(null,Array.prototype.slice.call(bytes,i,i+8192));return btoa(s)}
 // A chosen icon: the PNG is fetched here and checked against the list's size and checksum (when the browser can hash), then sent as an upload.
@@ -2534,8 +3010,8 @@ function libraryBody(png,e){var b={png:png};if(e&&e.sha256)b.library={library:e.
 function useLibraryIcon(key,ref){
  var e=(iconLib||[]).filter(function(x){return x.ref===ref})[0];if(!iconLibUrl()||!e||tileBusy)return;
  tileNote=null;
- return libraryPng(e).then(function(png){return tileCall('Use the '+e.label+' icon',libraryBody(png,e),'/plugins/launcher/api/picture?key='+encodeURIComponent(key))})
-  .then(function(ok){if(ok){iconLibFor=null;renderTiles()}}).catch(function(err){tileNote='Could not use the '+e.label+' icon: '+err.message+'.';renderTiles()});
+ return libraryPng(e).then(function(png){return tileCall(t('Use the {name} icon',{name:e.label}),libraryBody(png,e),'/plugins/launcher/api/picture?key='+encodeURIComponent(key))})
+  .then(function(ok){if(ok){iconLibFor=null;renderTiles()}}).catch(function(err){tileNote=t('Could not use the {name} icon: {error}.',{name:e.label,error:err.message});renderTiles()});
 }
 // Row > Icon library. The tiles are those of the row and the inputs of the Sources page; each gets the pack's best match for its name,
 // and the list is shown before anything changes. A tile with a picture of its own starts unticked, so nothing chosen is replaced unasked.
@@ -2549,7 +3025,7 @@ function packPlanBuild(){
 function packPlanRun(){
  if(!packPlan)return;
  var items=packPlan.items.filter(function(x){return x.on}),pack=packPlan.pack;if(!items.length)return;
- return picturesRun(items,'Use '+items.length+(items.length===1?' icon':' icons')+' from '+(iconLibPacks>1?packNameOf(pack):'the icon library'),function(){packPlan=null});
+ return picturesRun(items,t(items.length===1?'Use {n} icon from {from}':'Use {n} icons from {from}',{n:items.length,from:iconLibPacks>1?packNameOf(pack):t('the icon library')}),function(){packPlan=null});
 }
 // Icons whose library copy changed since they were put on a tile: the look keeps the icon's ref and sha256 (dock.js LIBRARY_REF).
 function packUpdates(){
@@ -2561,8 +3037,8 @@ function packPictureKeys(){var looks=dockData&&dockData.looks||{};return Object.
 // Every picture the user gave a tile goes (uploads and library icons alike); names stay.
 function packReset(){
  var keys=packPictureKeys(),info=rowTileInfo(dockData||{});if(!keys.length||tileBusy)return;
- if(!confirm('Put back the original picture on '+keys.length+(keys.length===1?' tile':' tiles')+'? Pictures you uploaded are removed too; names stay.'))return;
- return picturesRun(keys.map(function(k){return {key:k,name:rowName(k,info),icon:null}}),'Put back the original pictures',function(){packPlan=null});
+ if(!confirm(t(keys.length===1?'Put back the original picture on {n} tile? Pictures you uploaded are removed too; names stay.':'Put back the original picture on {n} tiles? Pictures you uploaded are removed too; names stay.',{n:keys.length})))return;
+ return picturesRun(keys.map(function(k){return {key:k,name:rowName(k,info),icon:null}}),t('Put back the original pictures'),function(){packPlan=null});
 }
 // A list of pictures through the service, one POST each, as one operation: {key, name, icon} (icon null: back to the original).
 function picturesRun(items,label,after){
@@ -2572,13 +3048,13 @@ function picturesRun(items,label,after){
  return runUiOperation('tiles',label,'Launcher',null,function(mark){
   return items.reduce(function(p,x){return p.then(function(){
    return (x.icon?libraryPng(x.icon):Promise.resolve(null)).then(function(png){return api('/plugins/launcher/api/picture?key='+encodeURIComponent(x.key),png?libraryBody(png,x.icon):{png:null})}).then(function(r){
-    if(!r||r.ok!==true||!Array.isArray(r.tiles))throw Error(r&&r.error||'not confirmed');last=r;done++})
+    if(!r||r.ok!==true||!Array.isArray(r.tiles))throw Error(r&&r.error||t('not confirmed'));last=r;done++})
     .catch(function(err){failed.push(x.name+': '+err.message)})})},Promise.resolve()).then(function(){
    if(last&&dockData){dockData.tiles=last.tiles;if(last.looks)dockData.looks=last.looks}
    if(!done)throw Error(failed.join('; '));
-   var message=(failed.length?'Saved '+done+' of '+items.length+' pictures on the TV. Not saved: '+failed.join('; ')+'.':label+': saved on the TV.')+(dockData&&dockData.mode==='vetro'?' The launcher shows them the next time it opens.':'');
-   mark(message,failed.length?'Partly saved':'Saved');return {state:failed.length?'warning':'success',resultLabel:failed.length?'Partly saved':'Saved',message:message};
-  })}).then(function(ok){packNote=ok?null:failed.length&&done?'Some pictures were not saved. See the activity log for why.':'The pictures were not saved. See the activity log for why.';if(done){after();tileIconRev++;loadDock()}})
+   var message=(failed.length?t('Saved {done} of {total} pictures on the TV. Not saved: {list}.',{done:done,total:items.length,list:failed.join('; ')}):t('{label}: saved on the TV.',{label:label}))+(dockData&&dockData.mode==='vetro'?t(' The launcher shows them the next time it opens.'):'');
+   mark(message,t(failed.length?'Partly saved':'Saved'));return {state:failed.length?'warning':'success',resultLabel:t(failed.length?'Partly saved':'Saved'),message:message};
+  })}).then(function(ok){packNote=ok?null:t(failed.length&&done?'Some pictures were not saved. See the activity log for why.':'The pictures were not saved. See the activity log for why.');if(done){after();tileIconRev++;loadDock()}})
   .finally(function(){tileBusy=false;renderTiles()});
 }
 function packPanelMarkup(d,dis){
@@ -2587,11 +3063,11 @@ function packPanelMarkup(d,dis){
  var body;
  if(packFinding)body='<p class="section-note">Reading the library…</p>';
  else if(!packPlan)body=(iconLibError&&!iconLib?'<p class="quick-callout">'+esc(iconLibError)+'</p>':'')+'<div class="quick-actions"><button data-pack-find'+dis+'>Find icons</button></div>';
- else if(!packPlan.items.length)body='<p class="section-note">No tile matches an icon in '+(many?esc(packNameOf(packPlan.pack)):'the library')+'.</p><div class="quick-actions"><button data-pack-cancel'+dis+'>Close</button></div>';
+ else if(!packPlan.items.length)body='<p class="section-note">'+t('No tile matches an icon in {name}.',{name:many?esc(packNameOf(packPlan.pack)):t('the library')})+'</p><div class="quick-actions"><button data-pack-cancel'+dis+'>Close</button></div>';
  else{
   var base=iconLibUrl(),info=rowTileInfo(d),n=packPlan.items.filter(function(x){return x.on}).length;
-  body='<ul class="pack-plan">'+packPlan.items.map(function(x,i){return '<li><label><input type="checkbox" data-pack-item="'+i+'"'+(x.on?' checked':'')+dis+' aria-label="'+esc('Use the '+x.icon.label+' icon for '+x.name)+'">'+rowIcon(info[x.key]||{key:x.key})+'<span class="pack-arrow" aria-hidden="true">→</span><img class="tile-pic pack-new" alt="" src="'+esc(base+x.icon.file)+'"><span class="pack-name">'+esc(x.name)+'<small>'+esc(x.icon.label)+(lookOf(x.key).picture?' · has its own picture':'')+'</small></span></label></li>'}).join('')+'</ul>'+
-   '<div class="quick-actions"><button class="primary" data-pack-apply'+(dis||!n?' disabled':'')+'>'+(n?'Use '+n+(n===1?' icon':' icons'):'Use the icons')+'</button><button data-pack-cancel'+dis+'>Cancel</button></div>';
+  body='<ul class="pack-plan">'+packPlan.items.map(function(x,i){return '<li><label><input type="checkbox" data-pack-item="'+i+'"'+(x.on?' checked':'')+dis+' aria-label="'+esc(t('Use the {icon} icon for {name}',{icon:x.icon.label,name:x.name}))+'">'+rowIcon(info[x.key]||{key:x.key})+'<span class="pack-arrow" aria-hidden="true">→</span><img class="tile-pic pack-new" alt="" src="'+esc(base+x.icon.file)+'"><span class="pack-name">'+esc(x.name)+'<small>'+esc(x.icon.label)+(lookOf(x.key).picture?t(' · has its own picture'):'')+'</small></span></label></li>'}).join('')+'</ul>'+
+   '<div class="quick-actions"><button class="primary" data-pack-apply'+(dis||!n?' disabled':'')+'>'+(n?t(n===1?'Use {n} icon':'Use {n} icons',{n:n}):t('Use the icons'))+'</button><button data-pack-cancel'+dis+'>Cancel</button></div>';
  }
  return '<section class="quick-group" aria-labelledby="rowIconsTitle"><h2 class="section-title" id="rowIconsTitle">${sectionIcon('icons')}Icon library</h2><div class="quick-item" data-quick-item="icon-pack"><div><h3>'+(many?'One pack for every tile':'Icons for every tile')+'</h3>'+intro+pick+body+(packNote?'<p class="quick-callout">'+esc(packNote)+'</p>':'')+'</div></div>'+packPicturesMarkup(dis)+'</section>';
 }
@@ -2599,12 +3075,12 @@ function packPanelMarkup(d,dis){
 // puts back every original picture.
 function packPicturesMarkup(dis){
  var pics=packPictureKeys().length,lib=packLibraryLooks().length;if(!pics)return '';
- var text=pics+(pics===1?' tile has':' tiles have')+' a picture of '+(pics===1?'its':'their')+' own'+(lib?(lib===pics?', all from the library':', '+lib+' from the library'):'')+'.',upd='',acts='';
+ var text=t(pics===1?'{n} tile has a picture of its own':'{n} tiles have a picture of their own',{n:pics})+(lib?(lib===pics?t(', all from the library'):t(', {n} from the library',{n:lib})):'')+'.',upd='',acts='';
  if(lib){
   if(iconLibLoading&&!packFinding)upd='<p class="section-note">Reading the library…</p>';
   else if(!iconLib)acts+='<button data-pack-check'+dis+'>Check for updates</button>';
   else{var ups=packUpdates();
-   if(ups.length){upd='<p class="section-note">The library has a newer icon for '+esc(ups.map(function(x){return x.name}).join(', '))+'.</p>';acts+='<button class="primary" data-pack-update'+dis+'>Update '+ups.length+(ups.length===1?' icon':' icons')+'</button>'}
+   if(ups.length){upd='<p class="section-note">'+t('The library has a newer icon for {names}.',{names:esc(ups.map(function(x){return x.name}).join(', '))})+'</p>';acts+='<button class="primary" data-pack-update'+dis+'>'+t(ups.length===1?'Update {n} icon':'Update {n} icons',{n:ups.length})+'</button>'}
    else upd='<p class="section-note">The library icons are up to date.</p>'}
  }
  acts+='<button data-pack-reset'+dis+'>Use the original pictures</button>';
@@ -2615,12 +3091,12 @@ var TILE_KEY_OPTIONS=${JSON.stringify(keyOptions())},TILE_KEY_LABELS=${JSON.stri
 // Names and pictures are kept by the tile's row key (app:, live:, source:, tile:), so the same upload serves an app, an input or a custom tile.
 function pictureUrl(key){return '/plugins/launcher/api/picture?key='+encodeURIComponent(key)+'&v='+tileIconRev}
 function lookOf(key){return dockData&&dockData.looks&&dockData.looks[key]||{}}
-function tileActionText(a){return a.type==='key'?(TILE_KEY_LABELS[a.key]||a.key):a.type==='launch'?'Open '+customName(a.appId):'MQTT to '+a.topic}
+function tileActionText(a){return a.type==='key'?(TILE_KEY_LABELS[a.key]||a.key):a.type==='launch'?t('Open {name}',{name:customName(a.appId)}):t('MQTT to {topic}',{topic:a.topic})}
 function tileActionRow(a,i,count){
- var type='<select data-tile-action-type="'+i+'" aria-label="Action '+(i+1)+'">'+TILE_ACTIONS.map(function(t){return '<option value="'+t[0]+'"'+(a.type===t[0]?' selected':'')+'>'+t[1]+'</option>'}).join('')+'</select>';
- var value=a.type==='key'?'<select data-tile-key="'+i+'" aria-label="Key for action '+(i+1)+'"><option value="">Select a key…</option>'+TILE_KEY_OPTIONS+'</select>'
-  :a.type==='launch'?'<select data-tile-app="'+i+'" aria-label="App for action '+(i+1)+'">'+$('targetApp').innerHTML+'</select>'
-  :'<input data-tile-topic="'+i+'" aria-label="MQTT topic for action '+(i+1)+'" placeholder="Topic, for example vetro/tiles" maxlength="120" value="'+esc(a.topic||'')+'"><input data-tile-payload="'+i+'" aria-label="MQTT payload for action '+(i+1)+'" placeholder="Payload (optional)" maxlength="256" value="'+esc(a.payload||'')+'">';
+ var type='<select data-tile-action-type="'+i+'" aria-label="'+t('Action {n}',{n:i+1})+'">'+TILE_ACTIONS.map(function(t){return '<option value="'+t[0]+'"'+(a.type===t[0]?' selected':'')+'>'+t[1]+'</option>'}).join('')+'</select>';
+ var value=a.type==='key'?'<select data-tile-key="'+i+'" aria-label="'+t('Key for action {n}',{n:i+1})+'"><option value="">Select a key…</option>'+TILE_KEY_OPTIONS+'</select>'
+  :a.type==='launch'?'<select data-tile-app="'+i+'" aria-label="'+t('App for action {n}',{n:i+1})+'">'+$('targetApp').innerHTML+'</select>'
+  :'<input data-tile-topic="'+i+'" aria-label="'+t('MQTT topic for action {n}',{n:i+1})+'" placeholder="Topic, for example vetro/tiles" maxlength="120" value="'+esc(a.topic||'')+'"><input data-tile-payload="'+i+'" aria-label="'+t('MQTT payload for action {n}',{n:i+1})+'" placeholder="Payload (optional)" maxlength="256" value="'+esc(a.payload||'')+'">';
  return '<div class="row tile-action">'+type+value+(count>1?'<button type="button" data-tile-action-remove="'+i+'">Remove</button>':'')+'</div>';
 }
 // What the editor holds now, read from its fields: adding or removing an action draws the editor again, and nothing typed is lost.
@@ -2636,7 +3112,7 @@ function tileFormRead(){
 function renderTiles(){
  markDrafts();
  var d=dockData;
- if(!d){['dockRow','dockApps'].forEach(function(id){paint($(id),'<div class="panel"><p class="notice">'+esc(dockError||'Reading…')+'</p></div>')});return}
+ if(!d){['dockRow','dockApps'].forEach(function(id){paint($(id),'<div class="panel"><p class="notice">'+esc(dockError||t('Reading…'))+'</p></div>')});return}
  renderRow(d);if(dockTab==='apps')renderApps(d);
 }
 function bindTileIcons(box){
@@ -2647,26 +3123,26 @@ function bindTileIcons(box){
 function tileCall(label,body,url){
  if(tileBusy)return;tileBusy=true;tileNote=null;renderTiles();
  return runUiOperation('tiles',label,'Launcher',null,function(mark){return api(url||'/plugins/launcher/api/tiles',body).then(function(d){
-  if(!d||d.ok!==true||!Array.isArray(d.tiles))throw Error(d&&d.error||'The tile change was not confirmed');
+  if(!d||d.ok!==true||!Array.isArray(d.tiles))throw Error(d&&d.error||t('The tile change was not confirmed'));
   if(dockData){dockData.tiles=d.tiles;if(d.looks)dockData.looks=d.looks}
-  var message=label+': saved on the TV.'+(dockData&&dockData.mode==='vetro'?' The launcher shows it the next time it opens.':'');
-  mark(message,'Saved');return {state:'success',resultLabel:'Saved',message:message};
- })}).then(function(ok){if(ok){tileEdit=null;tileAsk=null;if(url==='/plugins/launcher/api/name')lookEdit=null;tileIconRev++;loadDock()}else tileNote='The change was not saved. See the activity log for why.';return ok}).finally(function(){tileBusy=false;renderTiles()});
+  var message=t('{label}: saved on the TV.',{label:label})+(dockData&&dockData.mode==='vetro'?t(' The launcher shows it the next time it opens.'):'');
+  mark(message,t('Saved'));return {state:'success',resultLabel:t('Saved'),message:message};
+ })}).then(function(ok){if(ok){tileEdit=null;tileAsk=null;if(url==='/plugins/launcher/api/name')lookEdit=null;tileIconRev++;loadDock()}else tileNote=t('The change was not saved. See the activity log for why.');return ok}).finally(function(){tileBusy=false;renderTiles()});
 }
 function saveTileForm(){
- tileFormRead();var t=tileEdit;if(!t)return;
- if(!t.label.trim()){tileNote='Give the tile a name.';return renderTiles()}
- var bad=t.actions.filter(function(a){return a.type==='key'?!a.key:a.type==='launch'?!a.appId:!a.topic});
- if(bad.length){tileNote='Every action needs a key, an app or an MQTT topic.';return renderTiles()}
- var body={action:'save',tile:{label:t.label.trim(),actions:t.actions}};if(t.id)body.tile.id=t.id;
- return tileCall(t.id?'Save tile '+t.label.trim():'Add tile '+t.label.trim(),body);
+ tileFormRead();var te=tileEdit;if(!te)return;
+ if(!te.label.trim()){tileNote=t('Give the tile a name.');return renderTiles()}
+ var bad=te.actions.filter(function(a){return a.type==='key'?!a.key:a.type==='launch'?!a.appId:!a.topic});
+ if(bad.length){tileNote=t('Every action needs a key, an app or an MQTT topic.');return renderTiles()}
+ var body={action:'save',tile:{label:te.label.trim(),actions:te.actions}};if(te.id)body.tile.id=te.id;
+ return tileCall(t(te.id?'Save tile {name}':'Add tile {name}',{name:te.label.trim()}),body);
 }
 function uploadPicture(key,file){
  if(!file)return;
- if(file.size>524288){tileNote=file.name+' is larger than 512 KB.';return renderTiles()}
+ if(file.size>524288){tileNote=t('{name} is larger than 512 KB.',{name:file.name});return renderTiles()}
  var rd=new FileReader();
- rd.onload=function(){var url=String(rd.result),comma=url.indexOf(',');tileCall('Change the picture',{png:comma>=0?url.slice(comma+1):''},'/plugins/launcher/api/picture?key='+encodeURIComponent(key))};
- rd.onerror=function(){tileNote='Could not read '+file.name+'.';renderTiles()};
+ rd.onload=function(){var url=String(rd.result),comma=url.indexOf(',');tileCall(t('Change the picture'),{png:comma>=0?url.slice(comma+1):''},'/plugins/launcher/api/picture?key='+encodeURIComponent(key))};
+ rd.onerror=function(){tileNote=t('Could not read {name}.',{name:file.name});renderTiles()};
  rd.readAsDataURL(file);
 }
 function setDock(action,label,extra){
@@ -2674,24 +3150,26 @@ function setDock(action,label,extra){
  return runUiOperation('dock',label,'Launcher',null,function(mark){return api('/dock',Object.assign({action:action},extra||{})).then(function(d){
   dockSeq++;dockData=d;launcherEnabled=launcherOn(d);dockError=null;if(action==='cards'){cardsDraft=null;cardsPick=null}if(action==='row')rowDraft=null;if(/^(enable|disable)(Custom)?$/.test(action))homePick=null;
   var lookName={nameLabels:'Name of the selected tile',showOnWake:'Open at wake',sourcesPage:'Sources page',controlCenterHint:'“Control center” under the bar'}[action];
-  var message=action==='row'?'Row saved on the TV.':action==='allAppsHidden'?'All apps saved on the TV.':action==='clock'?'Clock '+(d.clock==='12'||d.clock==='24'?d.clock+'-hour':'off')+(d.enabled?'; the launcher was restarted.':'; it applies when the launcher is on.'):lookName?lookName+' '+(d[action]!==false&&d[action]!==undefined?'on':'off')+(d.enabled?'; the launcher was restarted.':'; it applies when the launcher is on.'):action==='appStore'?'All apps now opens '+(d.appStore==='samsung'?'Samsung’s store':'TV-Store')+(d.enabled?'; the launcher was restarted.':'.'):action==='enableCustom'?'Custom launcher on'+(d.running?' and running':'')+'. Press Home on the remote to open it.':action==='disableCustom'?'Custom launcher off. Home opens Samsung Home.':action==='enable'?'Launcher on'+(d.running?' and running':'')+'. Press Home on the remote to open it.':action==='disable'?'Launcher off. Home opens Samsung Home.':action==='showHomeSources'||action==='useSourceImages'?'Source preference saved; '+(d.enabled?'the launcher was restarted.':'the preview was updated.'):action==='fixTizenTube'?'Fix TizenTube '+(d.fixTizenTube?'on':'off')+(d.enabled?'; the launcher was restarted with the new list.':'; it applies when the launcher is on.'):action==='noMotion'?'Reduce motion '+(d.noMotion?'on':'off')+(d.enabled?'; the launcher was restarted.':'; it applies when the launcher is on.'):action==='closeIdleHome'?'Close idle Samsung Home '+(d.closeIdleHome!==false?'on':'off')+(d.enabled?'.':'; it applies when the launcher is on.'):action==='resetRow'?'Samsung’s row is back'+(d.enabled?'; the launcher was restarted.':'.'):action==='cards'?'Control center: '+(dockCards(d).length?dockCards(d).map(function(c){return cardInfo(c,d).name}).join(', '):'off')+(d.enabled?'; the launcher was restarted.':d.mode==='custom'?'; it shows in the Vetro launcher only.':'; it applies when the launcher is on.'):action==='customApi'?customName(d.customApp)+(d.customApi?(d.customApiActive?' can control Vetro.':' is allowed; the TV has not applied it yet.'):' no longer controls Vetro.'):action==='receiverVolume'?'Receiver volume '+(d.receiverVolume?'on':'off')+(d.receiverVolume&&!d.receiverVolumeActive?'; it applies once the Volume bar is on and not hidden.':d.enabled||d.mode==='custom'?'; the launcher was restarted.':'.'):action==='bluetoothVolume'?'Bluetooth volume '+(d.bluetoothVolume?'on':'off')+(d.bluetoothVolume&&!d.bluetoothVolumeActive?'. Turn on the Volume bar and choose a visible edge.':'.'):action==='opticalVolume'?'Optical volume '+(d.opticalVolume?'on':'off')+(d.opticalVolume&&!d.opticalVolumeActive?'. Turn on the Volume bar and choose a visible edge.':'.'):action==='volumePill'?'Volume bar '+(d.volumePill?'on.':'off: Samsung’s bar is back.'):action==='numberPad'?'Number pad '+(d.numberPad?'on.':'off: Samsung’s pad is back.'):action==='volumeEdge'?(d.volumeEdge==='hidden'?'The volume bar is hidden: Vol changes the level without a bar':'The volume bar moves to the '+(d.volumeEdge||'left')+' edge')+(d.enabled?'; the launcher was restarted.':'.'):'App list rebuilt and the launcher restarted.';
-  mark(message,'Checked on the TV');return {state:'success',resultLabel:'Checked on the TV',message:message};
+  var restarted=t('; the launcher was restarted.'),later=t('; it applies when the launcher is on.'),onOff=function(name,on){return t(on?'{name} on':'{name} off',{name:t(name)})};
+  var edgeMsg={left:'The volume bar moves to the left edge',right:'The volume bar moves to the right edge',top:'The volume bar moves to the top edge',bottom:'The volume bar moves to the bottom edge'};
+  var message=action==='row'?t('Row saved on the TV.'):action==='allAppsHidden'?t('All apps saved on the TV.'):action==='clock'?t(d.clock==='12'||d.clock==='24'?'Clock {n}-hour':'Clock off',{n:d.clock})+(d.enabled?restarted:later):lookName?onOff(lookName,d[action]!==false&&d[action]!==undefined)+(d.enabled?restarted:later):action==='appStore'?t(d.appStore==='samsung'?'All apps now opens Samsung’s store':'All apps now opens TV-Store')+(d.enabled?restarted:'.'):action==='enableCustom'?t(d.running?'Custom launcher on and running. Press Home on the remote to open it.':'Custom launcher on. Press Home on the remote to open it.'):action==='disableCustom'?t('Custom launcher off. Home opens Samsung Home.'):action==='enable'?t(d.running?'Launcher on and running. Press Home on the remote to open it.':'Launcher on. Press Home on the remote to open it.'):action==='disable'?t('Launcher off. Home opens Samsung Home.'):action==='showHomeSources'||action==='useSourceImages'?t(d.enabled?'Source preference saved; the launcher was restarted.':'Source preference saved; the preview was updated.'):action==='fixTizenTube'?onOff('Fix TizenTube',d.fixTizenTube)+(d.enabled?t('; the launcher was restarted with the new list.'):later):action==='noMotion'?onOff('Reduce motion',d.noMotion)+(d.enabled?restarted:later):action==='closeIdleHome'?onOff('Close idle Samsung Home',d.closeIdleHome!==false)+(d.enabled?'.':later):action==='resetRow'?t('Samsung’s row is back')+(d.enabled?restarted:'.'):action==='cards'?t('Control center: {list}',{list:dockCards(d).length?dockCards(d).map(function(c){return t(cardInfo(c,d).name)}).join(', '):t('off')})+(d.enabled?restarted:d.mode==='custom'?t('; it shows in the Vetro launcher only.'):later):action==='customApi'?customName(d.customApp)+(d.customApi?(d.customApiActive?' can control Vetro.':' is allowed; the TV has not applied it yet.'):' no longer controls Vetro.'):action==='receiverVolume'?'Receiver volume '+(d.receiverVolume?'on':'off')+(d.receiverVolume&&!d.receiverVolumeActive?'; it applies once the Volume bar is on and not hidden.':d.enabled||d.mode==='custom'?'; the launcher was restarted.':'.'):action==='bluetoothVolume'?'Bluetooth volume '+(d.bluetoothVolume?'on':'off')+(d.bluetoothVolume&&!d.bluetoothVolumeActive?'. Turn on the Volume bar and choose a visible edge.':'.'):action==='opticalVolume'?'Optical volume '+(d.opticalVolume?'on':'off')+(d.opticalVolume&&!d.opticalVolumeActive?'. Turn on the Volume bar and choose a visible edge.':'.'):action==='volumePill'?t(d.volumePill?'Volume bar on.':'Volume bar off: Samsung’s bar is back.'):action==='numberPad'?t(d.numberPad?'Number pad on.':'Number pad off: Samsung’s pad is back.'):action==='volumeEdge'?(d.volumeEdge==='hidden'?t('The volume bar is hidden: Vol changes the level without a bar'):t(edgeMsg[d.volumeEdge||'left']||edgeMsg.left))+(d.enabled?restarted:'.'):t('App list rebuilt and the launcher restarted.');
+  mark(message,t('Checked on the TV'));return {state:'success',resultLabel:t('Checked on the TV'),message:message};
  })}).then(function(ok){if(!ok)return loadDock()}).finally(function(){dockBusy=false;renderDock();renderQuick();renderUi();if(action==='enableCustom'||action==='disableCustom')loadApps(true);if(action==='row'||action==='allAppsHidden')loadDock()});
 }
 var tunerData=null,tunerError=null,tunerBusy=false,tunerSeq=0,tunerConfirm=false;
 function loadTuner(withDock){if(!dockData&&!withDock)loadDock();var mine=++tunerSeq;return api('/tuner').then(function(d){if(mine===tunerSeq){tunerData=d;tunerError=null}}).catch(function(e){if(mine===tunerSeq)tunerError=e.message}).finally(function(){renderTuner();renderUi()})}
 function renderTuner(){
  var box=$('tunerBody');if(!box)return;var d=tunerData;
- if(!d){paint(box,'<p class="notice">'+esc(uiErr(tunerError||'Reading…'))+'</p>');return}
+ if(!d){paint(box,'<p class="notice">'+esc(uiErr(tunerError||t('Reading…')))+'</p>');return}
  var unsupported=d.installed&&d.supported===false;
  var state=!d.installed?chip('Not in this package','partial'):unsupported&&!d.enabled?chip('Not available on this TV','partial'):d.enabled?(d.running===true?chip('On · running','on'):d.running===false?chip('On · not running','partial'):chip('On · state unknown','partial')):chip('Off');
- var problem=unsupported?'<p class="quick-callout">'+esc(d.unsupportedReason||'This TV cannot run the tuner.')+'</p>':d.error?'<p class="quick-callout">'+esc(d.error)+'</p>':d.probeError?'<p class="quick-callout">The tuner state could not be read: '+esc(d.probeError)+'</p>':d.enabled&&d.running===false&&d.failures>0?'<p class="quick-callout">Vetro TV Tuner did not start. It will retry. Samsung’s tuner still works.</p>':'';
+ var problem=unsupported?'<p class="quick-callout">'+esc(d.unsupportedReason||'This TV cannot run the tuner.')+'</p>':d.error?'<p class="quick-callout">'+esc(d.error)+'</p>':d.probeError?'<p class="quick-callout">'+t('The tuner state could not be read: {error}',{error:esc(d.probeError)})+'</p>':d.enabled&&d.running===false&&d.failures>0?'<p class="quick-callout">Vetro TV Tuner did not start. It will retry. Samsung’s tuner still works.</p>':'';
  var note=d.installed&&d.samsungTunerFound===false?'<p class="section-note">Samsung’s live TV app is missing. Show tuner now still works.</p>':'';
  var confirm=tunerConfirm?'<div class="inline-confirm" role="group" aria-label="Confirm Vetro TV Tuner"><p><strong>Turn on Vetro TV Tuner?</strong> Vetro’s tuner appears over live TV and starts again after a restart. It covers the TV input only. Teletext stays with Samsung’s live TV app.</p><div class="row"><button data-tuner-cancel>Cancel</button><button class="primary" data-tuner-confirm>Turn on Vetro TV Tuner</button></div></div>':'';
  var control=switchMarkup('data-tuner-switch',!!d.enabled,tunerBusy||!d.installed||(unsupported&&!d.enabled),'Vetro TV Tuner');
  var actions='<div class="quick-actions">'+(d.enabled?'<button data-tuner-show '+(tunerBusy||d.running!==true?'disabled':'')+'>Show tuner now</button>':'')+'<button data-tuner-reload>Refresh</button></div>';
  var log=d.log?'<details><summary>Tuner log</summary><pre class="small-mono">'+esc(d.log)+'</pre></details>':'';
- var tk=tunerKeyConflicts();if(tk.length)problem+='<p class="quick-callout">'+(tk.length===1?'A shortcut of yours uses':tk.length+' shortcuts of yours use')+' a key of the tuner: '+tk.map(function(x){return esc(x.key.label)+' ('+esc(x.key.code)+') opens '+esc(ruleName(x.rule))}).join('; ')+'. While the remote interception is on, '+(tk.length===1?'that key goes':'those keys go')+' to the shortcut, not the tuner. Delete the shortcut in the Remapper to free it.</p>';
+ var tk=tunerKeyConflicts();if(tk.length)problem+='<p class="quick-callout">'+t(tk.length===1?'A shortcut of yours uses a key of the tuner: {keys}. While the remote interception is on, that key goes to the shortcut, not the tuner. Delete the shortcut in the Remapper to free it.':'{n} shortcuts of yours use a key of the tuner: {keys}. While the remote interception is on, those keys go to the shortcut, not the tuner. Delete the shortcut in the Remapper to free it.',{n:tk.length,keys:tk.map(function(x){return t('{label} ({code}) opens {action}',{label:esc(t(x.key.label)),code:esc(x.key.code),action:esc(t(ruleName(x.rule)))})}).join('; ')})+'</p>';
  var main='<div class="quick-item" data-quick-item="tuner"><div><h3>Vetro TV Tuner</h3><p>Banner, Channel list, Channel pad and TV guide (EPG) over live TV.</p><div class="quick-state">'+state+'</div>'+problem+note+actions+log+'</div>'+control+confirm+'</div>';
  paint(box,main);
 }
@@ -2699,8 +3177,8 @@ function setTuner(action,label,extra){
  if(tunerBusy)return;tunerBusy=true;tunerConfirm=false;renderTuner();renderUi();
  return runUiOperation('tuner',label,'Vetro TV Tuner',null,function(mark){return api('/tuner',Object.assign({action:action},extra||{})).then(function(d){
   if(d&&d.installed!==undefined){tunerSeq++;tunerData=d;tunerError=null}
-  var message=action==='enable'?'Vetro TV Tuner on'+(d.running?' and running':'')+'. Open live TV on the TV to see it.':action==='disable'?'Vetro TV Tuner off. Samsung’s tuner is back.':'Sent to the TV.';
-  mark(message,'Checked on the TV');return {state:'success',resultLabel:'Checked on the TV',message:message};
+  var message=t(action==='enable'?(d.running?'Vetro TV Tuner on and running. Open live TV on the TV to see it.':'Vetro TV Tuner on. Open live TV on the TV to see it.'):action==='disable'?'Vetro TV Tuner off. Samsung’s tuner is back.':'Sent to the TV.');
+  mark(message,t('Checked on the TV'));return {state:'success',resultLabel:t('Checked on the TV'),message:message};
  })}).then(function(ok){if(!ok)return loadTuner()}).finally(function(){tunerBusy=false;renderTuner();renderUi()});
 }
 // --- Vetro UI: the launcher, live TV and the on-screen displays (volume bar, number pad) as one page with a tab each. ---
@@ -2764,7 +3242,7 @@ function loadUiInput(){
 function loadVetroUi(){showUiTab(uiTab);return Promise.all([loadDock(),loadTuner(true),loadUiInput()]).then(renderUi)}   // loadTuner(true): the launcher is read here, once (each read is a root command on the TV)
 function renderUi(){renderOverview();renderOsd()}
 // A bundled part switched off in Vetro Shards answers \u201c... is not running\u201d: say where to turn it back on.
-function uiErr(m){return /is not running/.test(String(m))?String(m).split(' is not running')[0]+' is switched off in Vetro Shards. Turn it on there to use this part.':m}
+function uiErr(m){return /is not running/.test(String(m))?t('{name} is switched off in Vetro Shards. Turn it on there to use this part.',{name:String(m).split(' is not running')[0]}):m}
 function uiState(d,on){return !d.installed?chip('Not in this package','partial'):on?(d.running===true?chip('On · running','on'):d.running===false?chip('On · not running','partial'):chip('On · state unknown','partial')):chip('Off')}
 function ruleName(r){var a=(r.actions||[])[0]||{};return a.type==='launch'?appLabel(inventory.find(function(x){return x.appId===a.appId})||{appId:a.appId}):a.type==='screenoff'?'Turn off screen':a.type==='none'?'Nothing (key off)':a.key||a.type||'?'}
 function uiNeedNotes(part){
@@ -2772,7 +3250,7 @@ function uiNeedNotes(part){
  if(n.indexOf('launcher')>=0)out+=chip('Needs a launcher','partial');
  if(n.indexOf('interception')>=0)out+=chip('Needs the remote interception','partial');
  if(n.indexOf('listening')>=0)out+=chip('Paused: the Remapper is listening','partial');
- var c=uiConflicts(uiRules||[],uiKeysOf(part));if(c.length)out+=chip(c.length+' shortcut'+(c.length===1?'':'s')+' of yours on the same key'+(c.length===1?'':'s'),'partial');
+ var c=uiConflicts(uiRules||[],uiKeysOf(part));if(c.length)out+=chip(t(c.length===1?'{n} shortcut of yours on the same key':'{n} shortcuts of yours on the same keys',{n:c.length}),'partial');
  return out;
 }
 // One row of the overview: what the part is, its state, its switch (or the place where it is chosen).
@@ -2809,22 +3287,22 @@ function overviewSlides(d){
  ];
 }
 function renderOverview(){
- var box=$('uiOverview');if(!box)return;var d=dockData,t=tunerData,rows=[],home=[];
+ var box=$('uiOverview');if(!box)return;var d=dockData,tn=tunerData,rows=[],home=[];
  if(!d)home.push(uiRow('launcher','Launcher','What the Home key opens.',chip(dockError?'Not available':'Reading…','partial')+(dockError?'<p class="quick-callout">'+esc(uiErr(dockError))+'</p>':''),'','launcher'));
  else{
-  var mode=uiLauncherMode(d),what=mode==='vetro'?'the Vetro launcher':mode==='custom'?esc(customName(d.customApp)):'Samsung’s Home';
-  home.push(uiRow('launcher','Launcher','The Home key opens '+what+'.',mode==='off'?chip('Samsung’s Home'):uiState(d,true)+(mode==='custom'?chip('Custom launcher'):''),
+  var mode=uiLauncherMode(d),what=mode==='vetro'?t('the Vetro launcher'):mode==='custom'?esc(customName(d.customApp)):t('Samsung’s Home');
+  home.push(uiRow('launcher','Launcher',t('The Home key opens {what}.',{what:what}),mode==='off'?chip('Samsung’s Home'):uiState(d,true)+(mode==='custom'?chip('Custom launcher'):''),
    switchMarkup('data-ui-launcher',mode==='vetro',dockBusy||!d.installed,'Vetro launcher'),'launcher','settings'));
  }
- if(!t)rows.push(uiRow('tuner','Live TV','Vetro’s own tuner, guide included.',chip(tunerError?'Not available':'Reading…','partial')+(tunerError?'<p class="quick-callout">'+esc(uiErr(tunerError))+'</p>':''),'','tuner'));
+ if(!tn)rows.push(uiRow('tuner','Live TV','Vetro’s own tuner, guide included.',chip(tunerError?'Not available':'Reading…','partial')+(tunerError?'<p class="quick-callout">'+esc(uiErr(tunerError))+'</p>':''),'','tuner'));
  else{
-  var unsup=t.installed&&t.supported===false;
-  rows.push(uiRow('tuner','Live TV','Banner, Channel list and TV guide over live TV.',(unsup&&!t.enabled?chip('Not available on this TV','partial'):uiState(t,!!t.enabled))+(unsup?'<p class="quick-callout">'+esc(t.unsupportedReason||'This TV cannot run the tuner.')+'</p>':''),
-   switchMarkup('data-ui-tuner',!!t.enabled,tunerBusy||!t.installed||(unsup&&!t.enabled),'Live TV'),'tuner'));
+  var unsup=tn.installed&&tn.supported===false;
+  rows.push(uiRow('tuner','Live TV','Banner, Channel list and TV guide over live TV.',(unsup&&!tn.enabled?chip('Not available on this TV','partial'):uiState(tn,!!tn.enabled))+(unsup?'<p class="quick-callout">'+esc(tn.unsupportedReason||'This TV cannot run the tuner.')+'</p>':''),
+   switchMarkup('data-ui-tuner',!!tn.enabled,tunerBusy||!tn.installed||(unsup&&!tn.enabled),'Live TV'),'tuner'));
  }
  if(d){
   var cc=dockCards(d);
-  home.push(uiRow('tasks','Control center','Down on the apps row: up to '+(d.maxCards||4)+' cards'+(cc.length?' ('+cc.map(function(c){return esc(cardInfo(c,d).name)}).join(', ')+')':'')+'.',chip(cc.length?'On':'Off',cc.length?'on':'')+(cc.length&&uiLauncherMode(d)!=='vetro'?chip('Needs the Vetro launcher','partial'):''),switchMarkup('data-ui-tasks',cc.length>0,dockBusy||!d.installed,'Control center'),'launcher','cards'));
+  home.push(uiRow('tasks','Control center',t('Down on the apps row: up to {n} cards',{n:d.maxCards||4})+(cc.length?' ('+cc.map(function(c){return esc(cardInfo(c,d).name)}).join(', ')+')':'')+'.',chip(cc.length?'On':'Off',cc.length?'on':'')+(cc.length&&uiLauncherMode(d)!=='vetro'?chip('Needs the Vetro launcher','partial'):''),switchMarkup('data-ui-tasks',cc.length>0,dockBusy||!d.installed,'Control center'),'launcher','cards'));
   rows.push(uiRow('volume','Volume bar','Vol and Mute show Vetro’s bar instead of Samsung’s.',chip(d.volumePill?'On':'Off',d.volumePill?'on':'')+(d.volumePill?uiNeedNotes('volume'):''),switchMarkup('data-ui-osd="volumePill"',!!d.volumePill,dockBusy||!d.installed,'Volume bar'),'osd'));
   rows.push(uiRow('pad','Number pad','123 opens Vetro’s pad instead of Samsung’s.',chip(d.numberPad?'On':'Off',d.numberPad?'on':'')+(d.numberPad?uiNeedNotes('pad'):''),switchMarkup('data-ui-osd="numberPad"',!!d.numberPad,dockBusy||!d.installed,'Number pad'),'osd'));
  }
@@ -2846,29 +3324,33 @@ function renderOverview(){
 // shortcuts of the user's that would stop running.
 function launcherConflictNote(mode){
  if(!dockData||!uiRules)return '';var c=uiConflicts(uiRules,uiKeysWhen(dockData,mode));if(!c.length)return '';
- return '<p class="quick-callout"><strong>'+(c.length===1?'One of your shortcuts stops running':c.length+' of your shortcuts stop running')+'.</strong> '+c.map(function(x){return 'Key '+esc(x.label)+' ('+esc(x.code)+') opens '+esc(ruleName(x.rule))}).join('; ')+': the '+esc(c[0].name.toLowerCase())+' is on and the launcher draws it, and Vetro UI’s keys come first. Turn the '+esc(c[0].name.toLowerCase())+' off in On-screen displays to keep '+(c.length===1?'it':'them')+'.</p>';
+ var part=esc(t(c[0].name).toLowerCase());
+ return '<p class="quick-callout"><strong>'+t(c.length===1?'One of your shortcuts stops running.':'{n} of your shortcuts stop running.',{n:c.length})+'</strong> '+c.map(keyOpens).join('; ')+t(c.length===1?': the {part} is on and the launcher draws it, and Vetro UI’s keys come first. Turn the {part} off in On-screen displays to keep it.':': the {part} is on and the launcher draws it, and Vetro UI’s keys come first. Turn the {part} off in On-screen displays to keep them.',{part:part})+'</p>';
+}
+// "Key Vol + (115) opens Netflix": one of the user's shortcuts that a Vetro UI part would hold.
+function keyOpens(x){return t('Key {label} ({code}) opens {action}',{label:esc(x.label),code:esc(x.code),action:esc(t(ruleName(x.rule)))})
 }
 // Shortcuts of the user's on the tuner's keys: the remote bridge keeps those keys for the shortcut, so the tuner never gets them.
 function tunerKeyConflicts(){var codes={};UI_TUNER_KEYS.forEach(function(k){codes[k.code]=k});return (uiRules||[]).filter(function(r){return r.enabled&&r.trigger&&r.trigger.type==='physical'&&codes[String(r.trigger.value)]}).map(function(r){return {key:codes[String(r.trigger.value)],rule:r}})}
 function launcherSwitchConfirmMarkup(target){
  if(launcherSwitchAsk!==target||!dockData)return '';
- var from=target==='vetro'?esc(customName(dockData.customApp)):'the Vetro launcher',to=target==='vetro'?'the Vetro launcher':esc(customName(customChosen));
- return '<div class="inline-confirm" role="group" aria-label="Confirm launcher switch"><p><strong>Switch the Home key from '+from+' to '+to+'?</strong> Vetro turns '+from+' off, then '+to+' on. Autorun Smart Hub stays off. If the second step fails, Home opens Samsung Home until you try again.</p><div class="row"><button data-launcher-switch-cancel>Cancel</button><button class="primary" data-launcher-switch-confirm>Switch</button></div></div>';
+ var from=target==='vetro'?esc(customName(dockData.customApp)):t('the Vetro launcher'),to=target==='vetro'?t('the Vetro launcher'):esc(customName(customChosen)),v={from:from,to:to};
+ return '<div class="inline-confirm" role="group" aria-label="Confirm launcher switch"><p><strong>'+t('Switch the Home key from {from} to {to}?',v)+'</strong> '+t('Vetro turns {from} off, then {to} on. Autorun Smart Hub stays off. If the second step fails, Home opens Samsung Home until you try again.',v)+'</p><div class="row"><button data-launcher-switch-cancel>Cancel</button><button class="primary" data-launcher-switch-confirm>Switch</button></div></div>';
 }
 function switchLauncher(target){
  launcherSwitchAsk=null;var id=target==='custom'?customChosen:null;if(!dockData||target==='custom'&&!id)return;
- var first=target==='vetro'?['disableCustom','Turn off the custom launcher']:['disable','Turn off the Vetro launcher'];
+ var first=target==='vetro'?['disableCustom',t('Turn off the custom launcher')]:['disable',t('Turn off the Vetro launcher')];
  return Promise.resolve(setDock(first[0],first[1])).then(function(){
-  if(!dockData||uiLauncherMode(dockData)!=='off'){say('The original launcher is still on.');return}
-  return target==='vetro'?setDock('enable','Turn on the Vetro launcher'):setDock('enableCustom','Turn on the custom launcher',{appId:id});
+  if(!dockData||uiLauncherMode(dockData)!=='off'){say(t('The original launcher is still on.'));return}
+  return target==='vetro'?setDock('enable',t('Turn on the Vetro launcher')):setDock('enableCustom',t('Turn on the custom launcher'),{appId:id});
  });
 }
 function osdConflictMarkup(name){
- if(osdAsk!==name)return '';var c=uiConflicts(uiRules||[],uiKeysOf(name==='volumePill'?'volume':'pad')),part=name==='volumePill'?'volume bar':'number pad';
- return '<div class="inline-confirm" role="group" aria-label="Confirm shortcut conflict"><p><strong>'+(c.length===1?'One of your shortcuts uses':c.length+' of your shortcuts use')+' the same key.</strong> '+c.map(function(x){return 'Key '+esc(x.label)+' ('+esc(x.code)+') opens '+esc(ruleName(x.rule))}).join('; ')+'. While the '+part+' is on, Vetro UI’s keys come first and '+(c.length===1?'this shortcut does':'these shortcuts do')+' not run. '+(c.length===1?'It stays saved and works':'They stay saved and work')+' again when you turn the '+part+' off.</p><div class="row"><button data-osd-cancel>Cancel</button><button class="primary" data-osd-confirm="'+name+'">Turn on anyway</button></div></div>';
+ if(osdAsk!==name)return '';var c=uiConflicts(uiRules||[],uiKeysOf(name==='volumePill'?'volume':'pad')),part=t(name==='volumePill'?'volume bar':'number pad');
+ return '<div class="inline-confirm" role="group" aria-label="Confirm shortcut conflict"><p><strong>'+t(c.length===1?'One of your shortcuts uses the same key.':'{n} of your shortcuts use the same key.',{n:c.length})+'</strong> '+c.map(keyOpens).join('; ')+'. '+t(c.length===1?'While the {part} is on, Vetro UI’s keys come first and this shortcut does not run. It stays saved and works again when you turn the {part} off.':'While the {part} is on, Vetro UI’s keys come first and these shortcuts do not run. They stay saved and work again when you turn the {part} off.',{part:part})+'</p><div class="row"><button data-osd-cancel>Cancel</button><button class="primary" data-osd-confirm="'+name+'">Turn on anyway</button></div></div>';
 }
 function osdToggle(name,on,confirmed){
- var label=(on?'Turn on the ':'Turn off the ')+(name==='volumePill'?'volume bar':name==='receiverVolume'?'receiver volume':name==='bluetoothVolume'?'Bluetooth volume':name==='opticalVolume'?'optical volume':'number pad');
+ var label=name==='receiverVolume'||name==='bluetoothVolume'||name==='opticalVolume'?(on?'Turn on the ':'Turn off the ')+(name==='receiverVolume'?'receiver volume':name==='bluetoothVolume'?'Bluetooth volume':'optical volume'):t(name==='volumePill'?(on?'Turn on the volume bar':'Turn off the volume bar'):(on?'Turn on the number pad':'Turn off the number pad'));
  if(name!=='receiverVolume'&&name!=='bluetoothVolume'&&name!=='opticalVolume'&&on&&!confirmed&&uiConflicts(uiRules||[],uiKeysOf(name==='volumePill'?'volume':'pad')).length){osdAsk=name;renderUi();if(uiTab!=='osd')showUiTab('osd');var q=document.querySelector('[data-osd-confirm]');if(q)q.focus();return}
  osdAsk=null;
  return Promise.resolve(setDock(name,label,{on:!!on})).then(loadUiInput);
@@ -2876,12 +3358,12 @@ function osdToggle(name,on,confirmed){
 var osdShowKey=null;
 function renderOsd(){
  var box=$('osd');if(!box)return;var d=dockData;
- if(!d){osdShowKey=null;box.innerHTML='<div class="panel"><p class="notice">'+esc(uiErr(dockError)||'Reading…')+'</p></div>';return}
+ if(!d){osdShowKey=null;box.innerHTML='<div class="panel"><p class="notice">'+esc(uiErr(dockError)||t('Reading…'))+'</p></div>';return}
  var mode=uiLauncherMode(d),st=uiInput&&uiInput.status,pref=st&&st.preference,anyOn=d.volumePill||d.numberPad;
- var host=mode==='vetro'?'<p class="notice">Drawn by the Vetro launcher.</p>':mode==='custom'?'<p class="notice">Drawn by Vetro while '+esc(customName(d.customApp))+' is the launcher.</p>':
+ var host=mode==='vetro'?'<p class="notice">Drawn by the Vetro launcher.</p>':mode==='custom'?'<p class="notice">'+t('Drawn by Vetro while {name} is the launcher.',{name:esc(customName(d.customApp))})+'</p>':
   '<div class="quick-callout"><p>Turn on a launcher to use these displays.</p><div class="quick-actions"><button data-ui-open="launcher" data-dock-open="settings">Choose a launcher</button></div></div>';
- var inter=!uiInput?'<p class="notice">'+(uiInputError?'The remote interception could not be read ('+esc(uiInputError)+'). Open this page again to retry.':'Reading the remote interception…')+'</p>':pref&&pref.enabled?'<p class="notice">Remote interception on'+(uiInterception&&uiInterception.auto?', turned on by Vetro UI':'')+(st.policy&&st.policy.connected?'':' (connecting)')+'. Their keys are locked in the Remapper.</p>':
-  '<div class="quick-callout"><p>The remote interception is off'+(anyOn?', so Vol and 123 still go to Samsung':'')+'. It turns on when you switch one of these on'+(uiInterception&&uiInterception.problem?'; last try: '+esc(uiInterception.problem):'')+'.</p><div class="quick-actions"><button data-ui-remote>Open the Remapper</button></div></div>';
+ var inter=!uiInput?'<p class="notice">'+(uiInputError?t('The remote interception could not be read ({error}). Open this page again to retry.',{error:esc(uiInputError)}):t('Reading the remote interception…'))+'</p>':pref&&pref.enabled?'<p class="notice">'+t('Remote interception on')+(uiInterception&&uiInterception.auto?t(', turned on by Vetro UI'):'')+(st.policy&&st.policy.connected?'':t(' (connecting)'))+t('. Their keys are locked in the Remapper.')+'</p>':
+  '<div class="quick-callout"><p>'+t('The remote interception is off')+(anyOn?t(', so Vol and 123 still go to Samsung'):'')+t('. It turns on when you switch one of these on')+(uiInterception&&uiInterception.problem?t('; last try: {problem}',{problem:esc(uiInterception.problem)}):'')+'.</p><div class="quick-actions"><button data-ui-remote>Open the Remapper</button></div></div>';
  var needs='<section class="quick-group" aria-labelledby="osdNeedsTitle"><h2 class="section-title" id="osdNeedsTitle">${sectionIcon('access')}What they need</h2>'+host+inter+'</section>';
  var edge=d.volumeEdge||'left';
  var vol='<div class="quick-item" data-quick-item="volume-pill"><div><h3>Volume bar</h3><p>Vol and Mute show Vetro’s bar instead of Samsung’s. Samsung handles Vol and Mute for HDMI receivers, optical soundbars and Bluetooth headphones.</p><div class="quick-state">'+chip(d.volumePill?'On':'Off',d.volumePill?'on':'')+(d.volumePill?uiNeedNotes('volume'):'')+'</div><label class="quick-edge">Position <select data-osd-edge aria-label="Volume bar position"'+(dockBusy||!d.installed?' disabled':'')+'>'+['left','right','top','bottom','hidden'].map(function(e){return '<option value="'+e+'"'+(edge===e?' selected':'')+'>'+e.charAt(0).toUpperCase()+e.slice(1)+'</option>'}).join('')+'</select></label>'+audioOutputMarkup(d)+'</div>'+switchMarkup('data-osd="volumePill"',!!d.volumePill,dockBusy||!d.installed,'Volume bar')+osdConflictMarkup('volumePill')+'</div>';

@@ -58,7 +58,21 @@ for (const [lang, dict] of Object.entries(s.I18N)) {
 }
 // The page titles go through t(), and the frame of the page is translated once the DOM is there.
 assert.match(script, /Object\.keys\(titles\)\.forEach\(function\(k\)\{titles\[k\]=titles\[k\]\.map\(t\)\}\)/);
-assert.match(script, /\['sidebar','pageTitle','pageSubtitle','quickTabs'\]\.forEach\(function\(id\)\{translateStatic/);
+// The whole page is translated once, then what the dashboard draws later (a MutationObserver on the body).
+assert.match(script, /translateStatic\(document\.body\);/);
+assert.match(script, /new MutationObserver\([\s\S]*?\}\)\.observe\(document\.body,\{childList:true,subtree:true,attributes:true,attributeFilter:\['title','aria-label','placeholder'\]\}\)/);
+// A whole known string is translated with its spaces kept; text in the TV pictures, code and typed text is left alone.
+const node = (v, keep) => ({nodeValue: v, parentNode: {closest: sel => keep && sel.split(',').includes(keep) ? {} : null}});
+let n1 = node('  Off '); s.translateText(n1); assert.equal(n1.nodeValue, '  Desactivado ');
+let n2 = node('Off', 'svg'); s.translateText(n2); assert.equal(n2.nodeValue, 'Off', 'the TV pictures keep their English');
+let n3 = node('Off', 'code'); s.translateText(n3); assert.equal(n3.nodeValue, 'Off');
+const ctx = {nodeValue: 'Preview', parentNode: {closest: () => null, matches: sel => sel === '.nav-count'}};
+s.translateText(ctx); assert.equal(ctx.nodeValue, 'Beta', 'the side menu badge has its own translation');
+let n6 = node('Live TV', '[translate=no]'); s.translateText(n6); assert.equal(n6.nodeValue, 'Live TV', 'translate="no" keeps names as they are');
+let n5 = node('Preview'); s.translateText(n5); assert.equal(n5.nodeValue, 'Vista previa');
+let n4 = node('Off 2'); s.translateText(n4); assert.equal(n4.nodeValue, 'Off 2', 'only whole strings');
+const el = {a: {title: 'Refresh', 'aria-label': 'Some name', placeholder: 'Search'}, getAttribute(k) { return this.a[k]; }, setAttribute(k, v) { this.a[k] = v; }};
+s.translateAttrs(el); assert.equal(el.a.title, 'Refrescar'); assert.equal(el.a['aria-label'], 'Some name');
 assert.ok(!/pageTitle'\)\.textContent=[^;]*'[A-Z][a-z]/.test(script), 'no page title is written as a fixed English literal');
 assert.match(html, /<html lang="en">/, 'the page is served in English; the script switches lang');
 
