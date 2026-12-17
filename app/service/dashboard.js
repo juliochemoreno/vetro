@@ -190,7 +190,33 @@ var I18N={es:{
  'The TV refused the update':'La TV rechazó la actualización',
  'Updating… Vetro restarts in a few seconds.':'Actualizando… Vetro se reiniciará en unos segundos.',
  'Putting the previous version back…':'Volviendo a poner la versión anterior…',
- 'Vetro did not come back with the new version yet. If it does not, it puts the old one back by itself: reload this page in a minute.':'Vetro aún no volvió con la nueva versión. Si no lo hace, restaura la anterior por sí solo: recarga esta página en un minuto.'
+ 'Vetro did not come back with the new version yet. If it does not, it puts the old one back by itself: reload this page in a minute.':'Vetro aún no volvió con la nueva versión. Si no lo hace, restaura la anterior por sí solo: recarga esta página en un minuto.',
+ // Quick settings → Privacy and ads
+ 'Advertising and tracking':'Publicidad y seguimiento',
+ 'Stop viewing-data collection':'Detener recogida de datos de visualización',
+ 'Stops screen recognition, key-press logging and usage logs, now and after every restart.':'Detiene el reconocimiento de pantalla, el registro de teclas y los registros de uso, ahora y tras cada reinicio.',
+ 'Stops contents-recognition-service (recognises the app, content type and channel on screen), canalysis, pisa-service and adagent-service (analytics and ads), mirroring-recognition-manager, contents-ui-detector-service and contents-ott-detector-service (find thumbnails and app screens in the picture), kpi-logging (key presses), emergency-log-transmitter and devicetracker. canalysis and pisa-service are kept off across restarts with the files their own start-up units check; the rest are masked until the next restart and masked again at about 10 s of every boot (through the AT-HUB boot step where the TV has it, otherwise when Vetro starts), together with abnormal_user_behavior and issue_report_agent (diagnostic reports) and media-analytics-service. data-service collects KPI logs (its configuration lists remote keys, apps, channels, volume and the advertising ID among the sources) and its log endpoints are on lcprd1.samsungcloudsolution.net; other components start it again, so that host is also added to the saved list of the domain filter. What it sends was not inspected, the connection is encrypted. Turn on Enable DNS blocking to apply it. Switch off to start everything again and remove the host if Vetro added it. Some TV features that report back to Samsung, such as targeted suggestions, may stop updating. canalysis also works on logo recognition for HDMI inputs and pisa-service starts feature services and handles ad terms, so source recognition or some consent screens may change; neither was tested.':'Detiene contents-recognition-service, canalysis, pisa-service y adagent-service (analítica y anuncios), mirroring-recognition-manager, detectores de contenido, kpi-logging (pulsaciones de teclas), emergency-log-transmitter, devicetracker y servicios de diagnóstico. canalysis y pisa-service se mantienen desactivados entre reinicios; el resto se enmascara hasta el siguiente reinicio y de nuevo tras cada arranque. data-service envía registros KPI a lcprd1.samsungcloudsolution.net, así que ese dominio se añade al filtro DNS (activa Bloqueo DNS para aplicarlo). Al desactivar esto vuelve a arrancar todo. Algunas funciones como sugerencias personalizadas, reconocimiento de entradas HDMI o pantallas de consentimiento pueden cambiar.',
+ 'Disable Samsung remote support':'Desactivar asistencia remota de Samsung',
+ 'Stops the services Samsung\u2019s support staff use to look at and control this TV from a distance, now and after every restart.':'Detiene los servicios que el soporte de Samsung usa para ver y controlar esta TV a distancia, ahora y tras cada reinicio.',
+ 'Masks remote-management (remote control by Samsung\u2019s support), samsung-easy-support (Easy Support) and remote-shop-care-hub (remote care of shop TVs). They start only when something calls them; while this is on they cannot start. Remote PC, the TV\u2019s own remote desktop client, is left alone. The masks last until the next restart and are put back at every boot. Idea from samshush.':'Enmascara remote-management (control remoto del soporte de Samsung), samsung-easy-support (Easy Support) y remote-shop-care-hub. Mientras esté activado no pueden iniciarse. Remote PC, el cliente de escritorio remoto de la TV, no se toca. Las máscaras se reaplican en cada arranque. Idea de samshush.',
+ 'Disable Wi-Fi presence':'Desactivar presencia Wi-Fi',
+ 'Stops Samsung\u2019s service that senses phones near the TV over Wi-Fi, now and after every restart. Features that react to someone near the TV may stop working.':'Detiene el servicio de Samsung que detecta teléfonos cercanos por Wi-Fi, ahora y tras cada reinicio. Las funciones que reaccionan a la cercanía pueden dejar de funcionar.',
+ 'Masks com.samsung.tv.wifi-presence and the unit that starts it when a phone sets up the TV. Setting the TV up from a phone, and features that wake or dim the screen when someone is near, may need it. Idea from samshush.':'Enmascara com.samsung.tv.wifi-presence y la unidad que lo inicia al configurar la TV desde un teléfono. La configuración desde el móvil y las funciones de encendido o atenuación por proximidad pueden necesitarlo. Idea de samshush.',
+ 'Done · remote support cannot start':'Hecho · asistencia remota bloqueada',
+ 'Done · Wi-Fi presence is stopped':'Hecho · presencia Wi-Fi detenida',
+ 'Uploads can resume · turn on Enable DNS blocking':'Los envíos pueden reanudarse · activa Bloqueo DNS',
+ 'Disable advertising and tracking services':'Desactivar servicios de publicidad y seguimiento',
+ 'Stops viewing data, ad players, analytics, personalised content and privacy screens. Samsung Home still uses Smart Hub’s ad agent.':'Detiene datos de visualización, reproductores de anuncios, analítica, contenido personalizado y pantallas de privacidad. Samsung Home sigue usando el agente de anuncios de Smart Hub.',
+ 'Not installed on this TV':'No instalado en esta TV',
+ 'State unavailable · refresh the app list':'Estado no disponible · refresca la lista de apps',
+ 'Disabled':'Desactivada',
+ 'Enabled':'Activada',
+ 'Startup setting saved':'Ajuste de arranque guardado',
+ 'Enable DNS blocking':'Activar bloqueo DNS',
+ 'Blocks the saved ad and tracking domains. DNS servers stay unchanged.':'Bloquea los dominios de anuncios y seguimiento guardados. Los servidores DNS no cambian.',
+ 'Saved as on, not applied':'Guardado como activado, sin aplicar',
+ 'No domains saved':'Sin dominios guardados',
+ 'Add domains':'Añadir dominios'
 }};
 var aboutPhoto=require('./about-photo.js');
 var tunerPage=require('./tuner-page.js');
@@ -697,7 +723,7 @@ function translateStatic(root){if(LANG==='en'||!root||typeof document.createTree
 (function(){var box=typeof document!=='undefined'&&document.getElementById&&document.getElementById('langPick');if(!box||!box.querySelectorAll)return;
  Array.prototype.forEach.call(box.querySelectorAll('button[data-lang]'),function(b){var on=b.getAttribute('data-lang')===LANG;b.setAttribute('aria-pressed',on?'true':'false');
   b.onclick=function(){if(!on)location.search='?lang='+b.getAttribute('data-lang')}})})();
-if(LANG!=='en'&&typeof document!=='undefined'&&document.documentElement){document.documentElement.lang=LANG;['sidebar','pageTitle','pageSubtitle','quickTabs'].forEach(function(id){translateStatic(document.getElementById(id))});translateStatic(document.getElementById('quickPanel-general'))}
+if(LANG!=='en'&&typeof document!=='undefined'&&document.documentElement){document.documentElement.lang=LANG;['sidebar','pageTitle','pageSubtitle','quickTabs'].forEach(function(id){translateStatic(document.getElementById(id))});translateStatic(document.getElementById('quickPanel-general'));translateStatic(document.getElementById('quickPanel-privacy'))}
 /* Regular expressions are built once, here, before any function can run. */
 var HTML_SPECIAL_RE=/[&<>"']/g,MIXED_RE=/Mixed/,UNKNOWN_RE=/Unknown/,ENABLED_RE=/^enabled/,KEY_CODE_RE=/^\\d{1,3}$/,SPACES_RE=/\\s+/,NETWORK_QUERY_RE=/^(network)$/,SOURCES_QUERY_RE=/input|source|hdmi/,DEVICE_QUERY_RE=/model|firmware|region|smart hub/,VERSION_RE=/^\\d+(\\.\\d+)*$/,SHA256_I_RE=/^[0-9a-f]{64}$/i,SHA256_RE=/^[0-9a-f]{64}$/,UPDATE_FILE_RE=/^vetro-update-[0-9.]+[.]json$/;
 var inventory=[], appNameCount={}, rules=[], reservedKeys=[], remapTuner=false, selected=null, feedbackTimer, lastSeq=0, lastDevice=null, closeFocus=null;
@@ -1395,16 +1421,16 @@ function partialText(s){var parts=[],open=s.markersOpen||[],left=s.markersBlocke
 // s: the group's state, when the caller already has it.
 function groupItem(g,compact,s){
  s=s||quickState(g,inventory,quickData.markers);var rows=s.installed.map(function(id){return inventory.find(function(a){return a.appId===id})});
- var title=groupTitles[g.id]||'Disable '+g.label;
+ var title=t(groupTitles[g.id]||'Disable '+g.label);
  var done=s.status==='off';
- var state=!inventory.length?appsChip():s.status==='unavailable'?chip('Not installed on this TV'):s.status==='unknown'?chip('State unavailable · refresh the app list','partial'):done?chip(compact&&s.installed.length===1?'Done':'Done · '+s.installed.length+' component'+(s.installed.length===1?'':'s')+' disabled','on'):s.status==='on'?'':chip(partialText(s),'partial');
+ var state=!inventory.length?appsChip():s.status==='unavailable'?chip(t('Not installed on this TV')):s.status==='unknown'?chip(t('State unavailable · refresh the app list'),'partial'):done?chip(compact&&s.installed.length===1?t('Done'):'Done · '+s.installed.length+' component'+(s.installed.length===1?'':'s')+' disabled','on'):s.status==='on'?'':chip(partialText(s),'partial');
  var homeLocked=g.id==='samsung-home'&&launcherEnabled!==false;
  var disabled=quickBusy||winsBusy||homeLocked||['on','off','partial'].indexOf(s.status)<0;
  if(homeLocked)state+=chip(launcherEnabled?'Locked while the Vetro launcher is on':'Reading launcher state…');
- var list=rows.length>(compact?1:0)?'<details><summary>'+rows.length+' component'+(rows.length===1?'':'s')+'</summary><ul class="member-list">'+rows.map(function(a){return '<li><button data-quick-app="'+esc(a.appId)+'">'+esc(a.appId)+'</button>'+chip(a.disabled?'Disabled':'Enabled',a.disabled?'on':'')+(a.disabled&&(a.onboot||a.autorestart)?chip('Startup setting saved','partial'):'')+'</li>'}).join('')+'</ul></details>':'';
+ var list=rows.length>(compact?1:0)?'<details><summary>'+rows.length+' component'+(rows.length===1?'':'s')+'</summary><ul class="member-list">'+rows.map(function(a){return '<li><button data-quick-app="'+esc(a.appId)+'">'+esc(a.appId)+'</button>'+chip(t(a.disabled?'Disabled':'Enabled'),a.disabled?'on':'')+(a.disabled&&(a.onboot||a.autorestart)?chip(t('Startup setting saved'),'partial'):'')+'</li>'}).join('')+'</ul></details>':'';
  var confirmText=g.confirmText?g.confirmText:g.confirm?'Samsung’s Home stops now and the Home key no longer opens it. While it is off the TV may not finish starting: turn it back on before you restart or switch off the TV. Map the Home key to your other launcher in the Remapper first. Another app in Vetro UI → Launcher → Home and sources does the same without this risk.':'The microphone button on the remote and voice control stop working'+(g.everything?', and so do Voice Guide (read-aloud) and voice suggestions in search':'')+' until you turn this off again. Running components stop now.';
- var confirm=quickConfirm===g.id&&!homeLocked?'<div class="inline-confirm" role="group" aria-label="Confirm '+esc(title)+'"><p><strong>'+esc(title)+'?</strong> '+esc(confirmText)+'</p><div class="row"><button data-quick-cancel>Cancel</button><button class="primary" data-quick-confirm="'+esc(g.id)+'">'+esc(title)+'</button></div></div>':'';
- return quickItem(g.id,title,compact?'':g.description,state,switchMarkup('data-quick-toggle="'+esc(g.id)+'"',done,disabled,title),list,confirm);
+ var confirm=quickConfirm===g.id&&!homeLocked?'<div class="inline-confirm" role="group" aria-label="Confirm '+esc(title)+'"><p><strong>'+esc(title)+'?</strong> '+esc(confirmText)+'</p><div class="row"><button data-quick-cancel>'+t('Cancel')+'</button><button class="primary" data-quick-confirm="'+esc(g.id)+'">'+esc(title)+'</button></div></div>':'';
+ return quickItem(g.id,title,compact?'':t(g.description),state,switchMarkup('data-quick-toggle="'+esc(g.id)+'"',done,disabled,title),list,confirm);
 }
 // What a switch in the partial state still lacks. The firmware lock: units masked out of the update units found, and the Auto update value.
 function winPartial(id,w){
@@ -1482,7 +1508,7 @@ function winItem(id){
  var c=winCopy[id],st=winState(id),w=quickData.wins&&quickData.wins.wins[id]||{},busy=quickBusy||winsBusy;
  var state=!quickData.wins?chip(t(quickData.winsError||'Reading…'),quickData.winsError?'partial':''):st==='unknown'?chip(t(id==='tvstoreboot'?'TV-Store is not installed':'Not available on this TV'),'partial'):'';
  if(quickData.wins&&st==='on')state=chip(t(id==='ambient'?'Done · Ambient is stopped':id==='airplay'?'Done · AirPlay is stopped':id==='firmware'?'Done · updates are blocked':id==='quickboot'?'Done · boot starts earlier':id==='keyguides'?'Done · the guides count as seen':id==='tvstoreboot'?'Done · TV-Store starts with the TV':id==='remotesupport'?'Done · remote support cannot start':id==='delivery'?'Done · background delivery is blocked':id==='wifipresence'?'Done · Wi-Fi presence is stopped':'Done · Multi View starts when you open it'),'on');
- if(id==='telemetry'&&st==='on'&&w.dnsBlocked===false)state+=chip('Uploads can resume · turn on Enable DNS blocking','partial');
+ if(id==='telemetry'&&st==='on'&&w.dnsBlocked===false)state+=chip(t('Uploads can resume · turn on Enable DNS blocking'),'partial');
  if(id==='firmware'&&st==='on'&&w.standalone===true)state+=chip(t('Samsung asked for its update mode · removed again'),'partial');
  else if(id==='firmware'&&st==='on'&&w.dnsBlocked===false)state+=chip(t('Update servers reachable · turn on Enable DNS blocking'),'partial');
  if(st==='partial')state=chip('Partly done · '+winPartial(id,w),'partial');
@@ -1550,10 +1576,10 @@ function renderQuick(){
  renderBackup();
  var d=quickData.dns;
  var dnsOn=!!(d&&d.enabled),dnsNoDomains=!!d&&!d.domains.length;
- var dns=quickItem('dns','Enable DNS blocking','Blocks the saved ad and tracking domains. DNS servers stay unchanged.',
-  !d?chip('Reading…'):d.enabled&&!d.applied?chip('Saved as on, not applied','partial'):dnsOn?chip('Done · '+d.domains.length+' domain'+(d.domains.length===1?'':'s')+' blocked','on'):chip(dnsNoDomains?'No domains saved':d.domains.length+' domain'+(d.domains.length===1?'':'s')+' saved'),
-  d?switchMarkup('data-dns-switch',dnsOn,quickBusy||uiOperationBusy.dns||dnsNoDomains&&!dnsOn,'Enable DNS blocking'):'',
-  dnsNoDomains?'<div class="quick-actions"><button data-quick-open="dns">Add domains</button></div>':'');
+ var dns=quickItem('dns',t('Enable DNS blocking'),t('Blocks the saved ad and tracking domains. DNS servers stay unchanged.'),
+  !d?chip(t('Reading…')):d.enabled&&!d.applied?chip(t('Saved as on, not applied'),'partial'):dnsOn?chip('Done · '+d.domains.length+' domain'+(d.domains.length===1?'':'s')+' blocked','on'):chip(dnsNoDomains?t('No domains saved'):d.domains.length+' domain'+(d.domains.length===1?'':'s')+' saved'),
+  d?switchMarkup('data-dns-switch',dnsOn,quickBusy||uiOperationBusy.dns||dnsNoDomains&&!dnsOn,t('Enable DNS blocking')):'',
+  dnsNoDomains?'<div class="quick-actions"><button data-quick-open="dns">'+t('Add domains')+'</button></div>':'');
  // Ambient: screend, Samsung’s screen daemon, is stopped around the kill so that it does not start the app again.
  // A group marked onlyInstalled (Vision AI: 2024 and later TVs only) shows only on a TV that has its apps.
  paint($('quickMemory'),hbbtvItem()+winItem('multiscreen')+winItem('ambient')+winItem('airplay')+quickGroups.filter(function(g){return g.section==='memory'&&!(g.onlyInstalled&&st(g).status==='unavailable')}).map(function(g){return groupItem(g,false,st(g))}).join(''));
