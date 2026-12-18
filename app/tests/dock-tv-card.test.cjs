@@ -99,6 +99,19 @@ const call = async (f, method, url) => { const r = res(); f.host.handle({ method
     assert.equal(r.body, 'status\tunavailable\nnote\tNot available\nchoosable\t0\n');
     f.host.stop();
 
+    // more cards while a custom launcher is on: it draws them its own way, so Vetro's four do not bind it
+    const five = ['tasks', 'audio', 'picture', 'sleep', 'shard:match-alerts'];
+    assert.equal(f.dock.maxCards({ customApp: null }), 4);
+    assert.equal(f.dock.maxCards({ customApp: 'Some.App' }), 6);
+    f.dock.cardShards = () => ({ 'shard:match-alerts': 'Desporto' });
+    await assert.rejects(f.dock.setCards(five), /At most 4 cards/);
+    f.dock.patchState({ customApp: 'Some.App' });
+    f.dock.refreshOr = function (fn) { fn(); return Promise.resolve(); };
+    await f.dock.setCards(five);
+    assert.deepEqual(f.dock.readState().cards, five, 'all five are kept');
+    assert.equal(f.dock.cardsArg(f.dock.readState()), 'tasks,audio,picture,sleep', "Vetro's own launcher would still be started with four");
+    await assert.rejects(f.dock.setCards(five.concat(['shard:a-b', 'shard:c-d'])), /Unknown card|At most 6 cards/);
+
     clearInterval(keepAlive);
     console.log('dock-tv-card: ok');
 })().catch(e => { console.error(e); process.exit(1); });
