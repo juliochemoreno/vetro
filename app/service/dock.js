@@ -197,12 +197,16 @@ function opticalActive(state) { return !!state && state.opticalVolume === true &
 function volumeArgs(state) { return (receiverActive(state) ? ' --receiver-volume' : '') + (bluetoothActive(state) ? ' --bluetooth-volume' : '') + (opticalActive(state) ? ' --optical-volume' : ''); }
 // The Control center's cards (Down on the apps row), in the order they stand on screen; at most four (3 visible at once, scrollable).
 var CARDS = ['tasks', 'audio', 'picture', 'sleep'], MAX_CARDS = 4;
+// A custom launcher draws the cards its own way (tabs, a list) and is not held to the four that fit Vetro's launcher: all four of the
+// TV's own and two Shards. The state keeps up to this many; Vetro's own launcher is still started with the first four.
+var MAX_CARDS_CUSTOM = 6;
 // A Shard (plugin) can add one card (manifest "controlCenter"): it is named "shard:<plugin id>". A saved list keeps such a name even while
 // its Shard is off or gone, so the choice comes back with the Shard; what the launcher is started with (cardsArg) only has the running ones.
 var SHARD_CARD_RE = /^shard:([a-z][a-z0-9-]{1,31})$/;
-function cleanCards(list) {
+function cleanCards(list, max) {
+    max = max || MAX_CARDS;
     var out = [];
-    (Array.isArray(list) ? list : []).forEach(function (c) { if ((CARDS.indexOf(c) >= 0 || (typeof c === 'string' && SHARD_CARD_RE.test(c))) && out.indexOf(c) < 0 && out.length < MAX_CARDS) out.push(c); });
+    (Array.isArray(list) ? list : []).forEach(function (c) { if ((CARDS.indexOf(c) >= 0 || (typeof c === 'string' && SHARD_CARD_RE.test(c))) && out.indexOf(c) < 0 && out.length < max) out.push(c); });
     return out;
 }
 // A card's label on the launcher's command line: every byte outside [A-Za-z0-9.-] as =HH (UTF-8), so it needs no quoting in a shell and
@@ -296,7 +300,7 @@ function rowAfter(before, list, samsungKeys) {
     samsungKeys.forEach(function (k) { if (k && list.indexOf(k) < 0 && hidden.indexOf(k) < 0) hidden.push(k); });
     return cleanRow({order: list, hidden: hidden, labels: before && before.labels || {}});
 }
-function stateCards(s) { return s && Array.isArray(s.cards) ? cleanCards(s.cards) : (s && s.taskManager === true ? ['tasks'] : []); }
+function stateCards(s) { return s && Array.isArray(s.cards) ? cleanCards(s.cards, MAX_CARDS_CUSTOM) : (s && s.taskManager === true ? ['tasks'] : []); }
 
 // Read on every remote key the bridge forwards (volume, 123) and by most routes, so the parsed file is kept and read again
 // only when the file changed: a write through writeState drops it, and a write by anyone else changes the file's inode
@@ -329,7 +333,7 @@ Dock.prototype.readState = function () {
             // The --cards the running launcher was started with (null: started by a Vetro that did not note it).
             shownCards: s && typeof s.shownCards === 'string' ? s.shownCards.slice(0, 512) : null,
             // The cards the Control center had when it was last on: switching it off and on again (the TV screen's Vetro UI tile) brings them back.
-            lastCards: s && Array.isArray(s.lastCards) ? cleanCards(s.lastCards) : [],
+            lastCards: s && Array.isArray(s.lastCards) ? cleanCards(s.lastCards, MAX_CARDS_CUSTOM) : [],
             showHomeSources: true,
             useSourceImages: sourceImagesOn(s), sourceImagesChosen: s && s.sourceImagesChosen === true,
             // Sources lists only the inputs with something plugged in (off: TV and HDMI 1-4 always, as before).
@@ -532,7 +536,7 @@ Dock.prototype.bootSettled = function () {
 Dock.prototype.statusNow = function () {
     var self = this, state = this.readState();
     var base = {installed: this.installed(), enabled: state.enabled, since: state.since, busy: this.busy,
-        error: this.lastError, failures: this.failures, homePictureClears: this.homePictureClears || 0, homePictureAgoSeconds: this.homePictureAt ? Math.round((this.now() - this.homePictureAt) / 1000) : null, apps: this.lastCatalog, fixTizenTube: state.fixTizenTube, noMotion: state.noMotion, nameLabels: state.nameLabels, showOnWake: state.showOnWake, sourcesPage: state.sourcesPage, controlCenterHint: state.controlCenterHint, clock: state.clock, volumePill: state.volumePill, receiverVolume: state.receiverVolume, receiverVolumeActive: receiverActive(state), bluetoothVolume: state.bluetoothVolume, bluetoothVolumeActive: bluetoothActive(state), opticalVolume: state.opticalVolume, opticalVolumeActive: opticalActive(state), volumeEdge: state.volumeEdge, numberPad: state.numberPad, taskManager: state.taskManager, cards: this.cardsEffective(state), cardChoices: this.cardChoices(), cardShards: this.cardShards(), cardsPaused: this.cardsPaused(state), maxCards: MAX_CARDS, visibleCards: 3, closeIdleHome: state.closeIdleHome, idleHomeClears: this.idleHomeClears || 0, idleHomeReturns: this.idleHomeReturns || 0, idleHomeStopped: !!this.idleHomeStopped, rowCustomised: !!state.row, showHomeSources: state.showHomeSources, useSourceImages: state.useSourceImages, connectedSourcesOnly: state.connectedSourcesOnly, hideTvSource: state.hideTvSource, appStore: state.appStore, autorunSwitchedOff: state.autorunWas === 1,
+        error: this.lastError, failures: this.failures, homePictureClears: this.homePictureClears || 0, homePictureAgoSeconds: this.homePictureAt ? Math.round((this.now() - this.homePictureAt) / 1000) : null, apps: this.lastCatalog, fixTizenTube: state.fixTizenTube, noMotion: state.noMotion, nameLabels: state.nameLabels, showOnWake: state.showOnWake, sourcesPage: state.sourcesPage, controlCenterHint: state.controlCenterHint, clock: state.clock, volumePill: state.volumePill, receiverVolume: state.receiverVolume, receiverVolumeActive: receiverActive(state), bluetoothVolume: state.bluetoothVolume, bluetoothVolumeActive: bluetoothActive(state), opticalVolume: state.opticalVolume, opticalVolumeActive: opticalActive(state), volumeEdge: state.volumeEdge, numberPad: state.numberPad, taskManager: state.taskManager, cards: this.cardsEffective(state), cardChoices: this.cardChoices(), cardShards: this.cardShards(), cardsPaused: this.cardsPaused(state), maxCards: this.maxCards(state), visibleCards: 3, closeIdleHome: state.closeIdleHome, idleHomeClears: this.idleHomeClears || 0, idleHomeReturns: this.idleHomeReturns || 0, idleHomeStopped: !!this.idleHomeStopped, rowCustomised: !!state.row, showHomeSources: state.showHomeSources, useSourceImages: state.useSourceImages, connectedSourcesOnly: state.connectedSourcesOnly, hideTvSource: state.hideTvSource, appStore: state.appStore, autorunSwitchedOff: state.autorunWas === 1,
         mode: state.customApp ? 'custom' : state.enabled ? 'vetro' : 'off', customApp: state.customApp, customSince: state.customSince,
         customApi: state.customApi, customApiActive: !!(this.apiAccess || state.customApiGranted),
         customHomeDisabled: state.customHomeDisabled,
@@ -581,9 +585,12 @@ Dock.prototype.cardsPaused = function (state) {
     });
 };
 // The value of the launcher's --cards: "tasks,shard:home-assistant:Home=20Assistant" ('' when no card shows).
+// How many cards can be chosen: four for Vetro's launcher, more while a custom launcher is on.
+Dock.prototype.maxCards = function (state) { return (state || this.readState()).customApp ? MAX_CARDS_CUSTOM : MAX_CARDS; };
 Dock.prototype.cardsArg = function (state) {
     var shards = this.cardShards();
-    return this.cardsEffective(state).map(function (c) { return SHARD_CARD_RE.test(c) ? c + ':' + hexLabel(shards[c]) : c; }).join(',');
+    // Vetro's own launcher takes four, whatever was chosen while a custom launcher was on.
+    return this.cardsEffective(state).slice(0, MAX_CARDS).map(function (c) { return SHARD_CARD_RE.test(c) ? c + ':' + hexLabel(shards[c]) : c; }).join(',');
 };
 // True when the launcher that runs was started with the cards it should show now.
 Dock.prototype.cardsShown = function () {
@@ -1402,13 +1409,13 @@ Dock.prototype.setCards = function (list) {
     // A Shard's card can be chosen while its Shard runs; one that was saved earlier may be put back at any time (the TV screen's tile does).
     var known = state.cards.concat(state.lastCards);
     if (list.some(function (c) { return CARDS.indexOf(c) < 0 && !(SHARD_CARD_RE.test(c) && (Object.prototype.hasOwnProperty.call(shards, c) || known.indexOf(c) >= 0)); })) return Promise.reject(new Error('Unknown card'));
-    var cards = cleanCards(list);
-    if (cards.length !== list.length) return Promise.reject(new Error('At most ' + MAX_CARDS + ' cards, each once'));
+    var max = this.maxCards(state), cards = cleanCards(list, max);
+    if (cards.length !== list.length) return Promise.reject(new Error('At most ' + max + ' cards, each once'));
     if (this.busy) return Promise.reject(new Error('Another launcher change is in progress'));
     // A Shard card whose Shard is off stays saved, behind the cards just chosen and while there is room (it comes back with the Shard).
     var saved = cards.slice();
     if (cards.length) state.cards.forEach(function (c) {
-        if (SHARD_CARD_RE.test(c) && !Object.prototype.hasOwnProperty.call(shards, c) && saved.indexOf(c) < 0 && saved.length < MAX_CARDS) saved.push(c);
+        if (SHARD_CARD_RE.test(c) && !Object.prototype.hasOwnProperty.call(shards, c) && saved.indexOf(c) < 0 && saved.length < max) saved.push(c);
     });
     var last = saved.length ? saved : state.cards.length ? state.cards : state.lastCards;
     try { this.patchState({cards: saved, taskManager: saved.indexOf('tasks') >= 0, lastCards: last}); }
