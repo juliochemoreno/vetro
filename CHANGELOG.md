@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.7.9 — 2026-12-23
+
+### Highlights
+
+An update is no longer announced before the TV confirms it, and a previous version that came back says so without guessing why. An installed Root Companion that this TV does not use is now named as unnecessary, with the steps to remove it. With a receiver on HDMI ARC or eARC as the only output, the remote's Vol and Mute reach Samsung through the remote bridge.
+
+### Changes
+
+- **Receiver volume (experimental).** With a visible volume bar and an HDMI ARC or eARC receiver as the only output, Vetro now forwards the TV remote’s Vol and Mute presses to Samsung through the remote bridge. The launcher checks the current level separately. Diagnostics now explain why the bar could not appear. This change still needs testing on a TV.
+
+- **Dashboard updates.** Vetro now waits for startup confirmation before announcing a successful update. If you reopen the dashboard while confirmation is pending, it keeps checking. If Vetro returns to the previous version, the dashboard reports the version without guessing why ([#484](https://github.com/andrearicci93/vetro/issues/484)).
+
+- **Root Companion when it is not used.** On a TV whose root comes from the SDB route or the debug menu, the dashboard now ignores an installed Vetro Root Companion and says to remove it, with the steps for it: the TV's own Apps screen, or Apps2Samsung, not Vetro's own uninstall. Removing the package changes nothing about root on those routes ([#484](https://github.com/andrearicci93/vetro/issues/484)).
+
 ## 0.7.8 — 2026-12-22
 
 ### Hotfix for launcher, remote control and TV tuner
